@@ -5,6 +5,23 @@ export default {
     theme: {
         extend: {
             colors: {
+                eclipse: {
+                    DEFAULT: 'rgb(var(--color-primary-bg) / <alpha-value>)',
+                    deep: 'rgb(var(--color-primary-deep) / <alpha-value>)',
+                    surface: 'rgb(var(--color-primary-surface) / <alpha-value>)',
+                    elevated: 'rgb(var(--color-primary-elevated) / <alpha-value>)',
+                },
+                titanium: {
+                    DEFAULT: 'rgb(var(--color-secondary) / <alpha-value>)',
+                    muted: 'rgb(var(--color-secondary-muted) / <alpha-value>)',
+                    bright: 'rgb(var(--color-secondary-bright) / <alpha-value>)',
+                },
+                'amber-flash': {
+                    DEFAULT: 'rgb(var(--color-accent) / <alpha-value>)',
+                    hover: 'rgb(var(--color-accent-hover) / <alpha-value>)',
+                    dim: 'rgb(var(--color-accent-dim) / <alpha-value>)',
+                },
+                'on-accent': 'rgb(var(--color-on-accent) / <alpha-value>)',
                 scooter: {
                     50: '#ecffff',
                     100: '#cffdfe',
@@ -18,7 +35,6 @@ export default {
                     900: '#175362',
                     950: '#093743',
                 },
-
                 mango: {
                     50: '#fef9ec',
                     100: '#faedcb',
@@ -32,6 +48,16 @@ export default {
                     900: '#712f16',
                     950: '#411607',
                 },
+            },
+            fontFamily: {
+                display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            boxShadow: {
+                'amber-glow': 'var(--shadow-accent-glow)',
+                'amber-glow-lg': 'var(--shadow-accent-glow-lg)',
+                'card-dark': 'var(--shadow-card)',
             },
         },
     },

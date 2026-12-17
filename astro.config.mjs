@@ -1,8 +1,11 @@
-import { defineConfig } from 'astro/config';
-
+import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
+import react from "@astrojs/react";
 
-// https://astro.build/config
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+
 export default defineConfig({
-  integrations: [tailwind()]
+  site: isGitHubPages ? "https://hvmble.github.io" : undefined,
+  base: isGitHubPages ? "/portafolio" : "/",
+  integrations: [tailwind(), react()],
 });

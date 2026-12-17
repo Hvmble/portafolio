@@ -1,80 +1,2340 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Badge from '../components/Badge.astro';
-import LinkedInIcon from '../components/icons/LinkedIn.astro';
-import GitHubIcon from '../components/icons/GitHub.astro';
-import MailIcon from '../components/icons/Mail.astro';
-import CodeIcon from '../components/icons/Code.astro';
-import Briefcase from '../components/icons/Briefcase.astro';
-import WandIcon from '../components/icons/Wand.astro';
-import Pill from '../components/Pill.astro';
-import SectionContainer from '../components/SectionContainer.astro';
-import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
-import SectionTitle from '../components/SectionTitle.astro';
-import Stack from '../components/Stack.astro';
-import Contact from '../components/Contact.astro';
+import GitHubIcon from "../components/icons/GitHub.astro";
+import LinkedInIcon from "../components/icons/LinkedIn.astro";
+import MailIcon from "../components/icons/Mail.astro";
+import InstagramIcon from "../components/icons/Instagram.astro";
+import { INTERACTIVO_CONTENT, type Lang, type TopicKey } from "../data/interactivoContent";
+import { PROJECT_CASE_STUDIES } from "../data/projectCaseStudies";
+import { withBase } from "../utils/paths";
+
+const LANGS: Lang[] = ["es", "en"];
+const DOCK_TOPICS: TopicKey[] = ["me", "projects", "skills", "contact"];
+const HERO_CARDS: Array<{
+  key: TopicKey;
+  hex: string;
+  rgb: string;
+  iconCls: string;
+  span?: string;
+}> = [
+  { key: "me", hex: "#329696", rgb: "50, 150, 150", iconCls: "text-[#329696]" },
+  { key: "projects", hex: "#3E9858", rgb: "62, 152, 88", iconCls: "text-[#3E9858] dark:text-emerald-400" },
+  { key: "skills", hex: "#856ED9", rgb: "133, 110, 217", iconCls: "text-[#856ED9] dark:text-violet-400" },
+  { key: "contact", hex: "#C19433", rgb: "193, 148, 51", iconCls: "text-[#C19433] dark:text-amber-400" },
+];
+const defaultContent = INTERACTIVO_CONTENT.es;
+
+function getDomain(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
 ---
 
-<Layout title="Portafolio de Mauricio Montoya - Desarrollador y Programador web con 3 años de experiencia" description="Contrata a Mauricio para crear tu página web. Desarrollador web expecializado en crear aplicaciones únicas.">
-	<main class="text-white px-4">
-		<SectionContainer class="pt-24 md:pt-40 pb-24" id="top">
-			<img class="rounded-full size-16 mb-4" src="https://avatars.githubusercontent.com/u/42210407?v=4" alt="Mauricio photo">
-			<h1 class="text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-col md:flex-row md:items-center gap-x-4 pb-6 lg:pb-10">Hola, <span class="text-scooter-500">soy Mauricio </span>
-				<a href="https://linkedin.com/in/mauricio-montoya-abadia" target="_blank" rel="noopener" class="flex justify-center items-center min-w-fit self-start md:self-auto mt-2 md:mt-0">
-					<Badge>Disponible para trabajar</Badge>
-				</a>
-			</h1>
-			<h2 class="text-xl lg:text-2xl text-wrap max-w-[700px] text-white">
-				<span>+3 años de experiencia.</span> <span class="text-scooter-500">Ingeniero de Sistemas y Desarrollador web.</span> <span class="text-mango-300">De Cartago, Colombia.</span> <span class="opacity-75">Especializado en la creación de aplicaciones web dinámicas, enfocado en ofrecer soluciones innovadoras y eficientes.
-				</span></h2>
-				<ul class="flex gap-4 mt-8 flex-wrap">
-					<li class="text-white">
-						<Pill href="https://www.linkedin.com/in/mauricio-montoya-abadia/">
-							<LinkedInIcon class="size-4 md:size-6"/>
-							LinkedIn
-						</Pill>
-						
-					</li>
-					<li class="text-white">
-						<Pill href="https://github.com/hvmble">
-							<GitHubIcon class="size-4 md:size-6"/>
-							GitHub
-						</Pill>
-					</li>
-					<li class="text-white">
-						<Pill href="mailto:mmontoyaabadia@gmail.com">
-							<MailIcon class="size-4 md:size-6"/>
-							mmontoyabadia@gmail.com
-						</Pill>
-					</li>
-				</ul>
-		</SectionContainer>
-		<SectionContainer id="experience">
-			<SectionTitle>
-				<Briefcase class="size-6"/>
-				Experiencia laboral
-			</SectionTitle>
-			<Experience/>
-		</SectionContainer>
-		<SectionContainer id="projects">
-			<SectionTitle>
-				<CodeIcon class="size-6"/>
-				Proyectos
-			</SectionTitle>
-			<Projects/>
-		</SectionContainer>
-		<SectionContainer class="pb-24" id="stack">
-			<SectionTitle>
-				<WandIcon class="size-6"/>
-				Tecnologías
-			</SectionTitle>
-			<Stack/>
-		</SectionContainer>
-		<SectionContainer class="pt-16 pb-16 " id="contact">
-			<Contact/>
-		</SectionContainer>
-		</main>
-		
-</Layout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={defaultContent.metaDesc} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{defaultContent.metaTitle}</title>
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-interactivo-theme");
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+        const savedLang = localStorage.getItem("portfolio-interactivo-lang");
+        if (savedLang === "en" || savedLang === "es") {
+          document.documentElement.lang = savedLang;
+        }
+      } catch {}
+    </script>
+  </head>
 
+  <body
+    class="bg-white dark:bg-[#09090B] text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 font-['Inter',system-ui,sans-serif] antialiased min-h-screen relative overflow-x-hidden selection:bg-[rgb(1,113,227)] selection:text-white transition-[background-color,color] duration-300"
+  >
+    <!-- Real-time WebGL Navier-Stokes Fluid Cursor Canvas -->
+    <canvas
+      id="fluid"
+      class="fixed inset-0 w-full h-full pointer-events-none z-0"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- Subtle Architectural Watermark (Hero only) -->
+    <div
+      id="hero-watermark"
+      class="fixed inset-x-0 bottom-0 flex justify-center pointer-events-none select-none z-0 overflow-hidden"
+      aria-hidden="true"
+    >
+      <span
+        class="text-[22vw] sm:text-[18vw] lg:text-[14rem] font-extrabold tracking-tighter leading-[0.78] bg-gradient-to-b from-neutral-500/[0.08] to-neutral-500/0 dark:from-white/[0.05] dark:to-white/0 bg-clip-text text-transparent translate-y-4"
+      >
+        Mauricio
+      </span>
+    </div>
+
+    <!-- Single-Line Borderless Floating Header (cleanly separates on scroll) -->
+    <header
+      id="top-header"
+      class="fixed top-0 inset-x-0 z-30 transition-[background-color,border-color,backdrop-filter] duration-200 border-b border-transparent"
+    >
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
+        <!-- Left: Back (in chat/full) + Brand Wordmark + Plain Availability -->
+        <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+          <button
+            type="button"
+            id="back-home-btn"
+            aria-label={defaultContent.nav.home}
+            class="hidden items-center justify-center gap-1 size-7 sm:size-auto sm:px-2.5 sm:py-1.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] sm:bg-transparent sm:dark:bg-transparent text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span>←</span>
+            <span id="nav-home-label" class="hidden sm:inline">{defaultContent.nav.home}</span>
+          </button>
+
+          <button
+            type="button"
+            id="open-manifesto"
+            class="text-[14px] sm:text-[15px] font-bold tracking-tight text-black dark:text-white hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+            title={defaultContent.nav.manifestoTitle}
+            aria-label={defaultContent.nav.manifestoTitle}
+          >
+            Mauricio<span class="text-[rgb(1,113,227)] dark:text-[#60A5FA]">.</span>
+          </button>
+
+          <button
+            type="button"
+            id="nav-avail-btn"
+            data-quick-topic="contact"
+            class="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors duration-200 cursor-pointer whitespace-nowrap"
+          >
+            <span class="size-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
+            <span id="nav-avail-full">{defaultContent.nav.availableFull}</span>
+            <span id="nav-avail-short" class="hidden">{defaultContent.nav.availableShort}</span>
+          </button>
+        </div>
+
+        <!-- Right: Connected ES/EN Switch + Dark/Light + Full View -->
+        <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
+          <!-- Connected Segmented Language Control -->
+          <div
+            id="lang-switch"
+            role="group"
+            aria-label={defaultContent.nav.langAria}
+            class="inline-flex items-center p-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10"
+          >
+            <button
+              type="button"
+              data-lang-btn="es"
+              aria-pressed="true"
+              class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer"
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              data-lang-btn="en"
+              aria-pressed="false"
+              class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer"
+            >
+              EN
+            </button>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-pressed="false"
+            title={defaultContent.nav.switchToDark}
+            aria-label={defaultContent.nav.switchToDark}
+            class="size-7 sm:size-8 rounded-full bg-black/[0.05] dark:bg-white/[0.08] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 flex items-center justify-center text-[oklch(0.269_0_0)] dark:text-amber-300 hover:border-[rgb(1,113,227)] dark:hover:border-amber-400/50 active:scale-95 transition-[transform,border-color,color] duration-200 cursor-pointer shrink-0"
+          >
+            <svg
+              class="size-3.5 sm:size-4 block dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              class="size-3.5 sm:size-4 hidden dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="toggle-full-view"
+            aria-pressed="false"
+            class="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-full bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[12px] sm:text-[13px] font-medium text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 hover:border-[rgb(1,113,227)] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+          >
+            <span id="toggle-full-label">{defaultContent.nav.fullView}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: MONUMENTAL CONVERSATIONAL HERO                   -->
+    <!-- ========================================================= -->
+    <main
+      id="hero-stage"
+      class="relative z-10 min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-6 pt-20 pb-24"
+    >
+      <div class="w-full max-w-3xl flex flex-col items-center text-center">
+        <!-- Studio Portrait + Monumental Centered Display Headline -->
+        <div class="mb-6 relative group">
+          <div
+            class="relative size-28 sm:size-36 rounded-full p-1 bg-white/40 dark:bg-zinc-900/60 backdrop-blur-md border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.08)] dark:shadow-[0_18px_45px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+          >
+            <img
+              src={withBase("/mauricio-portrait.jpg")}
+              alt="Mauricio Montoya"
+              class="w-full h-full rounded-full object-cover object-top"
+            />
+          </div>
+        </div>
+
+        <p id="hero-greeting" class="text-[15px] sm:text-[17px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300">
+          {defaultContent.hero.greeting}
+        </p>
+
+        <h1
+          id="hero-headline"
+          class="mt-1.5 text-[clamp(2.25rem,7.2vw,5.25rem)] font-bold tracking-[-0.04em] text-black dark:text-white leading-[1.02] text-balance"
+        >
+          {defaultContent.hero.headline}
+        </h1>
+
+        <p
+          id="hero-subtitle"
+          class="mt-4 mx-auto text-[15px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 max-w-[48ch] leading-relaxed text-balance"
+        >
+          {defaultContent.hero.subtitle}
+        </p>
+
+        <!-- Primary Interactive Ask Bar -->
+        <form id="hero-ask-form" class="mt-7 w-full max-w-xl relative">
+          <div
+            class="flex items-end gap-2 p-1.5 pl-5 rounded-[26px] bg-white/45 dark:bg-zinc-900/70 backdrop-blur-2xl border border-[oklch(0.922_0_0)] dark:border-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-within:bg-white/80 dark:focus-within:bg-zinc-900 focus-within:border-[rgb(1,113,227)] transition-[background-color,border-color,box-shadow] duration-200"
+          >
+            <textarea
+              id="hero-ask-input"
+              rows="1"
+              autocomplete="off"
+              placeholder={defaultContent.hero.inputPlaceholder}
+              class="flex-1 bg-transparent text-[15px] leading-snug text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 placeholder:text-neutral-500 dark:placeholder:text-zinc-400 focus:outline-none py-2 min-w-0 resize-none max-h-[136px] overflow-y-auto no-scrollbar"
+            ></textarea>
+            <button
+              id="hero-send-btn"
+              type="submit"
+              aria-label={defaultContent.hero.sendAria}
+              class="size-10 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white flex items-center justify-center shrink-0 active:scale-95 transition-[transform,background-color] duration-200 cursor-pointer"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Initial Chat Suggestions (centered, wrapped cleanly with zero horizontal scroll) -->
+        <div id="hero-suggestions-wrap" class="mt-3.5 w-full max-w-2xl">
+          <div
+            id="hero-suggestions-list"
+            class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
+          >
+            {
+              defaultContent.chat.suggestions.map((s) => (
+                <button
+                  type="button"
+                  data-chat-suggestion={s.id}
+                  data-suggestion-topic={s.topic}
+                  data-question={s.question}
+                  class="px-3 py-1 rounded-full bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[12px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 hover:border-[rgb(1,113,227)] dark:hover:border-[#60A5FA] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+                >
+                  {s.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Connected 4-Destination Spatial Bar (Clean Apple Glass, Spotlight Border) -->
+        <div class="mt-5 w-full max-w-xl grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {HERO_CARDS.map((item) => (
+            <button
+              type="button"
+              data-quick-topic={item.key}
+              data-spotlight
+              data-accent-hex={item.hex}
+              style={`--accent-rgb: ${item.rgb};`}
+              class={`quick-card spotlight-card relative overflow-hidden group rounded-2xl bg-white/35 dark:bg-zinc-900/55 backdrop-blur-lg border border-[oklch(0.92_0.004_286.32)] dark:border-white/12 hover:bg-white/70 dark:hover:bg-zinc-900/85 hover:-translate-y-0.5 active:scale-95 py-3.5 px-2.5 flex flex-col items-center justify-center gap-1.5 transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${item.span || ""}`}
+            >
+              {item.key === "me" && (
+                <svg class={`relative z-10 size-[18px] ${item.iconCls}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4" /><path d="M20 21a8 8 0 0 0-16 0" />
+                </svg>
+              )}
+              {item.key === "projects" && (
+                <svg class={`relative z-10 size-[18px] ${item.iconCls}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="7" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              )}
+              {item.key === "skills" && (
+                <svg class={`relative z-10 size-[18px] ${item.iconCls}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 2 10 6.5v7L12 22 2 15.5v-7L12 2Z" /><path d="M12 22v-6.5" /><path d="m22 8.5-10 7-10-7" />
+                </svg>
+              )}
+              {item.key === "contact" && (
+                <svg class={`relative z-10 size-[18px] ${item.iconCls}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              )}
+              <span data-quick-label={item.key} class="relative z-10 text-[13px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 group-hover:text-black dark:group-hover:text-white">
+                {defaultContent.hero.quickCards[item.key]}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: CONVERSATIONAL WORKSPACE                         -->
+    <!-- ========================================================= -->
+    <section
+      id="chat-stage"
+      class="hidden relative z-10 min-h-screen flex-col items-center pt-20 pb-52 sm:pb-48 px-4 sm:px-6"
+    >
+      <!-- Compact Sticky Connected Segmented Section Dock -->
+      <div class="sticky top-[70px] z-20 w-full max-w-4xl flex flex-col items-center mb-6">
+        <nav
+          id="chat-section-dock"
+          aria-label="Secciones del portafolio"
+          class="relative inline-flex items-center gap-0.5 p-1 max-w-full overflow-x-auto no-scrollbar rounded-full bg-white/85 dark:bg-zinc-900/90 backdrop-blur-xl border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 shadow-[0_6px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
+        >
+          <span
+            id="chat-dock-indicator"
+            aria-hidden="true"
+            class="absolute top-1 bottom-1 left-0 rounded-full bg-[rgb(1,113,227)] opacity-0 pointer-events-none transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          ></span>
+          {DOCK_TOPICS.map((topic) => (
+            <button
+              type="button"
+              data-dock-topic={topic}
+              aria-pressed="false"
+              class="dock-pill relative z-10 shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[12px] sm:text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors duration-200 cursor-pointer whitespace-nowrap"
+            >
+              <span data-quick-label={topic}>{defaultContent.hero.quickCards[topic]}</span>
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Clean Single-Section View (Menu Navigation) -->
+      <div id="section-view" class="hidden w-full max-w-4xl"></div>
+
+      <!-- Conversational Chat Thread (Typed Questions & Suggestions) -->
+      <div id="chat-messages" class="hidden w-full max-w-4xl space-y-8"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: FULL SCANNABLE OVERVIEW                          -->
+    <!-- ========================================================= -->
+    <section
+      id="full-stage"
+      class="hidden relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-52 sm:pb-48 space-y-12"
+    >
+      <div class="flex flex-col sm:flex-row items-center gap-6 pb-8 border-b border-[oklch(0.922_0_0)] dark:border-white/10">
+        <img
+          src={withBase("/mauricio-portrait.jpg")}
+          alt="Mauricio Montoya"
+          class="size-20 rounded-full object-cover object-top border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 shrink-0"
+        />
+        <div class="text-center sm:text-left">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-black dark:text-white">
+            Mauricio Montoya
+          </h2>
+          <p id="full-bio" class="text-[15px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 mt-1.5 max-w-[62ch] text-balance sm:text-wrap">
+            {defaultContent.fullView.bio}
+          </p>
+        </div>
+      </div>
+
+      <div id="full-stage-content" class="space-y-12"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BILINGUAL INTERACTIVE SECTION TEMPLATES (ES & EN)         -->
+    <!-- ========================================================= -->
+    {
+      LANGS.map((lang) => {
+        const c = INTERACTIVO_CONTENT[lang];
+        const firstIntent = c.contactIntents[0];
+        const initialMailto = `mailto:mmontoyaabadia@gmail.com?subject=${encodeURIComponent(firstIntent.subject)}&body=${encodeURIComponent(firstIntent.body)}`;
+        return (
+          <>
+            <!-- ===================================================== -->
+            <!-- 1. SOBRE MÍ: EDITORIAL TYPOGRAPHIC SHEET (NO NESTING) -->
+            <!-- ===================================================== -->
+            <template id={`tpl-me-${lang}`}>
+              <div
+                data-card="me"
+                class="rounded-3xl bg-white/65 dark:bg-zinc-900/70 backdrop-blur-xl border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 p-6 sm:p-9 space-y-7"
+              >
+                <!-- Clean Identity Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                  <img
+                    src={withBase("/mauricio-portrait.jpg")}
+                    alt="Mauricio Montoya"
+                    class="size-16 rounded-2xl object-cover object-top shrink-0"
+                  />
+                  <div class="space-y-1.5">
+                    <h3 class="text-[22px] font-bold tracking-tight text-black dark:text-white">
+                      {c.meCard.heading}
+                    </h3>
+                    <p class="text-[15px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300 leading-relaxed max-w-[62ch]">
+                      {c.meCard.bio}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Hairline Live Typographic Strip (tabular-nums, zero bordered cages) -->
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-3.5 border-y border-[oklch(0.922_0_0)] dark:border-white/10 text-[13px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 tabular-nums">
+                  <span>
+                    <strong class="font-semibold text-black dark:text-white">Cartago, Colombia</strong>
+                  </span>
+                  <span>
+                    <strong class="font-semibold text-black dark:text-white">{c.meCard.bentoExpValue}</strong>
+                    {" · "}
+                    {c.meCard.bentoExpLabel}
+                  </span>
+                  <span>
+                    <strong class="font-semibold text-black dark:text-white">{c.meCard.bentoFocusValue}</strong>
+                  </span>
+                </div>
+
+                <!-- Editorial Hairline Career Timeline -->
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <p class="text-[15px] font-semibold text-black dark:text-white min-w-0">
+                      {c.meCard.timelineLabel}
+                    </p>
+                    <!-- Connected Segmented Filter -->
+                    <div
+                      role="group"
+                      class="inline-flex items-center p-0.5 max-w-full overflow-x-auto no-scrollbar shrink-0 rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10"
+                    >
+                      <button
+                        type="button"
+                        data-exp-filter="all"
+                        aria-pressed="true"
+                        class="seg-btn px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer"
+                      >
+                        {c.meCard.filterAll}
+                      </button>
+                      <button
+                        type="button"
+                        data-exp-filter="eng"
+                        aria-pressed="false"
+                        class="seg-btn px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer"
+                      >
+                        {c.meCard.filterEng}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="divide-y divide-[oklch(0.922_0_0)] dark:divide-white/10">
+                    {c.experience.map((exp, idx) => (
+                      <div
+                        data-exp-item
+                        data-exp-kind={exp.kind}
+                        class="group py-4 first:pt-1 last:pb-0 transition-colors duration-200"
+                      >
+                        <button
+                          type="button"
+                          data-exp-toggle
+                          aria-expanded={idx === 0 ? "true" : "false"}
+                          aria-controls={`exp-panel-${lang}-${idx}`}
+                          class="w-full text-left cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(1,113,227)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900"
+                        >
+                          <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0 flex-1 space-y-0.5">
+                              <p class="font-semibold text-[15px] leading-snug text-black dark:text-white group-hover:text-[rgb(1,113,227)] dark:group-hover:text-[#60A5FA] transition-colors duration-200">
+                                <span>{exp.role}</span>
+                                <span class="hidden sm:inline font-normal text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400">
+                                  {" · "}{exp.company}
+                                </span>
+                              </p>
+                              <p class="sm:hidden text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 leading-snug">
+                                {exp.company}
+                              </p>
+                              <p class="sm:hidden text-[12px] text-neutral-500 dark:text-zinc-500 tabular-nums pt-0.5">
+                                {exp.period}
+                              </p>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-[13px] text-neutral-500 dark:text-zinc-400 tabular-nums shrink-0 pt-0.5">
+                              <span class="hidden sm:inline">{exp.period}</span>
+                              <span
+                                data-exp-chevron
+                                aria-hidden="true"
+                                class="exp-chevron-badge size-7 rounded-full bg-black/[0.045] dark:bg-white/[0.07] group-hover:bg-[rgb(1,113,227)]/12 group-hover:text-[rgb(1,113,227)] dark:group-hover:bg-[#60A5FA]/15 dark:group-hover:text-[#60A5FA] flex items-center justify-center transition-[background-color,color,transform] duration-200"
+                              >
+                                <svg class="exp-chevron-svg size-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="m6 9 6 6 6-6" />
+                                </svg>
+                              </span>
+                            </div>
+                          </div>
+                          <p class="text-[15px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 mt-1.5 leading-relaxed max-w-[65ch]">
+                            {exp.desc}
+                          </p>
+                        </button>
+
+                        <div id={`exp-panel-${lang}-${idx}`} data-exp-panel class={`exp-panel-grid ${idx === 0 ? "is-open" : ""}`}>
+                          <div class="overflow-hidden">
+                            <div class="pt-3 pl-4 mt-3 border-l-2 border-[rgb(1,113,227)] dark:border-[#60A5FA] space-y-2.5">
+                              <ul class="space-y-1.5 text-[15px] text-[oklch(0.21_0.006_285.885)] dark:text-zinc-300 leading-relaxed max-w-[65ch]">
+                                {exp.highlights.map((h) => (
+                                  <li class="flex items-start gap-2">
+                                    <span class="text-[rgb(1,113,227)] dark:text-[#60A5FA] mt-0.5">•</span>
+                                    <span>{h}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                              <p class="text-[13px] text-neutral-500 dark:text-zinc-400">
+                                {exp.techs.join(" · ")}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <!-- How I Work (Editorial 2x2 Hairline Grid, zero nested boxes) -->
+                <div class="pt-5 border-t border-[oklch(0.922_0_0)] dark:border-white/10 space-y-4">
+                  <div class="space-y-1">
+                    <h4 class="text-[17px] font-bold tracking-tight text-black dark:text-white">
+                      {c.meCard.howIWorkHeading}
+                    </h4>
+                    <p class="text-[13px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400">
+                      {c.meCard.howIWorkSubtitle}
+                    </p>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                    {c.meCard.howIWorkItems.map((item) => (
+                      <div class="space-y-1">
+                        <p class="text-[14px] font-semibold text-black dark:text-white">
+                          {item.title}
+                        </p>
+                        <p class="text-[13px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 leading-relaxed">
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <!-- Education & Certifications Hairline Strip (from real CV) -->
+                <div class="pt-5 border-t border-[oklch(0.922_0_0)] dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+                  <div class="space-y-1">
+                    <p class="font-semibold text-black dark:text-white">
+                      {lang === "en" ? "Education" : "Educación"}
+                    </p>
+                    <p class="text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300">
+                      {lang === "en"
+                        ? "Systems Engineering & IT Technologist · COTECNOVA (2017–2022)"
+                        : "Ingeniería de Sistemas y Tecnólogo en Sistemas · COTECNOVA (2017–2022)"}
+                    </p>
+                  </div>
+                  <div class="space-y-1">
+                    <p class="font-semibold text-black dark:text-white">
+                      {lang === "en" ? "Specialized Training" : "Formación Complementaria"}
+                    </p>
+                    <p class="text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300">
+                      {lang === "en"
+                        ? "AWS Certified Solutions Architect Associate SAA-C03 (In progress) · Software Architecture Diploma · Laravel · Advanced ReactJS · Production Next.js"
+                        : "AWS Certified Solutions Architect Associate SAA-C03 (En curso) · Diplomado Arquitectura de Software · Laravel · ReactJS Avanzado · Next.js Producción"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </template>
+
+            <!-- ===================================================== -->
+            <!-- 2. PROYECTOS: PANORAMA & 3D GITHUB DECK               -->
+            <!-- ===================================================== -->
+            <template id={`tpl-projects-${lang}`}>
+              <div
+                data-card="projects"
+                tabindex="0"
+                class="rounded-3xl bg-white/65 dark:bg-zinc-900/70 backdrop-blur-xl border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 p-6 sm:p-9 space-y-8 focus:outline-none"
+              >
+                <!-- PART A: SPACIOUS ENGINEERING CASE STUDY PANORAMA (9 Real Projects -> Dedicated /proyectos/[slug]) -->
+                <div class="space-y-6">
+                  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div class="space-y-1 min-w-0">
+                      <h3 class="text-[22px] font-bold tracking-tight text-black dark:text-white">
+                        {lang === "en" ? "Real projects & interactive emulators" : "Panorama de proyectos y emuladores reales"}
+                      </h3>
+                      <p class="text-[13px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 max-w-[66ch]">
+                        {lang === "en"
+                          ? "Each project opens in its own dedicated full-screen case study with the real business problem, the solution built, technology stack, and an interactive React emulator."
+                          : "Cada proyecto abre su propia pantalla dedicada con el problema real, la solución implementada, la tecnología aplicada y su emulador interactivo en React."}
+                      </p>
+                    </div>
+
+                    <div
+                      role="group"
+                      class="inline-flex items-center p-0.5 max-w-full overflow-x-auto no-scrollbar rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0"
+                    >
+                      <button type="button" data-case-filter="all" aria-pressed="true" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                        {lang === "en" ? `All (${PROJECT_CASE_STUDIES.length})` : `Todos (${PROJECT_CASE_STUDIES.length})`}
+                      </button>
+                      <button type="button" data-case-filter="fintech" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                        FinTech
+                      </button>
+                      <button type="button" data-case-filter="enterprise" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                        Enterprise
+                      </button>
+                      <button type="button" data-case-filter="web" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                        Web
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Clean Editorial Hairline List (Zero nested card cages) -->
+                  <div class="divide-y divide-[oklch(0.922_0_0)] dark:divide-white/10 border-y border-[oklch(0.922_0_0)] dark:border-white/10">
+                    {PROJECT_CASE_STUDIES.map((study) => {
+                      const copy = study[lang];
+                      return (
+                        <article
+                          data-case-item
+                          data-case-cat={study.category}
+                          class="py-5 space-y-3"
+                        >
+                          <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                              <span
+                                class="size-2.5 rounded-full shrink-0"
+                                style={`background-color: ${study.accentHex};`}
+                                aria-hidden="true"
+                              ></span>
+                              <h4 class="text-[17px] font-bold tracking-tight text-black dark:text-white">
+                                {copy.title}
+                              </h4>
+                            </div>
+                            <span class="text-[13px] text-neutral-500 dark:text-zinc-400">
+                              {copy.domain}
+                            </span>
+                          </div>
+
+                          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-[14px] leading-relaxed">
+                            <p class="text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400">
+                              <strong class="font-semibold text-black dark:text-zinc-200">
+                                {lang === "en" ? "Problem: " : "Problema: "}
+                              </strong>
+                              {copy.summaryProblem}
+                            </p>
+                            <p class="text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300">
+                              <strong class="font-semibold text-amber-600 dark:text-amber-400">
+                                {lang === "en" ? "Architecture: " : "Arquitectura: "}
+                              </strong>
+                              {copy.summaryDecision}
+                            </p>
+                            <p class="text-[oklch(0.21_0.006_285.885)] dark:text-zinc-300">
+                              <strong class="font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA]">
+                                {lang === "en" ? "Solution: " : "Solución: "}
+                              </strong>
+                              {copy.summarySolution}
+                            </p>
+                          </div>
+
+                          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pt-1">
+                            <a
+                              href={withBase(`/proyectos/${study.slug}`)}
+                              class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white text-[13px] font-semibold transition-colors duration-200 shrink-0"
+                            >
+                              <span>
+                                {study.hasInteractiveEmulator
+                                  ? lang === "en"
+                                    ? "Open interactive emulator & case"
+                                    : "Abrir emulador y caso de estudio"
+                                  : lang === "en"
+                                    ? "View case study"
+                                    : "Ver caso de estudio"}
+                              </span>
+                              <span aria-hidden="true">→</span>
+                            </a>
+                            <p class="font-mono text-[12px] text-neutral-500 dark:text-zinc-400 leading-relaxed sm:text-right">
+                              {study.stack.join(" · ")}
+                            </p>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <!-- PART B: FEATURED WEB & GITHUB PROJECTS 3D COVERFLOW -->
+                <div class="pt-7 border-t border-[oklch(0.922_0_0)] dark:border-white/10 space-y-6">
+                <!-- Header + Connected Segmented Category Filter -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div class="space-y-1 min-w-0">
+                    <h4 class="text-[22px] font-bold tracking-tight text-black dark:text-white">
+                      {c.projectsCard.heading}
+                    </h4>
+                    <p class="text-[13px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400">
+                      {c.projectsCard.dragHint}
+                    </p>
+                  </div>
+
+                  <div
+                    role="group"
+                    class="inline-flex items-center p-0.5 max-w-full overflow-x-auto no-scrollbar rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0"
+                  >
+                    <button type="button" data-proj-filter="all" aria-pressed="true" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      {c.projectsCard.filterAll}
+                    </button>
+                    <button type="button" data-proj-filter="nextjs" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      {c.projectsCard.filterNextjs}
+                    </button>
+                    <button type="button" data-proj-filter="fullstack" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      {c.projectsCard.filterFullstack}
+                    </button>
+                    <button type="button" data-proj-filter="cms" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      {c.projectsCard.filterCms}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 3D Draggable Coverflow Stage -->
+                <div
+                  data-deck-stage
+                  class="deck-stage relative h-[250px] sm:h-[310px] w-full flex items-center justify-center overflow-hidden select-none cursor-grab active:cursor-grabbing"
+                >
+                  {c.projects.map((project, idx) => (
+                    <article
+                      data-deck-slide={idx}
+                      data-proj-cat={project.category}
+                      data-pm-title={project.title}
+                      data-pm-badge={project.badge}
+                      data-pm-desc={project.desc}
+                      data-pm-problem={project.problem}
+                      data-pm-solution={project.solution}
+                      data-pm-stack={project.stack.join("|")}
+                      data-pm-link={withBase(project.link)}
+                      class="deck-slide absolute w-[82%] sm:w-[64%] max-w-[490px] rounded-2xl overflow-hidden bg-neutral-900 border border-black/15 dark:border-white/15 shadow-[0_22px_50px_rgba(0,0,0,0.2)] dark:shadow-[0_22px_55px_rgba(0,0,0,0.65)]"
+                    >
+                      <!-- Minimal macOS Browser Bar (no decorative chips over screenshots) -->
+                      <div class="flex items-center justify-between px-3.5 py-2 bg-neutral-100 dark:bg-zinc-900 border-b border-black/10 dark:border-white/10">
+                        <div class="flex items-center gap-1.5" aria-hidden="true">
+                          <span class="size-2.5 rounded-full bg-[#FF5F56]"></span>
+                          <span class="size-2.5 rounded-full bg-[#FFBD2E]"></span>
+                          <span class="size-2.5 rounded-full bg-[#27C93F]"></span>
+                        </div>
+                        <span class="text-[12px] text-neutral-500 dark:text-zinc-400 truncate max-w-[200px]">
+                          {getDomain(project.link)}
+                        </span>
+                        <span class="w-8" aria-hidden="true"></span>
+                      </div>
+
+                      <div class="aspect-[16/9] bg-neutral-950 overflow-hidden">
+                        <img
+                          src={withBase(project.image)}
+                          alt={`${c.projectsCard.screenshotPrefix}${project.title}`}
+                          draggable="false"
+                          class="w-full h-full object-cover object-top pointer-events-none"
+                        />
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <!-- Active Project Editorial Detail Sheet (1px Hairline, 1 Primary CTA) -->
+                <div class="pt-5 border-t border-[oklch(0.922_0_0)] dark:border-white/10 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-3">
+                      <h4 data-deck-title class="text-[22px] font-bold tracking-tight text-black dark:text-white">
+                        {c.projects[0].title}
+                      </h4>
+                      <span
+                        data-deck-match
+                        class="hidden text-[13px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA]"
+                      >
+                        · {c.chat.matchBadge}
+                      </span>
+                    </div>
+
+                    <!-- Deck Navigation Controls -->
+                    <div class="flex items-center gap-2 tabular-nums">
+                      <button
+                        type="button"
+                        data-deck-prev
+                        aria-label={c.projectsCard.prevAria}
+                        class="size-8 rounded-full bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/10 dark:hover:bg-white/15 text-black dark:text-white flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                      >
+                        ←
+                      </button>
+                      <span data-deck-counter class="text-[13px] font-medium text-neutral-500 dark:text-zinc-400 min-w-[3.2rem] text-center">
+                        1 / {c.projects.length}
+                      </span>
+                      <button
+                        type="button"
+                        data-deck-next
+                        aria-label={c.projectsCard.nextAria}
+                        class="size-8 rounded-full bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/10 dark:hover:bg-white/15 text-black dark:text-white flex items-center justify-center transition-colors duration-200 cursor-pointer"
+                      >
+                        →
+                      </button>
+                    </div>
+                  </div>
+
+                  <p data-deck-desc class="text-[15px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300 leading-relaxed max-w-[65ch]">
+                    {c.projects[0].desc}
+                  </p>
+
+                  <!-- Inline Editorial Problem & Solution Split (No Nested Cards) -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                    <div class="space-y-1">
+                      <p class="text-[13px] font-semibold text-neutral-500 dark:text-zinc-400">
+                        {c.projectModal.problemLabel}
+                      </p>
+                      <p data-deck-problem class="text-[15px] text-[oklch(0.21_0.006_285.885)] dark:text-zinc-300 leading-relaxed">
+                        {c.projects[0].problem}
+                      </p>
+                    </div>
+                    <div class="space-y-1">
+                      <p class="text-[13px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA]">
+                        {c.projectModal.solutionLabel}
+                      </p>
+                      <p data-deck-solution class="text-[15px] text-[oklch(0.21_0.006_285.885)] dark:text-zinc-300 leading-relaxed">
+                        {c.projects[0].solution}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[oklch(0.922_0_0)] dark:border-white/10">
+                    <a
+                      data-deck-live
+                      href={withBase(c.projects[0].link)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white text-[13px] font-semibold transition-colors duration-200"
+                    >
+                      <span>{c.projectsCard.openSiteTitle}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <p data-deck-stack class="text-[13px] text-neutral-500 dark:text-zinc-400">
+                      {c.projects[0].stack.join(" · ")}
+                    </p>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </template>
+
+            <!-- ===================================================== -->
+            <!-- 4. STACK & AWS: 60FPS PHYSICS FORCE-GRAPH + AWS VPC   -->
+            <!-- ===================================================== -->
+            <template id={`tpl-skills-${lang}`}>
+              <div
+                data-card="skills"
+                class="rounded-3xl bg-white/65 dark:bg-zinc-900/70 backdrop-blur-xl border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 p-6 sm:p-9 space-y-6"
+              >
+                <!-- Header + Connected Segmented Cluster Filter -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div class="space-y-1 min-w-0">
+                    <h3 class="text-[22px] font-bold tracking-tight text-black dark:text-white">
+                      {c.skillsCard.heading}
+                    </h3>
+                    <p class="text-[13px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400">
+                      {c.skillsCard.headingHint}
+                    </p>
+                  </div>
+
+                  <div
+                    role="group"
+                    class="inline-flex items-center p-0.5 max-w-full overflow-x-auto no-scrollbar rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0"
+                  >
+                    <button type="button" data-graph-cluster="all" aria-pressed="true" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      {c.skillsCard.clusterAll}
+                    </button>
+                    <button type="button" data-graph-cluster="0" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      {c.skillsCard.clusterFrontend}
+                    </button>
+                    <button type="button" data-graph-cluster="1" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      {c.skillsCard.clusterBackend}
+                    </button>
+                    <button type="button" data-graph-cluster="2" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      {c.skillsCard.clusterAws}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 60fps Interactive Physics Force-Graph Canvas -->
+                <div class="relative w-full h-[300px] sm:h-[320px] rounded-2xl bg-black/[0.025] dark:bg-black/40 border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 overflow-hidden">
+                  <canvas data-stack-canvas class="w-full h-full block"></canvas>
+                </div>
+
+                <!-- Semantic Tech Data Source (screen-reader accessible + indexed by PortfolioChatEngine) -->
+                <div class="sr-only" aria-hidden="true">
+                  {c.stackGroups.map((group, gIdx) =>
+                    group.items.map((tech) => {
+                      const relatedTopic =
+                        /next|react|javascript|html|sass|flutter|dart|typescript|node|express|keycloak|postgres|redis|firebase|aws|docker|jest|playwright|sentry|nest|laravel|cakephp|php|python|langgraph|langchain|git/i.test(
+                          tech.name
+                        )
+                          ? "projects"
+                          : "me";
+                      return (
+                        <button
+                          type="button"
+                          data-tech-pill
+                          data-tech-name={tech.name}
+                          data-tech-proof={tech.proof}
+                          data-tech-group={gIdx}
+                          data-tech-topic={relatedTopic}
+                        >
+                          {tech.name}
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+
+                <!-- Clean 1px-Divided Live Evidence Rail (zero nested boxes) -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 border-y border-[oklch(0.922_0_0)] dark:border-white/10">
+                  <div class="space-y-1">
+                    <p data-proof-title class="text-[13px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA]">
+                      {c.skillsCard.proofPrefix}
+                      {c.stackGroups[0].items[0].name}
+                    </p>
+                    <p data-proof-text class="text-[15px] text-black dark:text-zinc-100 leading-relaxed max-w-[60ch]">
+                      {c.stackGroups[0].items[0].proof}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-proof-jump="projects"
+                    class="self-start sm:self-center shrink-0 text-[13px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA] hover:underline cursor-pointer whitespace-nowrap"
+                  >
+                    {c.skillsCard.proofOpenPrefix}{c.hero.quickCards.projects} →
+                  </button>
+                </div>
+
+                <!-- Active AWS Certification Path (Hairline Strip, zero nested boxes) -->
+                <div class="pt-5 border-t border-[oklch(0.922_0_0)] dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="space-y-1 max-w-[65ch]">
+                    <p class="text-[15px] font-semibold text-black dark:text-white">
+                      {lang === "en"
+                        ? "Currently studying: AWS Certified Solutions Architect Associate (SAA-C03)"
+                        : "En formación activa: AWS Certified Solutions Architect Associate (SAA-C03)"}
+                    </p>
+                    <p class="text-[13px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 leading-relaxed">
+                      {lang === "en"
+                        ? "Deepening cloud architecture fundamentals (VPC, IAM, EC2, ALB, RDS, S3, Serverless & fault tolerance) to complement web, mobile, and backend engineering."
+                        : "Profundizando en arquitectura cloud (VPC, IAM, EC2, ALB, RDS, S3, Serverless y tolerancia a fallos) para complementar el desarrollo web, móvil y backend."}
+                    </p>
+                  </div>
+                  <span class="font-mono text-[12px] font-medium text-[rgb(1,113,227)] dark:text-[#60A5FA] shrink-0">
+                    {lang === "en" ? "SAA-C03 · In progress" : "SAA-C03 · En curso"}
+                  </span>
+                </div>
+              </div>
+            </template>
+
+            <!-- ===================================================== -->
+            <!-- 5. CONTACTO: 3D METALLIC CARD + HAIRLINE COMPOSE      -->
+            <!-- ===================================================== -->
+            <template id={`tpl-contact-${lang}`}>
+              <div
+                data-card="contact"
+                class="rounded-3xl bg-white/65 dark:bg-zinc-900/70 backdrop-blur-xl border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 p-6 sm:p-9"
+              >
+                <div class="grid grid-cols-1 lg:grid-cols-[290px_1fr] gap-8 items-start">
+                  <!-- LEFT: 3D METALLIC CONTACT POSTER (Apple Card Tactile Feel) -->
+                  <div class="space-y-4">
+                    <div
+                      data-tilt-card
+                      class="tilt-card relative rounded-2xl p-5 bg-gradient-to-br from-[#111827] via-[#0B1220] to-[#1E293B] text-white border border-white/15 shadow-[0_20px_44px_rgba(0,0,0,0.22)] overflow-hidden space-y-4"
+                    >
+                      <span class="tilt-glare pointer-events-none" aria-hidden="true"></span>
+                      <div class="relative z-10 flex items-center gap-3">
+                        <img
+                          src={withBase("/mauricio-portrait.jpg")}
+                          alt="Mauricio Montoya"
+                          class="size-12 rounded-full object-cover object-top border border-white/25"
+                        />
+                        <div>
+                          <p class="text-[15px] font-bold text-white">Mauricio Montoya</p>
+                          <p class="text-[13px] text-slate-300">Cartago, Colombia</p>
+                        </div>
+                      </div>
+
+                      <div class="relative z-10 pt-3 border-t border-white/15 space-y-1.5 text-[13px] tabular-nums">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-slate-400">{c.contactCard.tzMauricioLabel}</span>
+                          <span data-live-cot class="font-semibold text-white">--:--</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-slate-400">{c.contactCard.tzVisitorLabel}</span>
+                          <span data-live-visitor class="font-semibold text-sky-300">--:--</span>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        data-copy-email="mmontoyaabadia@gmail.com"
+                        class="relative z-10 w-full flex items-center justify-between gap-2 pt-3 pb-0.5 border-t border-white/15 text-left text-[13px] text-slate-200 hover:text-white transition-colors duration-200 cursor-pointer"
+                      >
+                        <span class="truncate">mmontoyaabadia@gmail.com</span>
+                        <span data-copy-badge class="font-semibold text-sky-300 shrink-0">{c.contactCard.copy}</span>
+                      </button>
+                    </div>
+
+                    <!-- Clean Typographic Social Links -->
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 px-1 text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300">
+                      <a href="https://www.linkedin.com/in/mauricio-montoya-abadia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200">
+                        <LinkedInIcon class="size-4" /> LinkedIn
+                      </a>
+                      <a href="https://github.com/hvmble" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200">
+                        <GitHubIcon class="size-4" /> GitHub
+                      </a>
+                      <a href="https://www.instagram.com/mamoabadia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200">
+                        <InstagramIcon class="size-4" /> Instagram
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- RIGHT: HAIRLINE QUICK COMPOSE (Connected Segmented Intent + 1 Primary CTA) -->
+                  <div class="space-y-5 min-w-0">
+                    <div class="space-y-1">
+                      <h3 class="text-[22px] font-bold tracking-tight text-black dark:text-white">
+                        {c.contactCard.heading}
+                      </h3>
+                      <p class="text-[15px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400">
+                        {c.contactCard.subtitle}
+                      </p>
+                    </div>
+
+                    <!-- Responsive Intent Control: clean pill chips on mobile, connected segmented control on sm+ -->
+                    <div
+                      role="group"
+                      class="flex flex-wrap gap-1.5 sm:inline-flex sm:flex-nowrap sm:gap-0 sm:items-center sm:p-0.5 sm:max-w-full sm:overflow-x-auto no-scrollbar sm:rounded-full sm:bg-black/[0.05] sm:dark:bg-white/[0.07] sm:border sm:border-[oklch(0.92_0.004_286.32)] sm:dark:border-white/10"
+                    >
+                      {c.contactIntents.map((intent, idx) => (
+                        <button
+                          type="button"
+                          data-intent-btn
+                          data-subject={intent.subject}
+                          data-body={intent.body}
+                          aria-pressed={idx === 0 ? "true" : "false"}
+                          class="seg-btn shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-black/[0.05] dark:bg-white/[0.07] sm:bg-transparent sm:dark:bg-transparent transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap"
+                        >
+                          {intent.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <!-- Borderless Hairline Draft Fields -->
+                    <div class="divide-y divide-[oklch(0.922_0_0)] dark:divide-white/10 border-y border-[oklch(0.922_0_0)] dark:border-white/10">
+                      <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 py-3 text-[15px]">
+                        <span class="text-[12px] sm:text-[13px] font-medium text-neutral-500 dark:text-zinc-400 shrink-0">
+                          {c.contactCard.subjectLabel}
+                        </span>
+                        <input
+                          type="text"
+                          data-compose-subject
+                          value={firstIntent.subject}
+                          class="w-full sm:flex-1 bg-transparent text-[14px] sm:text-[15px] text-black dark:text-white font-medium focus:outline-none min-w-0"
+                        />
+                      </label>
+                      <label class="block py-3">
+                        <textarea
+                          data-compose-body
+                          rows="3"
+                          aria-label={c.contactCard.messageLabel}
+                          class="w-full bg-transparent text-[15px] text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 leading-relaxed focus:outline-none resize-none"
+                        >{firstIntent.body}</textarea>
+                      </label>
+                    </div>
+
+                    <!-- Single Primary CTA + Subtle Inline Copy Action -->
+                    <div class="flex flex-wrap items-center gap-4">
+                      <a
+                        data-intent-mailto
+                        href={initialMailto}
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white text-[15px] font-semibold active:scale-95 transition-[transform,background-color] duration-200"
+                      >
+                        <MailIcon class="size-4" />
+                        <span>{c.contactCard.sendEmail}</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        data-copy-message
+                        class="text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200 cursor-pointer"
+                      >
+                        <span data-copy-msg-label>{c.contactCard.copyMessage}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </>
+        );
+      })
+    }
+
+    <!-- ========================================================= -->
+    <!-- PERSISTENT VIEWPORT-FIXED CHAT COMPOSER (Gemini/ChatGPT)  -->
+    <!-- Direct child of <body> so ancestor transforms never trap  -->
+    <!-- position: fixed while scrolling tall content.             -->
+    <!-- ========================================================= -->
+    <div
+      id="chat-composer-dock"
+      class="hidden fixed bottom-0 inset-x-0 z-30 pt-3 pb-4 px-4 bg-white/92 dark:bg-[#09090B]/92 backdrop-blur-xl border-t border-[oklch(0.922_0_0)] dark:border-white/10 transition-colors duration-300"
+    >
+      <div class="max-w-2xl mx-auto pointer-events-auto space-y-2">
+        <!-- Collapsible Question Suggestions Strip (clicked items disappear permanently) -->
+        <div id="chat-suggestions-wrap" class="space-y-1">
+          <div class="flex items-center justify-between px-1">
+            <span
+              id="chat-suggestions-heading"
+              class="text-[13px] font-medium text-neutral-500 dark:text-zinc-400"
+            >
+              {defaultContent.chat.suggestionsHeading}
+            </span>
+            <button
+              type="button"
+              id="toggle-chat-suggestions"
+              aria-expanded="true"
+              class="text-[13px] text-neutral-500 dark:text-zinc-400 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200 cursor-pointer"
+            >
+              {defaultContent.chat.hideSuggestions}
+            </button>
+          </div>
+          <div
+            id="chat-suggestions-list"
+            class="suggestions-scroll flex items-center gap-1.5 overflow-x-auto pb-2"
+          >
+            {
+              defaultContent.chat.suggestions.map((s) => (
+                <button
+                  type="button"
+                  data-chat-suggestion={s.id}
+                  data-suggestion-topic={s.topic}
+                  data-question={s.question}
+                  class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[13px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 hover:border-[rgb(1,113,227)] dark:hover:border-[#60A5FA] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer"
+                >
+                  {s.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <form id="chat-ask-form">
+          <div
+            class="flex items-end gap-2 p-1.5 pl-4 rounded-[26px] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-[oklch(0.922_0_0)] dark:border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.6)] focus-within:border-[rgb(1,113,227)] transition-colors duration-200"
+          >
+            <textarea
+              id="chat-ask-input"
+              rows="1"
+              autocomplete="off"
+              placeholder={defaultContent.chat.inputPlaceholder}
+              class="flex-1 bg-transparent text-[15px] leading-snug text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 placeholder:text-neutral-500 dark:placeholder:text-zinc-400 focus:outline-none py-1.5 min-w-0 resize-none max-h-[136px] overflow-y-auto no-scrollbar"
+            ></textarea>
+            <button
+              id="chat-send-btn"
+              type="submit"
+              aria-label={defaultContent.chat.sendAria}
+              class="size-9 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white flex items-center justify-center shrink-0 active:scale-95 transition-[transform,background-color] duration-200 cursor-pointer"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes cardPulseOut {
+    from {
+      opacity: 0.9;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes stageReveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .msg-enter {
+    animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .stage-reveal {
+    animation: stageReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Scrolled or non-hero header clean separation */
+  #top-header.is-scrolled,
+  #top-header.is-solid {
+    background-color: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom-color: oklch(0.92 0.004 286.32);
+  }
+
+  :global(.dark) #top-header.is-scrolled,
+  :global(.dark) #top-header.is-solid {
+    background-color: rgba(9, 9, 11, 0.88);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Cursor-Reactive Spotlight */
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      170px circle at var(--mx, -200px) var(--my, -200px),
+      rgba(var(--accent-rgb, 1, 113, 227), 0.16),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 0;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  /* 3D Draggable Coverflow Deck */
+  .deck-stage {
+    perspective: 1100px;
+    touch-action: pan-y;
+  }
+
+  .deck-slide {
+    transform-style: preserve-3d;
+    transition:
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease;
+    will-change: transform, opacity;
+  }
+
+  .deck-stage.is-dragging .deck-slide {
+    transition: none;
+  }
+
+  /* Subtle 3D Metallic Tilt + Glare */
+  .tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .tilt-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      240px circle at var(--gx, 50%) var(--gy, 0%),
+      rgba(255, 255, 255, 0.2),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    z-index: 20;
+  }
+
+  .tilt-card:hover .tilt-glare {
+    opacity: 1;
+  }
+
+  /* Floating Section Micro-Dock Active Pill Text */
+  .dock-pill[aria-pressed="true"] {
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+
+  /* Smooth CSS Grid-Rows Accordion + Accessible Circular Chevron */
+  [data-exp-toggle][aria-expanded="true"] .exp-chevron-badge {
+    background-color: rgba(1, 113, 227, 0.12);
+    color: rgb(1, 113, 227);
+  }
+
+  :global(.dark) [data-exp-toggle][aria-expanded="true"] .exp-chevron-badge {
+    background-color: rgba(96, 165, 250, 0.18);
+    color: #60a5fa;
+  }
+
+  [data-exp-toggle][aria-expanded="true"] .exp-chevron-svg {
+    transform: rotate(180deg);
+  }
+
+  .exp-panel-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0.4;
+    transition:
+      grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+
+  .exp-panel-grid.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* Connected Segmented Controls */
+  .lang-btn,
+  .seg-btn {
+    color: oklch(0.373 0.034 259.733);
+  }
+
+  :global(.dark) .lang-btn,
+  :global(.dark) .seg-btn {
+    color: #a1a1aa;
+  }
+
+  .lang-btn[aria-pressed="true"],
+  .seg-btn[aria-pressed="true"] {
+    background-color: rgb(1, 113, 227);
+    color: #ffffff;
+  }
+
+  /* Fortis Tabs & iPhone Dynamic Island / Holographic Pass */
+  .fortis-tab {
+    color: #94a3b8;
+  }
+
+  .fortis-tab[aria-pressed="true"] {
+    background-color: #0171e3;
+    color: #ffffff;
+  }
+
+  .dynamic-island.is-expanded {
+    min-width: 150px;
+    border-color: rgba(96, 165, 250, 0.45);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+  }
+
+  .holo-pass {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .holo-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      170px circle at var(--hx, 25%) var(--hy, 20%),
+      rgba(96, 165, 250, 0.42),
+      rgba(167, 139, 250, 0.22) 38%,
+      rgba(52, 211, 153, 0.14) 60%,
+      transparent 78%
+    );
+    mix-blend-mode: screen;
+    opacity: 0.75;
+  }
+
+  .phone-tab-btn {
+    color: #94a3b8;
+  }
+
+  .phone-tab-btn[aria-pressed="true"] {
+    background-color: rgba(1, 113, 227, 0.24);
+    color: #ffffff;
+  }
+
+  /* Minimal Architectural AWS VPC Nodes */
+  .aws-node {
+    background-color: transparent;
+    border-color: oklch(0.88 0.004 286.32);
+    color: oklch(0.45 0.01 285);
+    opacity: 0.48;
+  }
+
+  .aws-node .aws-dot {
+    background-color: oklch(0.75 0.01 285);
+  }
+
+  .aws-node.is-lit {
+    background-color: rgba(1, 113, 227, 0.08);
+    border-color: rgb(1, 113, 227);
+    color: oklch(0.141 0.005 285.823);
+    opacity: 1;
+  }
+
+  .aws-node.is-lit .aws-dot {
+    background-color: #10b981;
+  }
+
+  :global(.dark) .aws-node {
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #71717a;
+  }
+
+  :global(.dark) .aws-node.is-lit {
+    background-color: rgba(1, 113, 227, 0.18);
+    border-color: #60a5fa;
+    color: #f4f4f5;
+    opacity: 1;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .suggestions-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(1, 113, 227, 0.35) rgba(0, 0, 0, 0.04);
+  }
+
+  .suggestions-scroll::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .suggestions-scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .suggestions-scroll::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 9999px;
+  }
+
+  .suggestions-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(1, 113, 227, 0.35);
+    border-radius: 9999px;
+    transition: background-color 0.2s ease;
+  }
+
+  .suggestions-scroll:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(1, 113, 227, 0.7);
+  }
+
+  :global(.dark) .suggestions-scroll {
+    scrollbar-color: rgba(96, 165, 250, 0.38) rgba(255, 255, 255, 0.06);
+  }
+
+  :global(.dark) .suggestions-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  :global(.dark) .suggestions-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(96, 165, 250, 0.38);
+  }
+
+  :global(.dark) .suggestions-scroll:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(96, 165, 250, 0.72);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .msg-enter,
+    .stage-reveal {
+      animation: none;
+    }
+    .deck-slide,
+    .exp-panel-grid {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { initFluidCursor } from "../scripts/fluidCursor";
+  import { INTERACTIVO_CONTENT, type Lang, type TopicKey } from "../data/interactivoContent";
+  import {
+    PortfolioChatEngine,
+    type ChatSearchResult,
+    type IndexedChunk,
+  } from "../scripts/portfolioChatEngine";
+  import {
+    bindSpotlight,
+    bindMagneticTilt,
+    moveDockIndicator,
+    formatLiveTimes,
+    triggerCardPulse,
+  } from "../scripts/tactileMotion";
+  import { initProjectDeck } from "../scripts/projectDeck";
+  import { initStackGraph } from "../scripts/stackGraph";
+
+  // 1. Real-time WebGL Navier-Stokes Fluid Cursor + Hero Spotlight
+  const canvas = document.getElementById("fluid") as HTMLCanvasElement | null;
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canvas && !prefersReduced) {
+    initFluidCursor(canvas);
+  }
+  bindSpotlight(document);
+
+  // Scrolled header separation
+  const topHeader = document.getElementById("top-header");
+  window.addEventListener(
+    "scroll",
+    () => {
+      topHeader?.classList.toggle("is-scrolled", window.scrollY > 18);
+    },
+    { passive: true }
+  );
+
+  // 2. Language & Theme State
+  let currentLang: Lang = "es";
+  let currentTheme: "light" | "dark" = "light";
+
+  try {
+    const savedLang = localStorage.getItem("portfolio-interactivo-lang");
+    if (savedLang === "en" || savedLang === "es") currentLang = savedLang;
+    const savedTheme = localStorage.getItem("portfolio-interactivo-theme");
+    if (savedTheme === "dark") currentTheme = "dark";
+  } catch {}
+
+  const chatEngine = new PortfolioChatEngine(currentLang);
+
+  function t() {
+    return INTERACTIVO_CONTENT[currentLang];
+  }
+
+  function getTemplate(topic: TopicKey): HTMLTemplateElement | null {
+    return document.getElementById(`tpl-${topic}-${currentLang}`) as HTMLTemplateElement | null;
+  }
+
+  // DOM References
+  const heroStage = document.getElementById("hero-stage");
+  const chatStage = document.getElementById("chat-stage");
+  const chatComposerDock = document.getElementById("chat-composer-dock");
+  const fullStage = document.getElementById("full-stage");
+  const fullStageContent = document.getElementById("full-stage-content");
+  const heroWatermark = document.getElementById("hero-watermark");
+  const sectionView = document.getElementById("section-view");
+  const chatMessages = document.getElementById("chat-messages");
+  const navAvailBtn = document.getElementById("nav-avail-btn");
+  const backHomeBtn = document.getElementById("back-home-btn");
+  const toggleFullBtn = document.getElementById("toggle-full-view");
+  const toggleFullLabel = document.getElementById("toggle-full-label");
+
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const langButtons = document.querySelectorAll<HTMLButtonElement>("[data-lang-btn]");
+
+  const heroForm = document.getElementById("hero-ask-form") as HTMLFormElement | null;
+  const heroInput = document.getElementById("hero-ask-input") as HTMLTextAreaElement | null;
+  const chatForm = document.getElementById("chat-ask-form") as HTMLFormElement | null;
+  const chatInput = document.getElementById("chat-ask-input") as HTMLTextAreaElement | null;
+
+  const chatSuggestionsWrap = document.getElementById("chat-suggestions-wrap");
+  const chatSuggestionsList = document.getElementById("chat-suggestions-list");
+  const toggleChatSuggestionsBtn = document.getElementById("toggle-chat-suggestions");
+
+  // Floating Section Micro-Dock
+  const chatDock = document.getElementById("chat-section-dock");
+  const chatDockIndicator = document.getElementById("chat-dock-indicator");
+  const dockButtons = document.querySelectorAll<HTMLButtonElement>("[data-dock-topic]");
+  let activeDockTopic: TopicKey | null = null;
+  let currentMode: "hero" | "chat" | "full" = "hero";
+
+  function setActiveDockTopic(topic: TopicKey | null) {
+    activeDockTopic = topic;
+    let activeBtn: HTMLButtonElement | null = null;
+    dockButtons.forEach((btn) => {
+      const isMatch = btn.dataset.dockTopic === topic;
+      btn.setAttribute("aria-pressed", String(isMatch));
+      if (isMatch) activeBtn = btn;
+    });
+    if (activeBtn) {
+      requestAnimationFrame(() => moveDockIndicator(chatDock, chatDockIndicator, activeBtn));
+    } else if (chatDockIndicator) {
+      chatDockIndicator.style.opacity = "0";
+    }
+  }
+
+  function refreshLiveClocks(scope: ParentNode = document) {
+    const { mauricioTime, visitorTime, tzShort } = formatLiveTimes(currentLang);
+    scope.querySelectorAll<HTMLElement>("[data-live-cot]").forEach((el) => {
+      el.textContent = mauricioTime;
+    });
+    scope.querySelectorAll<HTMLElement>("[data-live-visitor]").forEach((el) => {
+      el.textContent = `${visitorTime} (${tzShort})`;
+    });
+  }
+
+  window.setInterval(() => refreshLiveClocks(document), 15000);
+  window.addEventListener("resize", () => {
+    if (activeDockTopic && currentMode === "chat") {
+      setActiveDockTopic(activeDockTopic);
+    }
+  });
+
+  function applyTheme(theme: "light" | "dark") {
+    currentTheme = theme;
+    const isDark = theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    try {
+      localStorage.setItem("portfolio-interactivo-theme", theme);
+    } catch {}
+    if (themeToggleBtn) {
+      themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      const label = isDark ? t().nav.switchToLight : t().nav.switchToDark;
+      themeToggleBtn.title = label;
+      themeToggleBtn.setAttribute("aria-label", label);
+    }
+  }
+
+  function applyLanguage(lang: Lang, rerenderContent = true) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem("portfolio-interactivo-lang", lang);
+    } catch {}
+
+    const bundle = t();
+    document.title = bundle.metaTitle;
+    chatEngine.setLang(lang);
+
+    langButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.langBtn === lang));
+    });
+    applyTheme(currentTheme);
+
+    const manifestoBtn = document.getElementById("open-manifesto");
+    if (manifestoBtn) {
+      manifestoBtn.title = bundle.nav.manifestoTitle;
+      manifestoBtn.setAttribute("aria-label", bundle.nav.manifestoTitle);
+    }
+    const navAvailFull = document.getElementById("nav-avail-full");
+    const navHomeLabel = document.getElementById("nav-home-label");
+    if (navAvailFull) navAvailFull.textContent = bundle.nav.availableFull;
+    if (navHomeLabel) navHomeLabel.textContent = bundle.nav.home;
+    if (toggleFullLabel) {
+      toggleFullLabel.textContent = currentMode === "full" ? bundle.nav.interactiveMode : bundle.nav.fullView;
+    }
+
+    const heroGreeting = document.getElementById("hero-greeting");
+    const heroHeadline = document.getElementById("hero-headline");
+    const heroSubtitle = document.getElementById("hero-subtitle");
+    const heroSendBtn = document.getElementById("hero-send-btn");
+    if (heroGreeting) heroGreeting.textContent = bundle.hero.greeting;
+    if (heroHeadline) heroHeadline.textContent = bundle.hero.headline;
+    if (heroSubtitle) heroSubtitle.textContent = bundle.hero.subtitle;
+    if (heroInput) heroInput.placeholder = bundle.hero.inputPlaceholder;
+    if (heroSendBtn) heroSendBtn.setAttribute("aria-label", bundle.hero.sendAria);
+
+    document.querySelectorAll<HTMLElement>("[data-quick-label]").forEach((el) => {
+      const topic = el.dataset.quickLabel as TopicKey;
+      if (topic && bundle.hero.quickCards[topic]) {
+        el.textContent = bundle.hero.quickCards[topic];
+      }
+    });
+
+    const suggestionsHeading = document.getElementById("chat-suggestions-heading");
+    const chatSendBtn = document.getElementById("chat-send-btn");
+    if (suggestionsHeading) suggestionsHeading.textContent = bundle.chat.suggestionsHeading;
+    if (chatInput) chatInput.placeholder = bundle.chat.inputPlaceholder;
+    if (chatSendBtn) chatSendBtn.setAttribute("aria-label", bundle.chat.sendAria);
+    if (toggleChatSuggestionsBtn) {
+      const expanded = toggleChatSuggestionsBtn.getAttribute("aria-expanded") === "true";
+      toggleChatSuggestionsBtn.textContent = expanded ? bundle.chat.hideSuggestions : bundle.chat.showSuggestions;
+    }
+
+    const suggestionById = new Map(bundle.chat.suggestions.map((s) => [s.id, s]));
+    document.querySelectorAll<HTMLButtonElement>("[data-chat-suggestion]").forEach((btn) => {
+      const id = btn.dataset.chatSuggestion || "";
+      const item = suggestionById.get(id);
+      if (item) {
+        btn.textContent = item.label;
+        btn.dataset.question = item.question;
+        btn.dataset.suggestionTopic = item.topic;
+      }
+    });
+
+    const fullBio = document.getElementById("full-bio");
+    if (fullBio) fullBio.textContent = bundle.fullView.bio;
+
+    if (!rerenderContent) {
+      refreshLiveClocks(document);
+      return;
+    }
+
+    if (fullStageContent && fullStageContent.childElementCount > 0) {
+      fullStageContent.innerHTML = "";
+      ensureFullStageRendered();
+    }
+
+    chatStage?.querySelectorAll<HTMLElement>("[data-bot-turn]").forEach((turn) => {
+      const topic = turn.dataset.botTopic as TopicKey | undefined;
+      const directTopic = turn.dataset.directSection as TopicKey | undefined;
+      if (directTopic) {
+        const introEl = turn.querySelector<HTMLElement>("[data-turn-intro]");
+        if (introEl) introEl.textContent = bundle.topics[directTopic].intro;
+      }
+      const cardSlot = turn.querySelector<HTMLElement>("[data-card-slot]");
+      if (topic && cardSlot) {
+        const tpl = getTemplate(topic);
+        if (tpl) {
+          cardSlot.innerHTML = "";
+          cardSlot.appendChild(tpl.content.cloneNode(true));
+          bindCardInteractions(cardSlot);
+          const hType = turn.dataset.highlightType as NonNullable<IndexedChunk["action"]>["type"] | undefined;
+          const hValue = turn.dataset.highlightValue;
+          if (hType && hValue) {
+            applyCorrelationHighlight(cardSlot, { type: hType, value: hValue });
+          }
+        }
+      }
+      const jumpBtn = turn.querySelector<HTMLButtonElement>("[data-jump-full]");
+      if (jumpBtn && topic) {
+        jumpBtn.textContent = `${bundle.chat.jumpFullPrefix}${bundle.topics[topic].label}${bundle.chat.jumpFullSuffix}`;
+      }
+      turn.querySelectorAll<HTMLButtonElement>("[data-secondary-topic]").forEach((secBtn) => {
+        const secTopic = secBtn.dataset.secondaryTopic as TopicKey | undefined;
+        if (secTopic) {
+          secBtn.textContent = topic
+            ? `${bundle.chat.alsoIn}${bundle.topics[secTopic].label} →`
+            : `${bundle.chat.openSection}${bundle.topics[secTopic].label} →`;
+        }
+      });
+    });
+
+    refreshLiveClocks(document);
+    if (activeDockTopic && currentMode === "chat") {
+      setActiveDockTopic(activeDockTopic);
+    }
+  }
+
+  function applyCorrelationHighlight(scope: ParentNode, action?: IndexedChunk["action"]) {
+    if (!action) return;
+
+    if (action.type === "exp") {
+      const idx = Number(action.value);
+      scope.querySelector<HTMLButtonElement>('[data-exp-filter="all"]')?.click();
+      const target = scope.querySelectorAll<HTMLElement>("[data-exp-item]")[idx];
+      if (target) {
+        target.querySelector<HTMLButtonElement>("[data-exp-toggle]")?.setAttribute("aria-expanded", "true");
+        target.querySelector<HTMLElement>("[data-exp-panel]")?.classList.add("is-open");
+      }
+    } else if (action.type === "project") {
+      const projCard = scope.querySelector<HTMLElement>('[data-card="projects"]');
+      projCard?.dispatchEvent(new CustomEvent("deck:focus-project", { detail: { title: action.value } }));
+    } else if (action.type === "tech") {
+      const skillsCard = scope.querySelector<HTMLElement>('[data-card="skills"]');
+      skillsCard?.dispatchEvent(new CustomEvent("graph:select-tech", { detail: { name: action.value } }));
+    } else if (action.type === "terraform") {
+      scope.querySelector<HTMLButtonElement>(`[data-tf-btn="${action.value}"]`)?.click();
+    } else if (action.type === "contact-intent") {
+      scope.querySelectorAll<HTMLButtonElement>("[data-intent-btn]").forEach((btn) => {
+        if (btn.textContent?.trim() === action.value) btn.click();
+      });
+    }
+  }
+
+  function bindCardInteractions(scope: ParentNode) {
+    bindSpotlight(scope);
+    bindMagneticTilt(scope, 5.5);
+    refreshLiveClocks(scope);
+
+    // Copy email
+    scope.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+      btn.addEventListener("click", async () => {
+        const email = btn.dataset.copyEmail || "mmontoyaabadia@gmail.com";
+        const badge = btn.querySelector<HTMLElement>("[data-copy-badge]");
+        try {
+          await navigator.clipboard.writeText(email);
+          if (badge) {
+            badge.textContent = t().contactCard.copied;
+            setTimeout(() => {
+              badge.textContent = t().contactCard.copy;
+            }, 2200);
+          }
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    });
+
+    // 1. Sobre mí (Editorial Timeline Accordion + Filter)
+    scope.querySelectorAll<HTMLElement>('[data-card="me"]').forEach((card) => {
+      if (card.dataset.bound === "true") return;
+      card.dataset.bound = "true";
+
+      card.querySelectorAll<HTMLButtonElement>("[data-exp-toggle]").forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+          const item = toggle.closest<HTMLElement>("[data-exp-item]");
+          const panel = item?.querySelector<HTMLElement>("[data-exp-panel]");
+          const nextExpanded = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(nextExpanded));
+          panel?.classList.toggle("is-open", nextExpanded);
+        });
+      });
+
+      const expFilterBtns = card.querySelectorAll<HTMLButtonElement>("[data-exp-filter]");
+      const expItems = card.querySelectorAll<HTMLElement>("[data-exp-item]");
+      expFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.expFilter || "all";
+          expFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          expItems.forEach((item) => {
+            item.classList.toggle("hidden", target !== "all" && item.dataset.expKind !== target);
+          });
+        });
+      });
+    });
+
+    // 2. Projects (Case Study Panorama Filter + 3D Draggable Card Deck / Coverflow)
+    scope.querySelectorAll<HTMLElement>('[data-card="projects"]').forEach((card) => {
+      if (card.dataset.caseFilterBound !== "true") {
+        card.dataset.caseFilterBound = "true";
+        const caseFilterBtns = card.querySelectorAll<HTMLButtonElement>("[data-case-filter]");
+        const caseItems = card.querySelectorAll<HTMLElement>("[data-case-item]");
+        caseFilterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.caseFilter || "all";
+            caseFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+            caseItems.forEach((item) => {
+              item.classList.toggle("hidden", target !== "all" && item.dataset.caseCat !== target);
+            });
+          });
+        });
+      }
+      initProjectDeck(card);
+    });
+
+    // 4. Stack & AWS (60fps Physics Force-Graph Canvas + AWS VPC Blueprint)
+    scope.querySelectorAll<HTMLElement>('[data-card="skills"]').forEach((card) => {
+      if (card.dataset.bound === "true") return;
+      card.dataset.bound = "true";
+
+      const proofTitle = card.querySelector<HTMLElement>("[data-proof-title]");
+      const proofText = card.querySelector<HTMLElement>("[data-proof-text]");
+      const proofJump = card.querySelector<HTMLButtonElement>("[data-proof-jump]");
+
+      initStackGraph(card, (name, proof, topic) => {
+        if (proofTitle) proofTitle.textContent = `${t().skillsCard.proofPrefix}${name}`;
+        if (proofText) proofText.textContent = proof;
+        if (proofJump) {
+          proofJump.dataset.proofJump = topic;
+          proofJump.textContent = `${t().skillsCard.proofOpenPrefix}${t().hero.quickCards[topic]} →`;
+        }
+      });
+
+      proofJump?.addEventListener("click", () => {
+        const targetTopic = (proofJump.dataset.proofJump || "projects") as TopicKey;
+        if (currentMode === "full") {
+          jumpToFullSection(targetTopic);
+        } else {
+          openDirectSection(targetTopic);
+        }
+      });
+
+      const tfBtns = card.querySelectorAll<HTMLButtonElement>("[data-tf-btn]");
+      const tfSummary = card.querySelector<HTMLElement>("[data-tf-summary-text]");
+      const tfList = card.querySelector<HTMLElement>("[data-tf-list]");
+      const awsNodes = card.querySelectorAll<HTMLElement>("[data-aws-node]");
+
+      tfBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tfBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          if (tfSummary) tfSummary.textContent = btn.dataset.tfSummary || "";
+          const activeSet = new Set((btn.dataset.tfNodes || "").split("|").filter(Boolean));
+          awsNodes.forEach((node) => {
+            node.classList.toggle("is-lit", activeSet.has(node.dataset.awsNode || ""));
+          });
+          if (tfList) {
+            tfList.innerHTML = "";
+            (btn.dataset.tfRes || "")
+              .split("|")
+              .filter(Boolean)
+              .forEach((line) => {
+                const li = document.createElement("li");
+                li.textContent = `• ${line}`;
+                tfList.appendChild(li);
+              });
+          }
+        });
+      });
+    });
+
+    // 5. Contact (3D Metallic Poster + Hairline Quick Compose)
+    scope.querySelectorAll<HTMLElement>('[data-card="contact"]').forEach((card) => {
+      if (card.dataset.bound === "true") return;
+      card.dataset.bound = "true";
+
+      const intentBtns = card.querySelectorAll<HTMLButtonElement>("[data-intent-btn]");
+      const subjectInput = card.querySelector<HTMLInputElement>("[data-compose-subject]");
+      const bodyInput = card.querySelector<HTMLTextAreaElement>("[data-compose-body]");
+      const mailtoLink = card.querySelector<HTMLAnchorElement>("[data-intent-mailto]");
+      const copyMsgBtn = card.querySelector<HTMLButtonElement>("[data-copy-message]");
+      const copyMsgLabel = card.querySelector<HTMLElement>("[data-copy-msg-label]");
+
+      function syncMailto() {
+        const subject = subjectInput?.value.trim() || t().contactCard.defaultSubject;
+        const body = bodyInput?.value.trim() || "";
+        if (mailtoLink) {
+          mailtoLink.href = `mailto:mmontoyaabadia@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+      }
+
+      intentBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          intentBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          if (subjectInput) subjectInput.value = btn.dataset.subject || t().contactCard.defaultSubject;
+          if (bodyInput) bodyInput.value = btn.dataset.body || "";
+          syncMailto();
+        });
+      });
+
+      subjectInput?.addEventListener("input", syncMailto);
+      bodyInput?.addEventListener("input", syncMailto);
+
+      copyMsgBtn?.addEventListener("click", async () => {
+        const subject = subjectInput?.value.trim() || t().contactCard.defaultSubject;
+        const body = bodyInput?.value.trim() || "";
+        try {
+          await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+          if (copyMsgLabel) {
+            copyMsgLabel.textContent = t().contactCard.messageCopied;
+            setTimeout(() => {
+              copyMsgLabel.textContent = t().contactCard.copyMessage;
+            }, 2200);
+          }
+        } catch {}
+      });
+    });
+  }
+
+  function ensureFullStageRendered() {
+    if (!fullStageContent || fullStageContent.childElementCount > 0) return;
+    (["me", "projects", "skills", "contact"] as TopicKey[]).forEach((key) => {
+      const tpl = getTemplate(key);
+      if (tpl) {
+        const wrapper = document.createElement("div");
+        wrapper.dataset.fullSection = key;
+        wrapper.className = "scroll-mt-24 rounded-3xl transition-shadow duration-300";
+        wrapper.appendChild(tpl.content.cloneNode(true));
+        fullStageContent.appendChild(wrapper);
+      }
+    });
+    bindCardInteractions(fullStageContent);
+  }
+
+  function setMode(mode: "hero" | "chat" | "full", skipScroll = false) {
+    currentMode = mode;
+    heroStage?.classList.toggle("hidden", mode !== "hero");
+    heroStage?.classList.toggle("flex", mode === "hero");
+    heroWatermark?.classList.toggle("hidden", mode !== "hero");
+    topHeader?.classList.toggle("is-solid", mode !== "hero");
+
+    chatStage?.classList.toggle("hidden", mode !== "chat");
+    chatStage?.classList.toggle("flex", mode === "chat");
+    chatComposerDock?.classList.toggle("hidden", mode === "hero");
+    if (mode === "chat") {
+      chatStage?.classList.remove("stage-reveal");
+      void chatStage?.offsetWidth;
+      chatStage?.classList.add("stage-reveal");
+    }
+
+    fullStage?.classList.toggle("hidden", mode !== "full");
+    if (mode === "full") {
+      fullStage?.classList.remove("stage-reveal");
+      void fullStage?.offsetWidth;
+      fullStage?.classList.add("stage-reveal");
+      ensureFullStageRendered();
+    }
+
+    if (backHomeBtn) {
+      backHomeBtn.classList.toggle("hidden", mode === "hero");
+      backHomeBtn.classList.toggle("inline-flex", mode !== "hero");
+    }
+
+    if (navAvailBtn) {
+      navAvailBtn.classList.toggle("sm:inline-flex", mode === "hero");
+    }
+
+    if (toggleFullBtn && toggleFullLabel) {
+      const isFull = mode === "full";
+      toggleFullBtn.setAttribute("aria-pressed", String(isFull));
+      toggleFullLabel.textContent = isFull ? t().nav.interactiveMode : t().nav.fullView;
+    }
+
+    if (!skipScroll) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function jumpToFullSection(topic: TopicKey, action?: IndexedChunk["action"]) {
+    setMode("full", true);
+    const target = fullStageContent?.querySelector<HTMLElement>(`[data-full-section="${topic}"]`);
+    if (target) {
+      if (action) applyCorrelationHighlight(target, action);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.classList.add("ring-2", "ring-[rgb(1,113,227)]/60");
+      window.setTimeout(() => {
+        target.classList.remove("ring-2", "ring-[rgb(1,113,227)]/60");
+      }, 2200);
+    }
+  }
+
+  function renderBotTurn(
+    replyText: string,
+    primaryTopic: TopicKey | null,
+    secondaryTopics: TopicKey[],
+    highlightAction?: IndexedChunk["action"],
+    anchorEl?: HTMLElement,
+    isDirectSection = false
+  ) {
+    if (!chatMessages) return;
+
+    const mountTurn = () => {
+      const bundle = t();
+      const botWrapper = document.createElement("div");
+      botWrapper.dataset.botTurn = "true";
+      if (isDirectSection && primaryTopic) {
+        botWrapper.dataset.directSection = primaryTopic;
+      }
+      if (primaryTopic) botWrapper.dataset.botTopic = primaryTopic;
+      if (highlightAction) {
+        botWrapper.dataset.highlightType = highlightAction.type;
+        botWrapper.dataset.highlightValue = highlightAction.value;
+      }
+      botWrapper.className = "space-y-3 msg-enter scroll-mt-36";
+
+      const replyBox = document.createElement("p");
+      replyBox.dataset.turnIntro = "true";
+      replyBox.className = anchorEl
+        ? "text-[15px] text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 leading-relaxed max-w-[65ch] px-1"
+        : "text-[15px] text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 leading-relaxed max-w-[68ch] mx-auto text-center text-balance px-2";
+      replyBox.textContent = replyText;
+      botWrapper.appendChild(replyBox);
+
+      if (primaryTopic) {
+        const cardSlot = document.createElement("div");
+        cardSlot.dataset.cardSlot = "true";
+        const tpl = getTemplate(primaryTopic);
+        if (tpl) cardSlot.appendChild(tpl.content.cloneNode(true));
+        botWrapper.appendChild(cardSlot);
+      }
+
+      const actionsRow = document.createElement("div");
+      actionsRow.className = "flex flex-wrap items-center gap-4 pt-1 px-1";
+
+      if (primaryTopic) {
+        const jumpBtn = document.createElement("button");
+        jumpBtn.type = "button";
+        jumpBtn.dataset.jumpFull = primaryTopic;
+        jumpBtn.className =
+          "text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200 cursor-pointer";
+        jumpBtn.textContent = `${bundle.chat.jumpFullPrefix}${bundle.topics[primaryTopic].label}${bundle.chat.jumpFullSuffix}`;
+        jumpBtn.addEventListener("click", () => jumpToFullSection(primaryTopic, highlightAction));
+        actionsRow.appendChild(jumpBtn);
+      }
+
+      secondaryTopics.forEach((secTopic) => {
+        const secBtn = document.createElement("button");
+        secBtn.type = "button";
+        secBtn.dataset.secondaryTopic = secTopic;
+        secBtn.className =
+          "text-[13px] font-medium text-[rgb(1,113,227)] dark:text-[#60A5FA] hover:underline cursor-pointer";
+        secBtn.textContent = primaryTopic
+          ? `${bundle.chat.alsoIn}${bundle.topics[secTopic].label} →`
+          : `${bundle.chat.openSection}${bundle.topics[secTopic].label} →`;
+        secBtn.addEventListener("click", () => {
+          secBtn.remove();
+          openDirectSection(secTopic);
+        });
+        actionsRow.appendChild(secBtn);
+      });
+
+      if (actionsRow.childElementCount > 0) {
+        botWrapper.appendChild(actionsRow);
+      }
+
+      if (isDirectSection) {
+        if (sectionView) {
+          sectionView.innerHTML = "";
+          sectionView.appendChild(botWrapper);
+        }
+      } else {
+        chatMessages.appendChild(botWrapper);
+      }
+
+      bindCardInteractions(botWrapper);
+      if (isDirectSection && primaryTopic) {
+        setActiveDockTopic(primaryTopic);
+      } else if (!isDirectSection) {
+        setActiveDockTopic(null);
+      }
+      if (primaryTopic && highlightAction) {
+        applyCorrelationHighlight(botWrapper, highlightAction);
+      }
+      if (isDirectSection) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (!primaryTopic) {
+        requestAnimationFrame(() => {
+          botWrapper.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      } else {
+        requestAnimationFrame(() => {
+          botWrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    };
+
+    if (isDirectSection) {
+      mountTurn();
+      return;
+    }
+
+    const typingRow = document.createElement("div");
+    typingRow.className = "flex items-center gap-1.5 px-3 py-2 text-neutral-400 dark:text-zinc-500";
+    typingRow.innerHTML =
+      '<span class="size-1.5 rounded-full bg-neutral-400 dark:bg-zinc-500 animate-bounce"></span><span class="size-1.5 rounded-full bg-neutral-400 dark:bg-zinc-500 animate-bounce" style="animation-delay:75ms"></span><span class="size-1.5 rounded-full bg-neutral-400 dark:bg-zinc-500 animate-bounce" style="animation-delay:150ms"></span>';
+    chatMessages.appendChild(typingRow);
+
+    window.setTimeout(() => {
+      typingRow.remove();
+      mountTurn();
+    }, 140);
+  }
+
+  function sendChatQuestion(userText: string, showUserBubble = true, forcedTopic?: TopicKey) {
+    if (!chatMessages) return;
+    if (currentMode !== "chat") setMode("chat", true);
+    sectionView?.classList.add("hidden");
+    chatMessages.classList.remove("hidden");
+    setActiveDockTopic(null);
+
+    let userRow: HTMLElement | undefined;
+    if (showUserBubble) {
+      userRow = document.createElement("div");
+      userRow.className = "flex justify-end msg-enter scroll-mt-36";
+      const userBubble = document.createElement("div");
+      userBubble.className =
+        "max-w-[85%] sm:max-w-lg px-4 py-2.5 rounded-3xl rounded-br-md bg-[rgb(1,113,227)] text-white text-[15px] font-medium whitespace-pre-wrap break-words";
+      userBubble.textContent = userText;
+      userRow.appendChild(userBubble);
+      chatMessages.appendChild(userRow);
+    }
+
+    const result: ChatSearchResult = chatEngine.query(userText, forcedTopic);
+    renderBotTurn(result.reply, result.primaryTopic, result.secondaryTopics, result.highlightAction, userRow, false);
+  }
+
+  function openDirectSection(topic: TopicKey) {
+    if (!chatMessages || !sectionView) return;
+    if (currentMode !== "chat") setMode("chat", true);
+    chatMessages.classList.add("hidden");
+    sectionView.classList.remove("hidden");
+    renderBotTurn(t().topics[topic].intro, topic, [], undefined, undefined, true);
+  }
+
+  // Chat suggestions: clicked items disappear permanently (syncing Hero + Bottom Dock)
+  const usedSuggestions = new Set<string>();
+  const heroSuggestionsWrap = document.getElementById("hero-suggestions-wrap");
+  const heroSuggestionsList = document.getElementById("hero-suggestions-list");
+  document.querySelectorAll<HTMLButtonElement>("[data-chat-suggestion]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.chatSuggestion || "";
+      const question = btn.dataset.question || btn.textContent?.trim() || "";
+      const forcedTopic = (btn.dataset.suggestionTopic || undefined) as TopicKey | undefined;
+      if (!question || usedSuggestions.has(id)) return;
+      usedSuggestions.add(id);
+      document.querySelectorAll<HTMLButtonElement>(`[data-chat-suggestion="${id}"]`).forEach((b) => b.remove());
+      if (chatSuggestionsList && chatSuggestionsList.childElementCount === 0) {
+        chatSuggestionsWrap?.classList.add("hidden");
+      }
+      if (heroSuggestionsList && heroSuggestionsList.childElementCount === 0) {
+        heroSuggestionsWrap?.classList.add("hidden");
+      }
+      sendChatQuestion(question, true, forcedTopic);
+    });
+  });
+
+  toggleChatSuggestionsBtn?.addEventListener("click", () => {
+    if (!chatSuggestionsList || !toggleChatSuggestionsBtn) return;
+    const isExpanded = toggleChatSuggestionsBtn.getAttribute("aria-expanded") === "true";
+    toggleChatSuggestionsBtn.setAttribute("aria-expanded", String(!isExpanded));
+    chatSuggestionsList.classList.toggle("hidden", isExpanded);
+    toggleChatSuggestionsBtn.textContent = isExpanded ? t().chat.showSuggestions : t().chat.hideSuggestions;
+  });
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage((btn.dataset.langBtn === "en" ? "en" : "es") as Lang, true);
+    });
+  });
+
+  themeToggleBtn?.addEventListener("click", () => {
+    applyTheme(currentTheme === "dark" ? "light" : "dark");
+  });
+
+  applyLanguage(currentLang, false);
+
+  dockButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = (btn.dataset.dockTopic || "me") as TopicKey;
+      setActiveDockTopic(key);
+      openDirectSection(key);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-quick-topic]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = (btn.dataset.quickTopic || "me") as TopicKey;
+      const accent = btn.dataset.accentHex;
+      if (accent && currentMode === "hero") {
+        triggerCardPulse(btn, accent);
+        window.setTimeout(() => {
+          openDirectSection(key);
+          setActiveDockTopic(key);
+        }, 110);
+      } else {
+        openDirectSection(key);
+        setActiveDockTopic(key);
+      }
+    });
+  });
+
+  function autoResizeTextarea(el: HTMLTextAreaElement | null) {
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 136)}px`;
+  }
+
+  function bindAutoGrow(el: HTMLTextAreaElement | null, form: HTMLFormElement | null) {
+    if (!el || !form) return;
+    el.addEventListener("input", () => autoResizeTextarea(el));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+  }
+
+  bindAutoGrow(heroInput, heroForm);
+  bindAutoGrow(chatInput, chatForm);
+
+  function handleFormSubmit(formInput: HTMLTextAreaElement | null) {
+    const value = formInput?.value.trim();
+    if (!value) return;
+    if (formInput) {
+      formInput.value = "";
+      autoResizeTextarea(formInput);
+    }
+    sendChatQuestion(value, true);
+  }
+
+  heroForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleFormSubmit(heroInput);
+  });
+
+  chatForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleFormSubmit(chatInput);
+  });
+
+  backHomeBtn?.addEventListener("click", () => setMode("hero"));
+  toggleFullBtn?.addEventListener("click", () => {
+    setMode(currentMode === "full" ? "hero" : "full");
+  });
+
+  // Clicking "Mauricio." returns cleanly to Home / Hero
+  const openManifesto = document.getElementById("open-manifesto");
+  openManifesto?.addEventListener("click", () => setMode("hero"));
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (currentMode === "chat") {
+        chatInput?.focus();
+      } else {
+        if (currentMode === "full") setMode("hero");
+        heroInput?.focus();
+      }
+    }
+  });
+
+  // Return cleanly to Projects panorama when coming back from /proyectos/[slug]
+  if (window.location.hash === "#proyectos") {
+    openDirectSection("projects");
+  }
+</script>

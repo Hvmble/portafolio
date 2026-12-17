@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#09090B" />
+  <circle cx="960" cy="140" r="260" fill="#0171E3" fill-opacity="0.14" />
+  <circle cx="240" cy="540" r="240" fill="#10B981" fill-opacity="0.1" />
+  <rect x="72" y="64" width="1056" height="547" rx="28" fill="#111114" stroke="#27272A" stroke-width="2" />
+  <rect x="112" y="104" width="52" height="52" rx="14" fill="#FFFFFF" />
+  <text x="138" y="140" text-anchor="middle" fill="#09090B" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="34">ν</text>
+  <text x="182" y="128" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="26">Noovatar · Digital Twin &amp; AI Assistant</text>
+  <text x="182" y="154" fill="#A1A1AA" font-family="monospace" font-size="16">Next.js · Python FastAPI · LangGraph · Knowledge Graph</text>
+  <line x1="600" y1="365" x2="360" y2="255" stroke="#0171E3" stroke-width="2.5" />
+  <line x1="600" y1="365" x2="845" y2="255" stroke="#10B981" stroke-width="2.5" />
+  <line x1="600" y1="365" x2="360" y2="485" stroke="#6366F1" stroke-width="2.5" />
+  <line x1="600" y1="365" x2="845" y2="485" stroke="#F59E0B" stroke-width="2.5" />
+  <rect x="495" y="325" width="210" height="80" rx="18" fill="#FFFFFF" />
+  <text x="600" y="362" text-anchor="middle" fill="#09090B" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="18">AI Digital Twin</text>
+  <text x="600" y="386" text-anchor="middle" fill="#52525B" font-family="monospace" font-size="13">Graph + Vector Memory</text>
+  <rect x="250" y="220" width="220" height="68" rx="16" fill="#18181B" stroke="#0171E3" stroke-width="2" />
+  <text x="360" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="16">WhatsApp Connector</text>
+  <text x="360" y="273" text-anchor="middle" fill="#60A5FA" font-family="monospace" font-size="12">Audio &amp; Contacts Sync</text>
+  <rect x="735" y="220" width="220" height="68" rx="16" fill="#18181B" stroke="#10B981" stroke-width="2" />
+  <text x="845" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="16">Gmail &amp; Calendar</text>
+  <text x="845" y="273" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="12">Threads &amp; Availability</text>
+  <rect x="250" y="450" width="220" height="68" rx="16" fill="#18181B" stroke="#6366F1" stroke-width="2" />
+  <text x="360" y="482" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="16">Outlook &amp; M365</text>
+  <text x="360" y="503" text-anchor="middle" fill="#A5B4FC" font-family="monospace" font-size="12">Async Celery Workers</text>
+  <rect x="735" y="450" width="220" height="68" rx="16" fill="#18181B" stroke="#F59E0B" stroke-width="2" />
+  <text x="845" y="482" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="16">Whitelist &amp; Privacy</text>
+  <text x="845" y="503" text-anchor="middle" fill="#FCD34D" font-family="monospace" font-size="12">Per-User Scoped Context</text>
+</svg>

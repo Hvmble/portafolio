@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A192F" />
+      <stop offset="100%" stop-color="#102A43" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#04A1FC" />
+      <stop offset="100%" stop-color="#00C864" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)" />
+  <circle cx="820" cy="90" r="220" fill="#04A1FC" fill-opacity="0.1" />
+  <circle cx="140" cy="480" r="180" fill="#00C864" fill-opacity="0.08" />
+
+  <!-- Top Nav Mock -->
+  <rect x="64" y="48" width="150" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.9" />
+  <rect x="690" y="48" width="90" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.16" />
+  <rect x="796" y="48" width="100" height="20" rx="10" fill="#04A1FC" />
+
+  <!-- Left Form Card -->
+  <rect x="64" y="108" width="440" height="368" rx="22" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14" />
+  <text x="96" y="156" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700">Preaprobado Hipotecario</text>
+  <text x="96" y="182" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="14">React 18 · Express · Sequelize · MySQL</text>
+
+  <text x="96" y="226" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif" font-size="13">Ingresos mensuales (USD / COP)</text>
+  <rect x="96" y="238" width="376" height="44" rx="12" fill="#061224" stroke="#38BDF8" stroke-opacity="0.45" />
+  <text x="116" y="266" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="16" font-weight="600">$ 4,800.00</text>
+
+  <text x="96" y="314" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif" font-size="13">Valor inmueble · Plazo 15 años</text>
+  <rect x="96" y="328" width="376" height="10" rx="5" fill="#1E293B" />
+  <rect x="96" y="328" width="248" height="10" rx="5" fill="url(#accent)" />
+  <circle cx="344" cy="333" r="10" fill="#FFFFFF" />
+
+  <rect x="96" y="388" width="376" height="50" rx="25" fill="#0171E3" />
+  <text x="284" y="419" text-anchor="middle" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700">Calcular Viabilidad Bancaria →</text>
+
+  <!-- Right Viability Result Panel -->
+  <rect x="536" y="108" width="360" height="368" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#00C864" stroke-opacity="0.35" />
+  <rect x="568" y="142" width="136" height="28" rx="14" fill="#00C864" fill-opacity="0.18" />
+  <text x="636" y="161" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12" font-weight="700">VIABLE · 92%</text>
+
+  <text x="568" y="212" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="13">Cupo Preaprobado Estimado</text>
+  <text x="568" y="254" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="34" font-weight="700">$145,000</text>
+
+  <line x1="568" y1="282" x2="864" y2="282" stroke="#FFFFFF" stroke-opacity="0.12" />
+
+  <text x="568" y="316" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="13">Cuota mensual estimada</text>
+  <text x="864" y="316" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="15" font-weight="700">$1,180 / mes</text>
+
+  <text x="568" y="354" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="13">Banco aliado sugerido</text>
+  <text x="864" y="354" text-anchor="end" fill="#38BDF8" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Crédito Exterior</text>
+
+  <rect x="568" y="392" width="296" height="48" rx="14" fill="#061224" stroke="#FFFFFF" stroke-opacity="0.12" />
+  <text x="588" y="421" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12">POST /api/clients → 201 MySQL OK</text>
+</svg>

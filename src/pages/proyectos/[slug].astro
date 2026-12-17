@@ -1,0 +1,439 @@
+---
+import "@fontsource-variable/onest";
+import { PROJECT_CASE_STUDIES, type ProjectCaseStudy } from "../../data/projectCaseStudies";
+import { withBase } from "../../utils/paths";
+import FortisGoEmulator from "../../components/emulators/FortisGoEmulator";
+import NoovatarEmulator from "../../components/emulators/NoovatarEmulator";
+import EuroMovilEmulator from "../../components/emulators/EuroMovilEmulator";
+import EuroErpEmulator from "../../components/emulators/EuroErpEmulator";
+import MarcaBlancaEmulator from "../../components/emulators/MarcaBlancaEmulator";
+import BanistmoEmulator from "../../components/emulators/BanistmoEmulator";
+import PreaprobadoEmulator from "../../components/emulators/PreaprobadoEmulator";
+
+export function getStaticPaths() {
+  return PROJECT_CASE_STUDIES.map((study, index) => {
+    const prev = PROJECT_CASE_STUDIES[(index - 1 + PROJECT_CASE_STUDIES.length) % PROJECT_CASE_STUDIES.length];
+    const next = PROJECT_CASE_STUDIES[(index + 1) % PROJECT_CASE_STUDIES.length];
+    return {
+      params: { slug: study.slug },
+      props: { study, prev, next },
+    };
+  });
+}
+
+interface Props {
+  study: ProjectCaseStudy;
+  prev: ProjectCaseStudy;
+  next: ProjectCaseStudy;
+}
+
+const { study, prev, next } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{study.es.title} · Mauricio Montoya</title>
+    <meta name="description" content={study.es.subtitle} />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio-interactivo-theme");
+          if (theme === "dark") document.documentElement.classList.add("dark");
+          var lang = localStorage.getItem("portfolio-interactivo-lang");
+          if (lang === "en") document.documentElement.lang = "en";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body
+    class="min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 antialiased selection:bg-[rgb(1,113,227)] selection:text-white transition-colors duration-300"
+  >
+    <!-- STICKY CASE STUDY HEADER -->
+    <header
+      class="sticky top-0 z-40 bg-[#FAFAFA]/85 dark:bg-[#09090B]/85 backdrop-blur-xl border-b border-[oklch(0.922_0_0)] dark:border-white/10"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a
+          href={withBase("/#proyectos")}
+          class="inline-flex items-center gap-2 text-[14px] font-semibold text-black dark:text-white hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors"
+        >
+          <span>←</span>
+          <span data-i18n-es="Volver al portafolio" data-i18n-en="Back to portfolio">Volver al portafolio</span>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <!-- ES / EN Segmented Switch -->
+          <div
+            role="group"
+            aria-label="Language"
+            class="inline-flex items-center p-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10"
+          >
+            <button
+              type="button"
+              data-case-lang="es"
+              aria-pressed="true"
+              class="case-lang-btn px-2.5 py-1 rounded-full text-[13px] font-medium transition-colors cursor-pointer"
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              data-case-lang="en"
+              aria-pressed="false"
+              class="case-lang-btn px-2.5 py-1 rounded-full text-[13px] font-medium transition-colors cursor-pointer"
+            >
+              EN
+            </button>
+          </div>
+
+          <!-- Dark / Light Toggle -->
+          <button
+            type="button"
+            id="case-theme-toggle"
+            aria-label="Toggle theme"
+            class="size-8 rounded-full bg-black/[0.05] dark:bg-white/[0.08] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 flex items-center justify-center text-neutral-700 dark:text-amber-300 hover:border-[rgb(1,113,227)] cursor-pointer"
+          >
+            <svg class="size-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="size-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2m-2.93 7.07-1.41-1.41M6.34 6.34 4.93 4.93" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-12">
+      <!-- 1. HERO NARRATIVE (Bilingual ES/EN) -->
+      <section class="space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <h1
+              class="text-[clamp(1.9rem,4.5vw,3.25rem)] font-bold tracking-[-0.03em] text-black dark:text-white leading-[1.08] text-balance"
+              data-i18n-es={study.es.title}
+              data-i18n-en={study.en.title}
+            >
+              {study.es.title}
+            </h1>
+            <p
+              class="text-[17px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 leading-relaxed"
+              data-i18n-es={study.es.subtitle}
+              data-i18n-en={study.en.subtitle}
+            >
+              {study.es.subtitle}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            {study.liveUrl && (
+              <a
+                href={study.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white text-[13px] font-semibold transition-colors"
+              >
+                <span data-i18n-es="Abrir sitio en vivo" data-i18n-en="Open live site">Abrir sitio en vivo</span>
+                <span>↗</span>
+              </a>
+            )}
+            {study.repoUrl && (
+              <a
+                href={study.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black/[0.06] dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-black dark:text-white text-[13px] font-semibold transition-colors"
+              >
+                <span data-i18n-es="Ver código en GitHub" data-i18n-en="View on GitHub">Ver código en GitHub</span>
+                <span>↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <!-- Hairline Metadata & Tech Strip -->
+        <div class="py-3.5 border-y border-[oklch(0.922_0_0)] dark:border-white/10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px]">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-neutral-600 dark:text-zinc-300">
+            <strong class="text-black dark:text-white" data-i18n-es={study.es.role} data-i18n-en={study.en.role}>
+              {study.es.role}
+            </strong>
+            <span data-i18n-es={study.es.domain} data-i18n-en={study.en.domain}>
+              {study.es.domain}
+            </span>
+          </div>
+          <p class="font-mono text-[12px] text-neutral-500 dark:text-zinc-400">
+            {study.stack.join(" · ")}
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. PROBLEM -> ARCHITECTURAL DECISION (WHY) -> SOLUTION & IMPACT -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="space-y-3">
+          <h2
+            class="text-[15px] font-semibold text-neutral-500 dark:text-zinc-400"
+            data-i18n-es="1. El problema real"
+            data-i18n-en="1. The real problem"
+          >
+            1. El problema real
+          </h2>
+          <p
+            class="text-[15px] text-black dark:text-zinc-200 leading-relaxed"
+            data-i18n-es={study.es.problem}
+            data-i18n-en={study.en.problem}
+          >
+            {study.es.problem}
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h2
+            class="text-[15px] font-semibold text-amber-600 dark:text-amber-400"
+            data-i18n-es="2. Decisión de arquitectura (el porqué)"
+            data-i18n-en="2. Architecture decision (the why)"
+          >
+            2. Decisión de arquitectura (el porqué)
+          </h2>
+          <p
+            class="text-[15px] text-black dark:text-zinc-200 leading-relaxed"
+            data-i18n-es={study.es.decision}
+            data-i18n-en={study.en.decision}
+          >
+            {study.es.decision}
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="space-y-3">
+            <h2
+              class="text-[15px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA]"
+              data-i18n-es="3. Solución e impacto"
+              data-i18n-en="3. Solution & impact"
+            >
+              3. Solución e impacto
+            </h2>
+            <p
+              class="text-[15px] text-black dark:text-zinc-200 leading-relaxed"
+              data-i18n-es={study.es.solution}
+              data-i18n-en={study.en.solution}
+            >
+              {study.es.solution}
+            </p>
+          </div>
+
+          <ul class="space-y-2 pt-2 border-t border-[oklch(0.922_0_0)] dark:border-white/10 text-[14px] text-neutral-700 dark:text-zinc-300">
+            {study.es.impact.map((itemEs, i) => (
+              <li class="flex items-start gap-2.5">
+                <span class="text-[rgb(1,113,227)] dark:text-[#60A5FA] font-bold mt-0.5">•</span>
+                <span data-i18n-es={itemEs} data-i18n-en={study.en.impact[i]}>
+                  {itemEs}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. FULL-WIDTH DEDICATED INTERACTIVE EMULATOR STAGE (REACT ISLAND) -->
+      <section class="space-y-4 pt-6 border-t border-[oklch(0.922_0_0)] dark:border-white/10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2
+            class="text-[22px] font-bold tracking-tight text-black dark:text-white"
+            data-i18n-es={study.hasInteractiveEmulator ? "Demo interactiva" : "Vista del producto"}
+            data-i18n-en={study.hasInteractiveEmulator ? "Interactive demo" : "Product preview"}
+          >
+            {study.hasInteractiveEmulator ? "Demo interactiva" : "Vista del producto"}
+          </h2>
+        </div>
+
+        <div class={study.slug === "fortis-go" ? "" : "rounded-3xl bg-white dark:bg-zinc-900/75 border border-[oklch(0.922_0_0)] dark:border-white/10 p-4 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.04)] dark:shadow-none overflow-hidden"}>
+          {study.slug === "fortis-go" && <FortisGoEmulator client:load />}
+          {study.slug === "noovatar" && <NoovatarEmulator client:load />}
+          {study.slug === "eurosupermercados-movil" && <EuroMovilEmulator client:load />}
+          {study.slug === "eurosupermercados-erp" && <EuroErpEmulator client:load />}
+          {study.slug === "marca-blanca" && <MarcaBlancaEmulator client:load />}
+          {study.slug === "banistmo" && <BanistmoEmulator client:load />}
+          {study.slug === "preaprobado" && <PreaprobadoEmulator client:load />}
+          {!study.hasInteractiveEmulator && study.previewImage && (
+            <div class="space-y-5">
+              <div class="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-neutral-950">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-neutral-100 dark:bg-zinc-900 border-b border-black/10 dark:border-white/10">
+                  <div class="flex items-center gap-1.5">
+                    <span class="size-2.5 rounded-full bg-[#FF5F56]"></span>
+                    <span class="size-2.5 rounded-full bg-[#FFBD2E]"></span>
+                    <span class="size-2.5 rounded-full bg-[#27C93F]"></span>
+                  </div>
+                  <span class="font-mono text-[12px] text-neutral-500 dark:text-zinc-400 truncate">
+                    {study.liveUrl || study.repoUrl}
+                  </span>
+                  <span class="w-8"></span>
+                </div>
+                <img
+                  src={withBase(study.previewImage)}
+                  alt={study.es.title}
+                  class="w-full h-auto max-h-[540px] object-cover object-top"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <!-- 4. ARCHITECTURE LAYERS -->
+      <section class="space-y-5 pt-6 border-t border-[oklch(0.922_0_0)] dark:border-white/10">
+        <h2
+          class="text-[22px] font-bold tracking-tight text-black dark:text-white"
+          data-i18n-es="Arquitectura técnica por capas"
+          data-i18n-en="Layered technical architecture"
+        >
+          Arquitectura técnica por capas
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {study.es.architecture.map((arch, idx) => (
+            <div class="pt-3 border-t-2 border-[rgb(1,113,227)]/40 dark:border-[#60A5FA]/40 space-y-1.5">
+              <p class="font-mono text-[12px] text-neutral-500 dark:text-zinc-400">0{idx + 1}</p>
+              <p
+                class="text-[15px] font-semibold text-black dark:text-white"
+                data-i18n-es={arch.layer}
+                data-i18n-en={study.en.architecture[idx].layer}
+              >
+                {arch.layer}
+              </p>
+              <p
+                class="text-[13px] text-neutral-600 dark:text-zinc-400 leading-relaxed"
+                data-i18n-es={arch.detail}
+                data-i18n-en={study.en.architecture[idx].detail}
+              >
+                {arch.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. PREV / NEXT PROJECT NAVIGATION -->
+      <nav class="pt-8 border-t border-[oklch(0.922_0_0)] dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+        <a
+          href={withBase(`/proyectos/${prev.slug}`)}
+          class="group space-y-0.5 text-left"
+        >
+          <span class="text-[12px] text-neutral-500 dark:text-zinc-400 block" data-i18n-es="← Proyecto anterior" data-i18n-en="← Previous project">
+            ← Proyecto anterior
+          </span>
+          <span
+            class="text-[16px] font-bold text-black dark:text-white group-hover:text-[rgb(1,113,227)] dark:group-hover:text-[#60A5FA] transition-colors block"
+            data-i18n-es={prev.es.title}
+            data-i18n-en={prev.en.title}
+          >
+            {prev.es.title}
+          </span>
+        </a>
+
+        <a
+          href={withBase(`/proyectos/${next.slug}`)}
+          class="group space-y-0.5 text-left sm:text-right sm:justify-self-end"
+        >
+          <span class="text-[12px] text-neutral-500 dark:text-zinc-400 block" data-i18n-es="Siguiente proyecto →" data-i18n-en="Next project →">
+            Siguiente proyecto →
+          </span>
+          <span
+            class="text-[16px] font-bold text-black dark:text-white group-hover:text-[rgb(1,113,227)] dark:group-hover:text-[#60A5FA] transition-colors block"
+            data-i18n-es={next.es.title}
+            data-i18n-en={next.en.title}
+          >
+            {next.es.title}
+          </span>
+        </a>
+      </nav>
+    </main>
+
+    <style>
+      body {
+        font-family: "Onest Variable", system-ui, -apple-system, sans-serif;
+      }
+      .case-lang-btn {
+        color: oklch(0.373 0.034 259.733);
+      }
+      :global(.dark) .case-lang-btn {
+        color: #a1a1aa;
+      }
+      .case-lang-btn[aria-pressed="true"] {
+        background-color: rgb(1, 113, 227);
+        color: #ffffff;
+      }
+      .dynamic-island.is-expanded {
+        min-width: 150px;
+        border-color: rgba(96, 165, 250, 0.45);
+      }
+      .phone-tab-btn {
+        color: #94a3b8;
+      }
+      .phone-tab-btn[aria-pressed="true"] {
+        background-color: rgba(4, 161, 252, 0.24);
+        color: #ffffff;
+      }
+      .holo-pass {
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      .holo-sheen {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          170px circle at var(--hx, 25%) var(--hy, 20%),
+          rgba(96, 165, 250, 0.42),
+          rgba(167, 139, 250, 0.22) 38%,
+          rgba(52, 211, 153, 0.14) 60%,
+          transparent 78%
+        );
+        mix-blend-mode: screen;
+        opacity: 0.75;
+      }
+    </style>
+
+    <script>
+      const langBtns = document.querySelectorAll<HTMLButtonElement>("[data-case-lang]");
+      const themeBtn = document.getElementById("case-theme-toggle");
+
+      function applyCaseLang(lang: "es" | "en") {
+        document.documentElement.lang = lang;
+        try {
+          localStorage.setItem("portfolio-interactivo-lang", lang);
+        } catch {}
+        langBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.caseLang === lang)));
+        document.querySelectorAll<HTMLElement>("[data-i18n-es]").forEach((el) => {
+          const val = lang === "en" ? el.dataset.i18nEn : el.dataset.i18nEs;
+          if (val !== undefined) el.textContent = val;
+        });
+        window.dispatchEvent(new CustomEvent("portfolio:langchange", { detail: lang }));
+      }
+
+      let initLang: "es" | "en" = "es";
+      try {
+        if (localStorage.getItem("portfolio-interactivo-lang") === "en") initLang = "en";
+      } catch {}
+      applyCaseLang(initLang);
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyCaseLang(btn.dataset.caseLang === "en" ? "en" : "es");
+        });
+      });
+
+      themeBtn?.addEventListener("click", () => {
+        const nextDark = !document.documentElement.classList.contains("dark");
+        document.documentElement.classList.toggle("dark", nextDark);
+        try {
+          localStorage.setItem("portfolio-interactivo-theme", nextDark ? "dark" : "light");
+        } catch {}
+      });
+    </script>
+  </body>
+</html>
