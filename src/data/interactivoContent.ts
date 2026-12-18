@@ -300,7 +300,7 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
           id: "s-proj",
           topic: "projects",
           label: "Proyecto destacado",
-          question: "¿Qué problema resolviste en Fortis GO o Eurosupermercados?",
+          question: "¿Qué problema resolviste en Noovatar y cómo funciona su arquitectura de agentes IA?",
         },
         {
           id: "s-web",
@@ -989,7 +989,7 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
           id: "s-proj",
           topic: "projects",
           label: "Featured project",
-          question: "What business problem did you solve in Fortis GO or Eurosupermercados?",
+          question: "What business problem did you solve in Noovatar and how does its AI agent architecture work?",
         },
         {
           id: "s-web",

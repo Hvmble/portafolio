@@ -367,8 +367,8 @@ export class PortfolioChatEngine {
       return {
         kind: "greeting",
         reply: isEn
-          ? "Hi! I'm Mauricio Montoya's portfolio assistant. Ask me anything about his experience, projects, tech stack, or how to get in touch."
-          : "¡Hola! Soy el asistente del portafolio de Mauricio Montoya. Puedes preguntarme cualquier cosa sobre su experiencia, el proyecto Fortis GO, sus proyectos web, su stack y aprendizaje en AWS, o cómo contactarlo.",
+          ? "Hi! I'm Mauricio Montoya's portfolio assistant. Ask me anything about his experience, Noovatar (featured AI project), Fortis GO, web projects, tech stack, or how to get in touch."
+          : "¡Hola! Soy el asistente del portafolio de Mauricio Montoya. Puedes preguntarme cualquier cosa sobre su experiencia, Noovatar (proyecto destacado), Fortis GO, sus proyectos web, su stack y aprendizaje en AWS, o cómo contactarlo.",
         primaryTopic: null,
         secondaryTopics: [],
         matchedChunks: [],
@@ -395,8 +395,8 @@ export class PortfolioChatEngine {
       return {
         kind: "no_match",
         reply: isEn
-          ? "What topic would you like to explore? I can search across everything on this portfolio: Fortis GO architecture, web projects, work history, tech stack, or AWS."
-          : "¿Sobre qué tema específico te gustaría consultar? Puedo buscar en toda la información del portafolio: arquitectura de Fortis GO, proyectos web, experiencia laboral, tecnologías o AWS.",
+          ? "What topic would you like to explore? I can search across everything on this portfolio: Noovatar (AI agents), Fortis GO, web projects, work history, tech stack, or AWS."
+          : "¿Sobre qué tema específico te gustaría consultar? Puedo buscar en toda la información del portafolio: Noovatar (agentes IA), Fortis GO, proyectos web, experiencia laboral, tecnologías o AWS.",
         primaryTopic: null,
         secondaryTopics: [],
         matchedChunks: [],

@@ -29,6 +29,7 @@ export interface LocalizedCaseCopy {
 export interface ProjectCaseStudy {
   slug: CaseStudySlug;
   category: CaseCategory;
+  featured?: boolean;
   hasInteractiveEmulator: boolean;
   accentHex: string;
   stack: string[];
@@ -40,6 +41,73 @@ export interface ProjectCaseStudy {
 }
 
 export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
+  {
+    slug: "noovatar",
+    category: "enterprise",
+    featured: true,
+    hasInteractiveEmulator: true,
+    accentHex: "#10B981",
+    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "LangGraph", "LangChain", "PostgreSQL", "Redis", "Docker"],
+    previewImage: "/projects/noovatar.svg",
+    es: {
+      title: "Noovatar",
+      subtitle: "Plataforma de asistente y gemelo digital con creación de agentes IA, conectores multicanal y grafo de conocimiento",
+      role: "Desarrollador Full-Stack · Web, Backend Python & Agentes IA",
+      domain: "IA Aplicada & Agentes · Multicanal",
+      summaryProblem:
+        "Conversaciones, correos y agendas estaban dispersos entre WhatsApp, Gmail y Outlook sin una memoria común.",
+      summaryDecision:
+        "Next.js + FastAPI con colas asíncronas (Celery/Redis) y agentes LangGraph/LangChain sobre grafo y búsqueda vectorial.",
+      summarySolution:
+        "Asistente IA multicanal que centraliza mensajes y agenda con agentes especializados, memoria persistente y privacidad por Whitelist.",
+      problem:
+        "Los usuarios gestionaban conversaciones, contactos, correos y reuniones dispersos entre WhatsApp, Gmail, Outlook y sus calendarios, perdiendo contexto entre canales y dedicando horas a recordar acuerdos, revisar notas de voz o coordinar disponibilidad.",
+      decision:
+        "Se eligió una arquitectura desacoplada orientada a agentes y tareas asíncronas: frontend y panel administrativo en Next.js y TypeScript para gestionar conectores, listas permitidas (Whitelist) y visualización del grafo; backend en Python (FastAPI) con trabajadores en segundo plano (Celery y Redis) para sincronizar canales sin bloquear la interfaz; y creación de agentes especializados con LangGraph y LangChain sobre grafo de relaciones y búsqueda vectorial aislados por usuario.",
+      solution:
+        "Una plataforma de gemelo digital y asistente IA multicanal que conecta WhatsApp, Gmail, Outlook y calendarios en un chat con memoria persistente, grafo de relaciones y control estricto de contactos autorizados (Whitelist), capaz de resumir hilos, transcribir notas de voz y coordinar agenda. Trabajé de forma full-stack en las aplicaciones web y admin, la creación de agentes con LangGraph y LangChain, las tareas asíncronas de sincronización y el panel de trazabilidad de consumo de IA.",
+      impact: [
+        "Creación de agentes IA conectados a WhatsApp, Gmail, Outlook y calendarios capaces de consultar memoria, resumir conversaciones y coordinar disponibilidad.",
+        "Procesamiento asíncrono en segundo plano para sincronizar contactos, transcribir audios y extraer contexto sin degradar la velocidad web.",
+        "Control granular de privacidad por usuario mediante listas permitidas (Whitelist), soporte bilingüe (ES/EN) y visibilidad de costos por flujo.",
+      ],
+      architecture: [
+        { layer: "Web & Panel Admin", detail: "Aplicaciones en Next.js, React y TypeScript con chat, grafo interactivo, Whitelist y monitoreo de consumo." },
+        { layer: "Creación de Agentes IA", detail: "Backend en Python (FastAPI) con agentes especializados, herramientas y memoria orquestados con LangGraph y LangChain." },
+        { layer: "Colas Asíncronas", detail: "Trabajadores Celery sobre Redis para sincronizar WhatsApp, Gmail, Outlook y notas de voz." },
+        { layer: "Memoria & Datos", detail: "PostgreSQL aislado por usuario junto con grafo de conocimiento (Neo4j) y búsqueda vectorial (Qdrant) en Docker." },
+      ],
+    },
+    en: {
+      title: "Noovatar",
+      subtitle: "AI digital twin & assistant platform with custom AI agents, multi-channel connectors, and knowledge graph",
+      role: "Full-Stack Developer · Web, Python Backend & AI Agents",
+      domain: "Applied AI & Agents · Multi-Channel",
+      summaryProblem:
+        "Chats, emails, and calendars were fragmented across WhatsApp, Gmail, and Outlook with no shared memory.",
+      summaryDecision:
+        "Next.js + FastAPI with async Celery/Redis workers and LangGraph/LangChain agents over graph and vector memory.",
+      summarySolution:
+        "Multi-channel AI assistant unifying messages and schedules with specialized agents, persistent memory, and Whitelist privacy.",
+      problem:
+        "Professionals managed conversations, contacts, emails, and schedules fragmented across WhatsApp, Gmail, Outlook, and calendars, losing critical context across channels and spending hours tracking commitments or availability.",
+      decision:
+        "A decoupled, async agent architecture was chosen: Next.js and TypeScript web/admin apps for managing connectors, contact Whitelists, and graph visualization; a Python (FastAPI) backend with Celery and Redis background workers so heavy channel ingestion never blocks the UI; and custom multi-agent workflows built with LangGraph and LangChain over per-user relational, graph, and vector memory.",
+      solution:
+        "A multi-channel AI digital twin and assistant platform connecting WhatsApp, Gmail, Outlook, and calendars into a unified chat with persistent memory, a relationship graph, and strict Whitelist privacy controls—capable of summarizing threads, transcribing voice notes, and checking availability. I worked full-stack across the web and admin apps, LangGraph/LangChain agent creation, async sync workers, and the AI usage dashboard.",
+      impact: [
+        "Built specialized AI agents connected to WhatsApp, Gmail, Outlook, and calendars to retrieve context, summarize threads, and check availability.",
+        "Asynchronous background pipelines syncing contacts, transcribing voice notes, and extracting knowledge without slowing down the web UI.",
+        "Granular user privacy via contact Whitelists, bilingual ES/EN localization, and transparent AI token/cost attribution.",
+      ],
+      architecture: [
+        { layer: "Web & Admin Apps", detail: "Next.js, React, and TypeScript interfaces for AI chat, connectors, Whitelists, graph view, and cost tracking." },
+        { layer: "AI Agent Creation", detail: "Python FastAPI backend with specialized agents, tools, and memory orchestrated via LangGraph and LangChain." },
+        { layer: "Async Workers", detail: "Celery and Redis task queues ingesting WhatsApp, Gmail, Outlook, and audio transcriptions." },
+        { layer: "Memory & Data", detail: "Per-user PostgreSQL schemas combined with knowledge graph (Neo4j) and vector search (Qdrant) on Docker." },
+      ],
+    },
+  },
   {
     slug: "fortis-go",
     category: "fintech",
@@ -102,72 +170,6 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
         { layer: "Backend Layer (BFF)", detail: "Node.js and TypeScript shaping business data cleanly for mobile." },
         { layer: "Data & Caching", detail: "PostgreSQL persistence paired with Redis to cut latency on frequent reads." },
         { layer: "Quality & Process", detail: "Docker containers, automated testing, and agile delivery." },
-      ],
-    },
-  },
-  {
-    slug: "noovatar",
-    category: "enterprise",
-    hasInteractiveEmulator: true,
-    accentHex: "#10B981",
-    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "LangGraph", "LangChain", "PostgreSQL", "Redis", "Docker"],
-    previewImage: "/projects/noovatar.svg",
-    es: {
-      title: "Noovatar",
-      subtitle: "Plataforma de asistente y gemelo digital con creación de agentes IA, conectores multicanal y grafo de conocimiento",
-      role: "Desarrollador Full-Stack · Web, Backend Python & Agentes IA",
-      domain: "IA Aplicada & Agentes · Multicanal",
-      summaryProblem:
-        "Conversaciones, correos y agendas estaban dispersos entre WhatsApp, Gmail y Outlook sin una memoria común.",
-      summaryDecision:
-        "Next.js + FastAPI con colas asíncronas (Celery/Redis) y agentes LangGraph/LangChain sobre grafo y búsqueda vectorial.",
-      summarySolution:
-        "Asistente IA multicanal que centraliza mensajes y agenda con agentes especializados, memoria persistente y privacidad por Whitelist.",
-      problem:
-        "Los usuarios gestionaban conversaciones, contactos, correos y reuniones dispersos entre WhatsApp, Gmail, Outlook y sus calendarios, perdiendo contexto entre canales y dedicando horas a recordar acuerdos, revisar notas de voz o coordinar disponibilidad.",
-      decision:
-        "Se eligió una arquitectura desacoplada orientada a agentes y tareas asíncronas: frontend y panel administrativo en Next.js y TypeScript para gestionar conectores, listas permitidas (Whitelist) y visualización del grafo; backend en Python (FastAPI) con trabajadores en segundo plano (Celery y Redis) para sincronizar canales sin bloquear la interfaz; y creación de agentes especializados con LangGraph y LangChain sobre grafo de relaciones y búsqueda vectorial aislados por usuario.",
-      solution:
-        "Una plataforma de gemelo digital y asistente IA multicanal que conecta WhatsApp, Gmail, Outlook y calendarios en un chat con memoria persistente, grafo de relaciones y control estricto de contactos autorizados (Whitelist), capaz de resumir hilos, transcribir notas de voz y coordinar agenda. Trabajé de forma full-stack en las aplicaciones web y admin, la creación de agentes con LangGraph y LangChain, las tareas asíncronas de sincronización y el panel de trazabilidad de consumo de IA.",
-      impact: [
-        "Creación de agentes IA conectados a WhatsApp, Gmail, Outlook y calendarios capaces de consultar memoria, resumir conversaciones y coordinar disponibilidad.",
-        "Procesamiento asíncrono en segundo plano para sincronizar contactos, transcribir audios y extraer contexto sin degradar la velocidad web.",
-        "Control granular de privacidad por usuario mediante listas permitidas (Whitelist), soporte bilingüe (ES/EN) y visibilidad de costos por flujo.",
-      ],
-      architecture: [
-        { layer: "Web & Panel Admin", detail: "Aplicaciones en Next.js, React y TypeScript con chat, grafo interactivo, Whitelist y monitoreo de consumo." },
-        { layer: "Creación de Agentes IA", detail: "Backend en Python (FastAPI) con agentes especializados, herramientas y memoria orquestados con LangGraph y LangChain." },
-        { layer: "Colas Asíncronas", detail: "Trabajadores Celery sobre Redis para sincronizar WhatsApp, Gmail, Outlook y notas de voz." },
-        { layer: "Memoria & Datos", detail: "PostgreSQL aislado por usuario junto con grafo de conocimiento (Neo4j) y búsqueda vectorial (Qdrant) en Docker." },
-      ],
-    },
-    en: {
-      title: "Noovatar",
-      subtitle: "AI digital twin & assistant platform with custom AI agents, multi-channel connectors, and knowledge graph",
-      role: "Full-Stack Developer · Web, Python Backend & AI Agents",
-      domain: "Applied AI & Agents · Multi-Channel",
-      summaryProblem:
-        "Chats, emails, and calendars were fragmented across WhatsApp, Gmail, and Outlook with no shared memory.",
-      summaryDecision:
-        "Next.js + FastAPI with async Celery/Redis workers and LangGraph/LangChain agents over graph and vector memory.",
-      summarySolution:
-        "Multi-channel AI assistant unifying messages and schedules with specialized agents, persistent memory, and Whitelist privacy.",
-      problem:
-        "Professionals managed conversations, contacts, emails, and schedules fragmented across WhatsApp, Gmail, Outlook, and calendars, losing critical context across channels and spending hours tracking commitments or availability.",
-      decision:
-        "A decoupled, async agent architecture was chosen: Next.js and TypeScript web/admin apps for managing connectors, contact Whitelists, and graph visualization; a Python (FastAPI) backend with Celery and Redis background workers so heavy channel ingestion never blocks the UI; and custom multi-agent workflows built with LangGraph and LangChain over per-user relational, graph, and vector memory.",
-      solution:
-        "A multi-channel AI digital twin and assistant platform connecting WhatsApp, Gmail, Outlook, and calendars into a unified chat with persistent memory, a relationship graph, and strict Whitelist privacy controls—capable of summarizing threads, transcribing voice notes, and checking availability. I worked full-stack across the web and admin apps, LangGraph/LangChain agent creation, async sync workers, and the AI usage dashboard.",
-      impact: [
-        "Built specialized AI agents connected to WhatsApp, Gmail, Outlook, and calendars to retrieve context, summarize threads, and check availability.",
-        "Asynchronous background pipelines syncing contacts, transcribing voice notes, and extracting knowledge without slowing down the web UI.",
-        "Granular user privacy via contact Whitelists, bilingual ES/EN localization, and transparent AI token/cost attribution.",
-      ],
-      architecture: [
-        { layer: "Web & Admin Apps", detail: "Next.js, React, and TypeScript interfaces for AI chat, connectors, Whitelists, graph view, and cost tracking." },
-        { layer: "AI Agent Creation", detail: "Python FastAPI backend with specialized agents, tools, and memory orchestrated via LangGraph and LangChain." },
-        { layer: "Async Workers", detail: "Celery and Redis task queues ingesting WhatsApp, Gmail, Outlook, and audio transcriptions." },
-        { layer: "Memory & Data", detail: "Per-user PostgreSQL schemas combined with knowledge graph (Neo4j) and vector search (Qdrant) on Docker." },
       ],
     },
   },
