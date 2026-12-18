@@ -145,7 +145,7 @@ export default function EuroErpEmulator() {
           <button
             type="button"
             onClick={simulateDrift}
-            className="px-3.5 py-2 rounded-full bg-rose-500/12 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-[13px] font-semibold transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-full bg-rose-500/15 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-[13px] font-semibold transition-colors cursor-pointer"
           >
             {isEn ? "Simulate SIESA Drift" : "Simular Fallo SIESA"}
           </button>

@@ -34,7 +34,7 @@ export default function EmulatorLoginGate({
 
   return (
     <div className="max-w-md mx-auto py-6 sm:py-10">
-      <div className="rounded-3xl border border-[oklch(0.922_0_0)] dark:border-white/12 bg-white dark:bg-[#0B0F17] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-6">
+      <div className="rounded-3xl border border-[oklch(0.922_0_0)] dark:border-white/15 bg-white dark:bg-[#0B0F17] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] space-y-6">
         {/* Brand Header */}
         <div className="space-y-3 text-center">
           {logoSrc ? (

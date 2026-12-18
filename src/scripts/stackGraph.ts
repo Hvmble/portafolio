@@ -18,6 +18,8 @@ interface SimNode extends GraphTechNode {
   vx: number;
   vy: number;
   r: number;
+  pw: number;
+  ph: number;
   color: string;
 }
 
@@ -116,6 +118,8 @@ export function initStackGraph(
         vx: 0,
         vy: 0,
         r: isCore ? 28 : 22,
+        pw: 64,
+        ph: 28,
         color: GROUP_COLORS[group],
       };
     });
@@ -128,22 +132,82 @@ export function initStackGraph(
   let canvasW = 680;
   let canvasH = 310;
 
+  function measurePillSizes() {
+    if (!ctx) return;
+    const isMobile = canvasW < 520;
+    const fontSize = isMobile ? 11 : 12;
+    const padX = isMobile ? 18 : 24;
+    ctx.font = `600 ${fontSize}px "Inter", system-ui, sans-serif`;
+    simNodes.forEach((n) => {
+      const tw = ctx.measureText(n.name).width;
+      n.pw = Math.max(isMobile ? 48 : 58, tw + padX);
+      n.ph = isMobile ? 26 : 28;
+    });
+  }
+
+  function layoutRowsInBand(list: SimNode[], topY: number, bottomY: number, padX: number, gapX: number, gapY: number) {
+    if (list.length === 0) return;
+    const usableW = Math.max(120, canvasW - padX * 2);
+    const rows: SimNode[][] = [];
+    let currentRow: SimNode[] = [];
+    let rowW = 0;
+
+    for (const node of list) {
+      const needed = currentRow.length === 0 ? node.pw : gapX + node.pw;
+      if (currentRow.length > 0 && rowW + needed > usableW) {
+        rows.push(currentRow);
+        currentRow = [node];
+        rowW = node.pw;
+      } else {
+        currentRow.push(node);
+        rowW += needed;
+      }
+    }
+    if (currentRow.length > 0) rows.push(currentRow);
+
+    const rowH = list[0].ph;
+    const totalH = rows.length * rowH + Math.max(0, rows.length - 1) * gapY;
+    const bandMid = (topY + bottomY) / 2;
+    const startY = bandMid - totalH / 2 + rowH / 2;
+
+    rows.forEach((row, rIdx) => {
+      const totalRowW = row.reduce((acc, n) => acc + n.pw, 0) + Math.max(0, row.length - 1) * gapX;
+      let cursorX = (canvasW - totalRowW) / 2;
+      const y = startY + rIdx * (rowH + gapY);
+      row.forEach((node) => {
+        node.homeX = cursorX + node.pw / 2;
+        node.homeY = y;
+        node.x = node.homeX;
+        node.y = node.homeY;
+        cursorX += node.pw + gapX;
+      });
+    });
+  }
+
   function computeHomes() {
+    measurePillSizes();
     const byGroup: Record<0 | 1 | 2, SimNode[]> = { 0: [], 1: [], 2: [] };
     simNodes.forEach((n) => byGroup[n.group].push(n));
 
-    const centers =
-      canvasW < 480
-        ? [
-            { cx: canvasW * 0.5, cy: canvasH * 0.21, rx: canvasW * 0.36, ry: canvasH * 0.13 },
-            { cx: canvasW * 0.5, cy: canvasH * 0.51, rx: canvasW * 0.36, ry: canvasH * 0.13 },
-            { cx: canvasW * 0.5, cy: canvasH * 0.81, rx: canvasW * 0.36, ry: canvasH * 0.13 },
-          ]
-        : [
-            { cx: canvasW * 0.2, cy: canvasH * 0.5, rx: canvasW * 0.145, ry: canvasH * 0.33 },
-            { cx: canvasW * 0.51, cy: canvasH * 0.5, rx: canvasW * 0.155, ry: canvasH * 0.34 },
-            { cx: canvasW * 0.81, cy: canvasH * 0.5, rx: canvasW * 0.145, ry: canvasH * 0.33 },
-          ];
+    if (canvasW < 520) {
+      // Crisp, collision-free horizontal bands on mobile portrait
+      const pad = 12;
+      const bands: Array<[number, number]> = [
+        [24, canvasH * 0.30],
+        [canvasH * 0.36, canvasH * 0.69],
+        [canvasH * 0.74, canvasH - 12],
+      ];
+      ([0, 1, 2] as const).forEach((g) => {
+        layoutRowsInBand(byGroup[g], bands[g][0], bands[g][1], pad, 8, 9);
+      });
+      return;
+    }
+
+    const centers = [
+      { cx: canvasW * 0.19, cy: canvasH * 0.5, rx: canvasW * 0.135, ry: canvasH * 0.33 },
+      { cx: canvasW * 0.50, cy: canvasH * 0.5, rx: canvasW * 0.155, ry: canvasH * 0.35 },
+      { cx: canvasW * 0.82, cy: canvasH * 0.5, rx: canvasW * 0.135, ry: canvasH * 0.33 },
+    ];
 
     ([0, 1, 2] as const).forEach((g) => {
       const list = byGroup[g];
@@ -154,8 +218,9 @@ export function initStackGraph(
           node.homeY = c.cy;
         } else {
           const angle = ((idx - 1) / Math.max(1, list.length - 1)) * Math.PI * 2 - Math.PI / 2;
-          node.homeX = Math.max(44, Math.min(canvasW - 44, c.cx + Math.cos(angle) * c.rx));
-          node.homeY = Math.max(34, Math.min(canvasH - 34, c.cy + Math.sin(angle) * c.ry));
+          const halfW = node.pw / 2 + 8;
+          node.homeX = Math.max(halfW, Math.min(canvasW - halfW, c.cx + Math.cos(angle) * c.rx));
+          node.homeY = Math.max(30, Math.min(canvasH - 30, c.cy + Math.sin(angle) * c.ry));
         }
         if (node.x === 200 && node.y === 160) {
           node.x = node.homeX;
@@ -191,7 +256,7 @@ export function initStackGraph(
     for (let i = simNodes.length - 1; i >= 0; i--) {
       const n = simNodes[i];
       if (activeCluster !== "all" && String(n.group) !== activeCluster) continue;
-      if (Math.hypot(x - n.x, y - n.y) <= n.r + 8) return n;
+      if (Math.abs(x - n.x) <= n.pw / 2 + 4 && Math.abs(y - n.y) <= n.ph / 2 + 4) return n;
     }
     return null;
   }
@@ -291,32 +356,35 @@ export function initStackGraph(
           a.vy += (cdy / cdist) * force;
         }
 
-        // Pairwise collision avoidance
+        // Pairwise pill-box collision avoidance (keeps nodes cleanly separated)
         for (let j = i + 1; j < simNodes.length; j++) {
           const b = simNodes[j];
           const dx = b.x - a.x;
           const dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          const minDist = a.r + b.r + 14;
-          if (dist < minDist) {
-            const push = ((minDist - dist) / minDist) * 0.42;
-            const nx = dx / dist;
-            const ny = dy / dist;
-            if (a !== draggedNode) {
-              a.vx -= nx * push;
-              a.vy -= ny * push;
-            }
-            if (b !== draggedNode) {
-              b.vx += nx * push;
-              b.vy += ny * push;
+          const padX = canvasW < 520 ? 6 : 8;
+          const padY = canvasW < 520 ? 6 : 8;
+          const overlapX = (a.pw + b.pw) / 2 + padX - Math.abs(dx);
+          const overlapY = (a.ph + b.ph) / 2 + padY - Math.abs(dy);
+          if (overlapX > 0 && overlapY > 0) {
+            const push = 0.28;
+            if (overlapX < overlapY) {
+              const sx = dx === 0 ? (i % 2 === 0 ? 1 : -1) : Math.sign(dx);
+              if (a !== draggedNode) a.vx -= sx * overlapX * push;
+              if (b !== draggedNode) b.vx += sx * overlapX * push;
+            } else {
+              const sy = dy === 0 ? (i % 2 === 0 ? 1 : -1) : Math.sign(dy);
+              if (a !== draggedNode) a.vy -= sy * overlapY * push;
+              if (b !== draggedNode) b.vy += sy * overlapY * push;
             }
           }
         }
 
-        a.vx *= 0.84;
-        a.vy *= 0.84;
-        a.x = Math.max(38, Math.min(canvasW - 38, a.x + a.vx));
-        a.y = Math.max(28, Math.min(canvasH - 28, a.y + a.vy));
+        const halfW = a.pw / 2 + 6;
+        const halfH = a.ph / 2 + 6;
+        a.vx *= 0.80;
+        a.vy *= 0.80;
+        a.x = Math.max(halfW, Math.min(canvasW - halfW, a.x + a.vx));
+        a.y = Math.max(halfH, Math.min(canvasH - halfH, a.y + a.vy));
       }
     }
 
@@ -348,7 +416,26 @@ export function initStackGraph(
     }
     ctx.globalAlpha = 1;
 
+    // Subtle mobile cluster labels for the 3 stacked bands
+    if (canvasW < 520) {
+      const isEn = document.documentElement.lang === "en";
+      const labels = isEn
+        ? ["Frontend & Mobile", "Backend & Data", "Cloud (in progress), DevOps & QA"]
+        : ["Frontend & Mobile", "Backend & Datos", "Cloud (en curso), DevOps & QA"];
+      const bandTops = [16, canvasH * 0.335, canvasH * 0.72];
+      ctx.font = '600 10px "Inter", system-ui, sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      labels.forEach((lbl, g) => {
+        ctx.fillStyle = GROUP_COLORS[g as 0 | 1 | 2];
+        ctx.globalAlpha = activeCluster === "all" || activeCluster === String(g) ? 0.85 : 0.25;
+        ctx.fillText(lbl.toUpperCase(), canvasW / 2, bandTops[g]);
+      });
+      ctx.globalAlpha = 1;
+    }
+
     // Draw nodes as sleek typographic pills
+    const isMobile = canvasW < 520;
     for (const n of simNodes) {
       const inCluster = activeCluster === "all" || String(n.group) === activeCluster;
       const isSelected = n === selectedNode;
@@ -357,10 +444,13 @@ export function initStackGraph(
 
       ctx.globalAlpha = !inCluster ? 0.18 : isSelected || isHovered || isNeighbor ? 1 : 0.72;
 
-      ctx.font = `${isSelected ? 700 : 500} 12px "Inter", system-ui, sans-serif`;
+      const fontSize = isMobile ? 11 : 12;
+      ctx.font = `${isSelected ? 700 : 500} ${fontSize}px "Inter", system-ui, sans-serif`;
       const tw = ctx.measureText(n.name).width;
-      const pw = Math.max(58, tw + 24);
-      const ph = isSelected ? 32 : 28;
+      const pw = Math.max(isMobile ? 48 : 58, tw + (isMobile ? 18 : 24));
+      const ph = isSelected ? (isMobile ? 28 : 32) : (isMobile ? 26 : 28);
+      n.pw = pw;
+      n.ph = ph;
 
       // Soft halo for focused node
       if (isSelected || isHovered) {

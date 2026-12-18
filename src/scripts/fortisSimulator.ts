@@ -1123,7 +1123,7 @@ export function initFortisExperience(card: HTMLElement, getLang: () => "es" | "e
                 const cuota = p.currentPremium / p.installmentsTotal;
                 const done = p.installmentsPaid >= p.installmentsTotal;
                 return `
-                  <div class="rounded-xl bg-white/[0.07] border border-white/12 p-2.5 space-y-1.5 tabular-nums">
+                  <div class="rounded-xl bg-white/[0.07] border border-white/15 p-2.5 space-y-1.5 tabular-nums">
                     <div class="flex items-center justify-between text-[10px]">
                       <span class="font-bold truncate">${isEn ? p.typeEn : p.typeEs}</span>
                       <span class="font-mono text-sky-300">${p.installmentsPaid}/${p.installmentsTotal}</span>

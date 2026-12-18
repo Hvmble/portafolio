@@ -89,9 +89,9 @@ function getDomain(url: string): string {
       id="top-header"
       class="fixed top-0 inset-x-0 z-30 transition-[background-color,border-color,backdrop-filter] duration-200 border-b border-transparent"
     >
-      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
+      <div class="max-w-5xl mx-auto px-2.5 sm:px-6 h-16 flex items-center justify-between gap-1 sm:gap-2">
         <!-- Left: Back (in chat/full) + Brand Wordmark + Plain Availability -->
-        <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+        <div class="flex items-center gap-1 sm:gap-3 min-w-0">
           <button
             type="button"
             id="back-home-btn"
@@ -105,7 +105,7 @@ function getDomain(url: string): string {
           <button
             type="button"
             id="open-manifesto"
-            class="text-[14px] sm:text-[15px] font-bold tracking-tight text-black dark:text-white hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+            class="text-[13px] min-[380px]:text-[14px] sm:text-[15px] font-bold tracking-tight text-black dark:text-white hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
             title={defaultContent.nav.manifestoTitle}
             aria-label={defaultContent.nav.manifestoTitle}
           >
@@ -198,9 +198,10 @@ function getDomain(url: string): string {
             type="button"
             id="toggle-full-view"
             aria-pressed="false"
-            class="inline-flex items-center px-2.5 sm:px-3 py-1.5 rounded-full bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[12px] sm:text-[13px] font-medium text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 hover:border-[rgb(1,113,227)] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+            class="inline-flex items-center px-2 min-[380px]:px-2.5 sm:px-3 py-1.5 rounded-full bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[11px] min-[380px]:text-[12px] sm:text-[13px] font-medium text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 hover:border-[rgb(1,113,227)] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <span id="toggle-full-label">{defaultContent.nav.fullView}</span>
+            <span id="toggle-full-label" class="hidden min-[380px]:inline">{defaultContent.nav.fullView}</span>
+            <span id="toggle-full-label-short" class="min-[380px]:hidden">Todo</span>
           </button>
         </div>
       </div>
@@ -248,20 +249,29 @@ function getDomain(url: string): string {
         <!-- Primary Interactive Ask Bar -->
         <form id="hero-ask-form" class="mt-7 w-full max-w-xl relative">
           <div
-            class="flex items-end gap-2 p-1.5 pl-5 rounded-[26px] bg-white/45 dark:bg-zinc-900/70 backdrop-blur-2xl border border-[oklch(0.922_0_0)] dark:border-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-within:bg-white/80 dark:focus-within:bg-zinc-900 focus-within:border-[rgb(1,113,227)] transition-[background-color,border-color,box-shadow] duration-200"
+            class="flex items-center gap-2 p-1.5 pl-4 sm:pl-5 rounded-[26px] bg-white/50 dark:bg-zinc-900/75 backdrop-blur-2xl border border-[oklch(0.922_0_0)] dark:border-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-within:bg-white/85 dark:focus-within:bg-zinc-900 focus-within:border-[rgb(1,113,227)] transition-[background-color,border-color,box-shadow] duration-200"
           >
-            <textarea
-              id="hero-ask-input"
-              rows="1"
-              autocomplete="off"
-              placeholder={defaultContent.hero.inputPlaceholder}
-              class="flex-1 bg-transparent text-[15px] leading-snug text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 placeholder:text-neutral-500 dark:placeholder:text-zinc-400 focus:outline-none py-2 min-w-0 resize-none max-h-[136px] overflow-y-auto no-scrollbar"
-            ></textarea>
+            <div class="grid flex-1 min-w-0 items-center text-left">
+              <span
+                id="hero-ask-placeholder"
+                aria-hidden="true"
+                class="col-start-1 row-start-1 py-2 text-[14px] sm:text-[15px] leading-snug text-neutral-500 dark:text-zinc-400 pointer-events-none select-none break-words"
+              >
+                {defaultContent.hero.inputPlaceholder}
+              </span>
+              <textarea
+                id="hero-ask-input"
+                rows="1"
+                autocomplete="off"
+                aria-label={defaultContent.hero.inputPlaceholder}
+                class="col-start-1 row-start-1 w-full h-full bg-transparent text-[14px] sm:text-[15px] leading-snug text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 focus:outline-none py-2 min-w-0 resize-none max-h-[136px] overflow-y-auto no-scrollbar"
+              ></textarea>
+            </div>
             <button
               id="hero-send-btn"
               type="submit"
               aria-label={defaultContent.hero.sendAria}
-              class="size-10 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white flex items-center justify-center shrink-0 active:scale-95 transition-[transform,background-color] duration-200 cursor-pointer"
+              class="size-10 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white flex items-center justify-center shrink-0 self-end active:scale-95 transition-[transform,background-color] duration-200 cursor-pointer"
             >
               <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14" />
@@ -302,7 +312,7 @@ function getDomain(url: string): string {
               data-spotlight
               data-accent-hex={item.hex}
               style={`--accent-rgb: ${item.rgb};`}
-              class={`quick-card spotlight-card relative overflow-hidden group rounded-2xl bg-white/35 dark:bg-zinc-900/55 backdrop-blur-lg border border-[oklch(0.92_0.004_286.32)] dark:border-white/12 hover:bg-white/70 dark:hover:bg-zinc-900/85 hover:-translate-y-0.5 active:scale-95 py-3.5 px-2.5 flex flex-col items-center justify-center gap-1.5 transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${item.span || ""}`}
+              class={`quick-card spotlight-card relative overflow-hidden group rounded-2xl bg-white/35 dark:bg-zinc-900/55 backdrop-blur-lg border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 hover:bg-white/70 dark:hover:bg-zinc-900/85 hover:-translate-y-0.5 active:scale-95 py-3.5 px-2.5 flex flex-col items-center justify-center gap-1.5 transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${item.span || ""}`}
             >
               {item.key === "me" && (
                 <svg class={`relative z-10 size-[18px] ${item.iconCls}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -359,7 +369,14 @@ function getDomain(url: string): string {
               aria-pressed="false"
               class="dock-pill relative z-10 shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[12px] sm:text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors duration-200 cursor-pointer whitespace-nowrap"
             >
-              <span data-quick-label={topic}>{defaultContent.hero.quickCards[topic]}</span>
+              {topic === "skills" ? (
+                <>
+                  <span class="sm:hidden">Stack</span>
+                  <span data-quick-label={topic} class="hidden sm:inline">{defaultContent.hero.quickCards[topic]}</span>
+                </>
+              ) : (
+                <span data-quick-label={topic}>{defaultContent.hero.quickCards[topic]}</span>
+              )}
             </button>
           ))}
         </nav>
@@ -622,18 +639,18 @@ function getDomain(url: string): string {
 
                     <div
                       role="group"
-                      class="inline-flex items-center p-0.5 max-w-full overflow-x-auto no-scrollbar rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0"
+                      class="inline-flex flex-wrap items-center p-0.5 max-w-full rounded-2xl sm:rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0 gap-0.5"
                     >
-                      <button type="button" data-case-filter="all" aria-pressed="true" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      <button type="button" data-case-filter="all" aria-pressed="true" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                         {lang === "en" ? `All (${PROJECT_CASE_STUDIES.length})` : `Todos (${PROJECT_CASE_STUDIES.length})`}
                       </button>
-                      <button type="button" data-case-filter="fintech" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      <button type="button" data-case-filter="fintech" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                         FinTech
                       </button>
-                      <button type="button" data-case-filter="enterprise" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      <button type="button" data-case-filter="enterprise" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                         Enterprise
                       </button>
-                      <button type="button" data-case-filter="web" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                      <button type="button" data-case-filter="web" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                         Web
                       </button>
                     </div>
@@ -727,18 +744,18 @@ function getDomain(url: string): string {
 
                   <div
                     role="group"
-                    class="inline-flex items-center p-0.5 max-w-full overflow-x-auto no-scrollbar rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0"
+                    class="inline-flex flex-wrap items-center p-0.5 max-w-full rounded-2xl sm:rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0 gap-0.5"
                   >
-                    <button type="button" data-proj-filter="all" aria-pressed="true" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                    <button type="button" data-proj-filter="all" aria-pressed="true" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                       {c.projectsCard.filterAll}
                     </button>
-                    <button type="button" data-proj-filter="nextjs" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                    <button type="button" data-proj-filter="nextjs" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                       {c.projectsCard.filterNextjs}
                     </button>
-                    <button type="button" data-proj-filter="fullstack" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                    <button type="button" data-proj-filter="fullstack" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                       {c.projectsCard.filterFullstack}
                     </button>
-                    <button type="button" data-proj-filter="cms" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                    <button type="button" data-proj-filter="cms" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                       {c.projectsCard.filterCms}
                     </button>
                   </div>
@@ -763,16 +780,16 @@ function getDomain(url: string): string {
                       class="deck-slide absolute w-[82%] sm:w-[64%] max-w-[490px] rounded-2xl overflow-hidden bg-neutral-900 border border-black/15 dark:border-white/15 shadow-[0_22px_50px_rgba(0,0,0,0.2)] dark:shadow-[0_22px_55px_rgba(0,0,0,0.65)]"
                     >
                       <!-- Minimal macOS Browser Bar (no decorative chips over screenshots) -->
-                      <div class="flex items-center justify-between px-3.5 py-2 bg-neutral-100 dark:bg-zinc-900 border-b border-black/10 dark:border-white/10">
-                        <div class="flex items-center gap-1.5" aria-hidden="true">
+                      <div class="flex items-center gap-3 px-3.5 py-2 bg-neutral-100 dark:bg-zinc-900 border-b border-black/10 dark:border-white/10">
+                        <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                           <span class="size-2.5 rounded-full bg-[#FF5F56]"></span>
                           <span class="size-2.5 rounded-full bg-[#FFBD2E]"></span>
                           <span class="size-2.5 rounded-full bg-[#27C93F]"></span>
                         </div>
-                        <span class="text-[12px] text-neutral-500 dark:text-zinc-400 truncate max-w-[200px]">
+                        <span class="flex-1 min-w-0 text-center text-[12px] text-neutral-500 dark:text-zinc-400 truncate">
                           {getDomain(project.link)}
                         </span>
-                        <span class="w-8" aria-hidden="true"></span>
+                        <span class="hidden sm:block w-8 shrink-0" aria-hidden="true"></span>
                       </div>
 
                       <div class="aspect-[16/9] bg-neutral-950 overflow-hidden">
@@ -891,25 +908,25 @@ function getDomain(url: string): string {
 
                   <div
                     role="group"
-                    class="inline-flex items-center p-0.5 max-w-full overflow-x-auto no-scrollbar rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0"
+                    class="inline-flex flex-wrap items-center p-0.5 max-w-full rounded-2xl sm:rounded-full bg-black/[0.05] dark:bg-white/[0.07] border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 self-start lg:self-auto lg:shrink-0 gap-0.5"
                   >
-                    <button type="button" data-graph-cluster="all" aria-pressed="true" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                    <button type="button" data-graph-cluster="all" aria-pressed="true" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                       {c.skillsCard.clusterAll}
                     </button>
-                    <button type="button" data-graph-cluster="0" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                    <button type="button" data-graph-cluster="0" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                       {c.skillsCard.clusterFrontend}
                     </button>
-                    <button type="button" data-graph-cluster="1" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                    <button type="button" data-graph-cluster="1" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                       {c.skillsCard.clusterBackend}
                     </button>
-                    <button type="button" data-graph-cluster="2" aria-pressed="false" class="seg-btn shrink-0 px-3 py-1 rounded-full text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
+                    <button type="button" data-graph-cluster="2" aria-pressed="false" class="seg-btn shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[12px] sm:text-[13px] font-medium transition-[background-color,color] duration-200 cursor-pointer whitespace-nowrap">
                       {c.skillsCard.clusterAws}
                     </button>
                   </div>
                 </div>
 
                 <!-- 60fps Interactive Physics Force-Graph Canvas -->
-                <div class="relative w-full h-[300px] sm:h-[320px] rounded-2xl bg-black/[0.025] dark:bg-black/40 border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 overflow-hidden">
+                <div class="relative w-full h-[470px] sm:h-[340px] rounded-2xl bg-black/[0.025] dark:bg-black/40 border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 overflow-hidden">
                   <canvas data-stack-canvas class="w-full h-full block"></canvas>
                 </div>
 
@@ -1131,7 +1148,7 @@ function getDomain(url: string): string {
     <!-- ========================================================= -->
     <div
       id="chat-composer-dock"
-      class="hidden fixed bottom-0 inset-x-0 z-30 pt-3 pb-4 px-4 bg-white/92 dark:bg-[#09090B]/92 backdrop-blur-xl border-t border-[oklch(0.922_0_0)] dark:border-white/10 transition-colors duration-300"
+      class="hidden fixed bottom-0 inset-x-0 z-30 pt-3 pb-4 px-3 sm:px-4 bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-xl border-t border-[oklch(0.922_0_0)] dark:border-white/10 shadow-[0_-8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.45)] transition-colors duration-300"
     >
       <div class="max-w-2xl mx-auto pointer-events-auto space-y-2">
         <!-- Collapsible Question Suggestions Strip (clicked items disappear permanently) -->
@@ -1154,7 +1171,7 @@ function getDomain(url: string): string {
           </div>
           <div
             id="chat-suggestions-list"
-            class="suggestions-scroll flex items-center gap-1.5 overflow-x-auto pb-2"
+            class="suggestions-scroll flex items-center gap-1.5 overflow-x-auto pb-1.5"
           >
             {
               defaultContent.chat.suggestions.map((s) => (
@@ -1163,7 +1180,7 @@ function getDomain(url: string): string {
                   data-chat-suggestion={s.id}
                   data-suggestion-topic={s.topic}
                   data-question={s.question}
-                  class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[13px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 hover:border-[rgb(1,113,227)] dark:hover:border-[#60A5FA] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer"
+                  class="shrink-0 px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[12px] sm:text-[13px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 hover:border-[rgb(1,113,227)] dark:hover:border-[#60A5FA] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap"
                 >
                   {s.label}
                 </button>
@@ -1174,20 +1191,29 @@ function getDomain(url: string): string {
 
         <form id="chat-ask-form">
           <div
-            class="flex items-end gap-2 p-1.5 pl-4 rounded-[26px] bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-[oklch(0.922_0_0)] dark:border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.6)] focus-within:border-[rgb(1,113,227)] transition-colors duration-200"
+            class="flex items-center gap-2 p-1.5 pl-4 rounded-[26px] bg-white dark:bg-zinc-900 border border-[oklch(0.922_0_0)] dark:border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.6)] focus-within:border-[rgb(1,113,227)] transition-colors duration-200"
           >
-            <textarea
-              id="chat-ask-input"
-              rows="1"
-              autocomplete="off"
-              placeholder={defaultContent.chat.inputPlaceholder}
-              class="flex-1 bg-transparent text-[15px] leading-snug text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 placeholder:text-neutral-500 dark:placeholder:text-zinc-400 focus:outline-none py-1.5 min-w-0 resize-none max-h-[136px] overflow-y-auto no-scrollbar"
-            ></textarea>
+            <div class="grid flex-1 min-w-0 items-center text-left">
+              <span
+                id="chat-ask-placeholder"
+                aria-hidden="true"
+                class="col-start-1 row-start-1 py-1.5 text-[14px] sm:text-[15px] leading-snug text-neutral-500 dark:text-zinc-400 pointer-events-none select-none break-words"
+              >
+                {defaultContent.chat.inputPlaceholder}
+              </span>
+              <textarea
+                id="chat-ask-input"
+                rows="1"
+                autocomplete="off"
+                aria-label={defaultContent.chat.inputPlaceholder}
+                class="col-start-1 row-start-1 w-full h-full bg-transparent text-[14px] sm:text-[15px] leading-snug text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 focus:outline-none py-1.5 min-w-0 resize-none max-h-[136px] overflow-y-auto no-scrollbar"
+              ></textarea>
+            </div>
             <button
               id="chat-send-btn"
               type="submit"
               aria-label={defaultContent.chat.sendAria}
-              class="size-9 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white flex items-center justify-center shrink-0 active:scale-95 transition-[transform,background-color] duration-200 cursor-pointer"
+              class="size-9 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white flex items-center justify-center shrink-0 self-end active:scale-95 transition-[transform,background-color] duration-200 cursor-pointer"
             >
               <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14" />
@@ -1462,13 +1488,19 @@ function getDomain(url: string): string {
     scrollbar-width: none;
   }
 
-  .suggestions-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(1, 113, 227, 0.35) rgba(0, 0, 0, 0.04);
+  @supports not selector(::-webkit-scrollbar) {
+    .suggestions-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(1, 113, 227, 0.28) transparent;
+    }
+
+    :global(.dark) .suggestions-scroll {
+      scrollbar-color: rgba(96, 165, 250, 0.38) transparent;
+    }
   }
 
   .suggestions-scroll::-webkit-scrollbar {
-    height: 4px;
+    height: 3px;
   }
 
   .suggestions-scroll::-webkit-scrollbar-button {
@@ -1478,12 +1510,11 @@ function getDomain(url: string): string {
   }
 
   .suggestions-scroll::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.04);
-    border-radius: 9999px;
+    background: transparent;
   }
 
   .suggestions-scroll::-webkit-scrollbar-thumb {
-    background-color: rgba(1, 113, 227, 0.35);
+    background-color: rgba(1, 113, 227, 0.28);
     border-radius: 9999px;
     transition: background-color 0.2s ease;
   }
@@ -1492,12 +1523,8 @@ function getDomain(url: string): string {
     background-color: rgba(1, 113, 227, 0.7);
   }
 
-  :global(.dark) .suggestions-scroll {
-    scrollbar-color: rgba(96, 165, 250, 0.38) rgba(255, 255, 255, 0.06);
-  }
-
   :global(.dark) .suggestions-scroll::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.06);
+    background: transparent;
   }
 
   :global(.dark) .suggestions-scroll::-webkit-scrollbar-thumb {
@@ -1590,14 +1617,17 @@ function getDomain(url: string): string {
   const backHomeBtn = document.getElementById("back-home-btn");
   const toggleFullBtn = document.getElementById("toggle-full-view");
   const toggleFullLabel = document.getElementById("toggle-full-label");
+  const toggleFullLabelShort = document.getElementById("toggle-full-label-short");
 
   const themeToggleBtn = document.getElementById("theme-toggle");
   const langButtons = document.querySelectorAll<HTMLButtonElement>("[data-lang-btn]");
 
   const heroForm = document.getElementById("hero-ask-form") as HTMLFormElement | null;
   const heroInput = document.getElementById("hero-ask-input") as HTMLTextAreaElement | null;
+  const heroPlaceholder = document.getElementById("hero-ask-placeholder");
   const chatForm = document.getElementById("chat-ask-form") as HTMLFormElement | null;
   const chatInput = document.getElementById("chat-ask-input") as HTMLTextAreaElement | null;
+  const chatPlaceholder = document.getElementById("chat-ask-placeholder");
 
   const chatSuggestionsWrap = document.getElementById("chat-suggestions-wrap");
   const chatSuggestionsList = document.getElementById("chat-suggestions-list");
@@ -1637,6 +1667,11 @@ function getDomain(url: string): string {
 
   window.setInterval(() => refreshLiveClocks(document), 15000);
   window.addEventListener("resize", () => {
+    if (activeDockTopic && currentMode === "chat") {
+      setActiveDockTopic(activeDockTopic);
+    }
+  });
+  document.fonts?.ready?.then(() => {
     if (activeDockTopic && currentMode === "chat") {
       setActiveDockTopic(activeDockTopic);
     }
@@ -1685,6 +1720,10 @@ function getDomain(url: string): string {
     if (toggleFullLabel) {
       toggleFullLabel.textContent = currentMode === "full" ? bundle.nav.interactiveMode : bundle.nav.fullView;
     }
+    if (toggleFullLabelShort) {
+      toggleFullLabelShort.textContent =
+        currentMode === "full" ? "Chat" : currentLang === "en" ? "All" : "Todo";
+    }
 
     const heroGreeting = document.getElementById("hero-greeting");
     const heroHeadline = document.getElementById("hero-headline");
@@ -1693,7 +1732,8 @@ function getDomain(url: string): string {
     if (heroGreeting) heroGreeting.textContent = bundle.hero.greeting;
     if (heroHeadline) heroHeadline.textContent = bundle.hero.headline;
     if (heroSubtitle) heroSubtitle.textContent = bundle.hero.subtitle;
-    if (heroInput) heroInput.placeholder = bundle.hero.inputPlaceholder;
+    if (heroPlaceholder) heroPlaceholder.textContent = bundle.hero.inputPlaceholder;
+    if (heroInput) heroInput.setAttribute("aria-label", bundle.hero.inputPlaceholder);
     if (heroSendBtn) heroSendBtn.setAttribute("aria-label", bundle.hero.sendAria);
 
     document.querySelectorAll<HTMLElement>("[data-quick-label]").forEach((el) => {
@@ -1706,7 +1746,8 @@ function getDomain(url: string): string {
     const suggestionsHeading = document.getElementById("chat-suggestions-heading");
     const chatSendBtn = document.getElementById("chat-send-btn");
     if (suggestionsHeading) suggestionsHeading.textContent = bundle.chat.suggestionsHeading;
-    if (chatInput) chatInput.placeholder = bundle.chat.inputPlaceholder;
+    if (chatPlaceholder) chatPlaceholder.textContent = bundle.chat.inputPlaceholder;
+    if (chatInput) chatInput.setAttribute("aria-label", bundle.chat.inputPlaceholder);
     if (chatSendBtn) chatSendBtn.setAttribute("aria-label", bundle.chat.sendAria);
     if (toggleChatSuggestionsBtn) {
       const expanded = toggleChatSuggestionsBtn.getAttribute("aria-expanded") === "true";
@@ -2032,6 +2073,9 @@ function getDomain(url: string): string {
       const isFull = mode === "full";
       toggleFullBtn.setAttribute("aria-pressed", String(isFull));
       toggleFullLabel.textContent = isFull ? t().nav.interactiveMode : t().nav.fullView;
+      if (toggleFullLabelShort) {
+        toggleFullLabelShort.textContent = isFull ? "Chat" : currentLang === "en" ? "All" : "Todo";
+      }
     }
 
     if (!skipScroll) {
@@ -2272,15 +2316,32 @@ function getDomain(url: string): string {
     });
   });
 
+  function syncPlaceholderVisibility(el: HTMLTextAreaElement | null, ph: HTMLElement | null) {
+    if (!el || !ph) return;
+    ph.classList.toggle("invisible", el.value.length > 0);
+  }
+
   function autoResizeTextarea(el: HTMLTextAreaElement | null) {
     if (!el) return;
+    if (el.value.length === 0) {
+      el.style.height = "";
+      return;
+    }
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 136)}px`;
   }
 
-  function bindAutoGrow(el: HTMLTextAreaElement | null, form: HTMLFormElement | null) {
+  function bindAutoGrow(
+    el: HTMLTextAreaElement | null,
+    ph: HTMLElement | null,
+    form: HTMLFormElement | null
+  ) {
     if (!el || !form) return;
-    el.addEventListener("input", () => autoResizeTextarea(el));
+    syncPlaceholderVisibility(el, ph);
+    el.addEventListener("input", () => {
+      syncPlaceholderVisibility(el, ph);
+      autoResizeTextarea(el);
+    });
     el.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
@@ -2289,14 +2350,15 @@ function getDomain(url: string): string {
     });
   }
 
-  bindAutoGrow(heroInput, heroForm);
-  bindAutoGrow(chatInput, chatForm);
+  bindAutoGrow(heroInput, heroPlaceholder, heroForm);
+  bindAutoGrow(chatInput, chatPlaceholder, chatForm);
 
-  function handleFormSubmit(formInput: HTMLTextAreaElement | null) {
+  function handleFormSubmit(formInput: HTMLTextAreaElement | null, ph: HTMLElement | null) {
     const value = formInput?.value.trim();
     if (!value) return;
     if (formInput) {
       formInput.value = "";
+      syncPlaceholderVisibility(formInput, ph);
       autoResizeTextarea(formInput);
     }
     sendChatQuestion(value, true);
@@ -2304,12 +2366,12 @@ function getDomain(url: string): string {
 
   heroForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    handleFormSubmit(heroInput);
+    handleFormSubmit(heroInput, heroPlaceholder);
   });
 
   chatForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    handleFormSubmit(chatInput);
+    handleFormSubmit(chatInput, chatPlaceholder);
   });
 
   backHomeBtn?.addEventListener("click", () => setMode("hero"));

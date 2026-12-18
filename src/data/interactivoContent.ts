@@ -293,7 +293,7 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
         {
           id: "s-me",
           topic: "me",
-          label: "Experiencia y cómo trabajo",
+          label: "Cómo trabajo",
           question: "¿Cuál es tu experiencia actual y cómo trabajas?",
         },
         {
@@ -305,26 +305,26 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
         {
           id: "s-web",
           topic: "skills",
-          label: "Tecnologías desarrollo web",
+          label: "Stack web",
           question: "¿Qué tecnologías usas para desarrollo web?",
         },
         {
           id: "s-mobile",
           topic: "skills",
-          label: "Tecnologías app móvil",
+          label: "App móvil",
           question: "¿Qué tecnologías usaste para desarrollo mobile?",
         },
         {
           id: "s-contact",
           topic: "contact",
-          label: "Disponibilidad y contacto",
+          label: "Disponibilidad",
           question: "¿Estás disponible para trabajo remoto y cómo te contacto?",
         },
       ],
     },
     fullView: {
       eyebrow: "Vista Completa Escaneable",
-      bio: "Ingeniero de Sistemas · +3 años construyendo aplicaciones web (Next.js/React), apps móviles (Flutter), servicios BFF (Node.js/TS) e infraestructura en AWS.",
+      bio: "Ingeniero de Sistemas · +4 años construyendo aplicaciones web, integraciones escalables y apps móviles que han permitido reducir ciclos comerciales de 4 horas a 5 minutos, mientras me formo en arquitectura cloud con AWS.",
     },
     manifesto: {
       eyebrow: "Portafolio Interactivo",
@@ -982,7 +982,7 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
         {
           id: "s-me",
           topic: "me",
-          label: "Experience & how I work",
+          label: "How I work",
           question: "What is your current experience and how do you work?",
         },
         {
@@ -994,26 +994,26 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
         {
           id: "s-web",
           topic: "skills",
-          label: "Web development stack",
+          label: "Web stack",
           question: "What technologies do you use for web development?",
         },
         {
           id: "s-mobile",
           topic: "skills",
-          label: "Mobile app stack",
+          label: "Mobile stack",
           question: "What technologies did you use for mobile development?",
         },
         {
           id: "s-contact",
           topic: "contact",
-          label: "Availability & contact",
+          label: "Availability",
           question: "Are you available for remote roles and how can I contact you?",
         },
       ],
     },
     fullView: {
       eyebrow: "Full Scannable Overview",
-      bio: "Systems Engineer · 3+ years building web applications (Next.js/React), mobile apps (Flutter), BFF services (Node.js/TS), and AWS cloud infrastructure.",
+      bio: "Systems Engineer · 4+ years building web applications, scalable integrations, and mobile apps that helped cut commercial cycles from 4 hours to 5 minutes, while training in AWS cloud architecture.",
     },
     manifesto: {
       eyebrow: "Interactive Portfolio",

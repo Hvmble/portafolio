@@ -76,11 +76,8 @@ export function moveDockIndicator(
   activeBtn: HTMLElement | null
 ): void {
   if (!dock || !indicator || !activeBtn) return;
-  const dockRect = dock.getBoundingClientRect();
-  const btnRect = activeBtn.getBoundingClientRect();
-  const left = btnRect.left - dockRect.left + dock.scrollLeft;
-  indicator.style.width = `${btnRect.width}px`;
-  indicator.style.transform = `translateX(${left}px)`;
+  indicator.style.width = `${activeBtn.offsetWidth}px`;
+  indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
   indicator.style.opacity = "1";
 }
 
