@@ -22,3 +22,5 @@ pnpm-debug.log*
 
 # local agent tooling
 .agents/
+worker/.wrangler/
+worker/node_modules/

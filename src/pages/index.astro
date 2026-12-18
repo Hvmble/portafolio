@@ -1560,6 +1560,7 @@ function getDomain(url: string): string {
     type ChatSearchResult,
     type IndexedChunk,
   } from "../scripts/portfolioChatEngine";
+  import { askPortfolioAi, type AiChatHistoryTurn } from "../scripts/aiChatClient";
   import {
     bindSpotlight,
     bindMagneticTilt,
@@ -2211,20 +2212,16 @@ function getDomain(url: string): string {
       return;
     }
 
-    const typingRow = document.createElement("div");
-    typingRow.className = "flex items-center gap-1.5 px-3 py-2 text-neutral-400 dark:text-zinc-500";
-    typingRow.innerHTML =
-      '<span class="size-1.5 rounded-full bg-neutral-400 dark:bg-zinc-500 animate-bounce"></span><span class="size-1.5 rounded-full bg-neutral-400 dark:bg-zinc-500 animate-bounce" style="animation-delay:75ms"></span><span class="size-1.5 rounded-full bg-neutral-400 dark:bg-zinc-500 animate-bounce" style="animation-delay:150ms"></span>';
-    chatMessages.appendChild(typingRow);
-
-    window.setTimeout(() => {
-      typingRow.remove();
-      mountTurn();
-    }, 140);
+    mountTurn();
   }
 
-  function sendChatQuestion(userText: string, showUserBubble = true, forcedTopic?: TopicKey) {
-    if (!chatMessages) return;
+  const aiHistory: AiChatHistoryTurn[] = [];
+  let isSendingChat = false;
+
+  async function sendChatQuestion(userText: string, showUserBubble = true, forcedTopic?: TopicKey) {
+    if (!chatMessages || isSendingChat) return;
+    isSendingChat = true;
+
     if (currentMode !== "chat") setMode("chat", true);
     sectionView?.classList.add("hidden");
     chatMessages.classList.remove("hidden");
@@ -2242,8 +2239,52 @@ function getDomain(url: string): string {
       chatMessages.appendChild(userRow);
     }
 
-    const result: ChatSearchResult = chatEngine.query(userText, forcedTopic);
-    renderBotTurn(result.reply, result.primaryTopic, result.secondaryTopics, result.highlightAction, userRow, false);
+    const typingRow = document.createElement("div");
+    typingRow.className =
+      "flex items-center gap-2 px-3 py-2 text-[13px] text-neutral-500 dark:text-zinc-400";
+    typingRow.innerHTML =
+      '<span class="inline-flex items-center gap-1"><span class="size-1.5 rounded-full bg-[rgb(1,113,227)] dark:bg-[#60A5FA] animate-bounce"></span><span class="size-1.5 rounded-full bg-[rgb(1,113,227)] dark:bg-[#60A5FA] animate-bounce" style="animation-delay:90ms"></span><span class="size-1.5 rounded-full bg-[rgb(1,113,227)] dark:bg-[#60A5FA] animate-bounce" style="animation-delay:180ms"></span></span><span>' +
+      (currentLang === "en" ? "Thinking..." : "Pensando...") +
+      "</span>";
+    chatMessages.appendChild(typingRow);
+    requestAnimationFrame(() => {
+      typingRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    try {
+      const aiRes = await askPortfolioAi(userText, currentLang, aiHistory);
+      typingRow.remove();
+
+      if (aiRes) {
+        const resolvedTopic = aiRes.primaryTopic ?? forcedTopic ?? null;
+        aiHistory.push({ role: "user", content: userText.slice(0, 200) });
+        aiHistory.push({ role: "assistant", content: aiRes.reply.slice(0, 200) });
+        if (aiHistory.length > 4) aiHistory.splice(0, aiHistory.length - 4);
+
+        renderBotTurn(
+          aiRes.reply,
+          resolvedTopic,
+          aiRes.secondaryTopics.filter((topic) => topic !== resolvedTopic),
+          aiRes.highlightAction,
+          userRow,
+          false
+        );
+      } else {
+        // Automatic resilient fallback to local DOM search engine
+        const fallback: ChatSearchResult = chatEngine.query(userText, forcedTopic);
+        renderBotTurn(
+          fallback.reply,
+          fallback.primaryTopic,
+          fallback.secondaryTopics,
+          fallback.highlightAction,
+          userRow,
+          false
+        );
+      }
+    } finally {
+      typingRow.remove();
+      isSendingChat = false;
+    }
   }
 
   function openDirectSection(topic: TopicKey) {

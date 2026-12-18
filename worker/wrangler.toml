@@ -1,0 +1,7 @@
+name = "mauricio-portfolio-chat"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+routes = [
+  { pattern = "chat.mauriciomontoya.dev", custom_domain = true }
+]
