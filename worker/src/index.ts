@@ -34,6 +34,9 @@ const ALLOWED_ORIGINS = new Set([
 const VALID_TOPICS = new Set<TopicKey>(["me", "projects", "skills", "contact"]);
 const VALID_ACTION_TYPES = new Set<HighlightType>(["exp", "project", "tech", "contact-intent"]);
 
+const CACHE_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days free Cloudflare Edge Cache
+const CACHE_VERSION = "v2";
+
 // Lightweight per-isolate rate limiter (15 requests / 60s per IP)
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 15;
@@ -56,6 +59,16 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
+function normalizeQuery(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function corsHeaders(origin: string | null): Record<string, string> {
   const allowedOrigin = origin && ALLOWED_ORIGINS.has(origin) ? origin : "https://mauriciomontoya.dev";
   return {
@@ -67,57 +80,77 @@ function corsHeaders(origin: string | null): Record<string, string> {
   };
 }
 
-function jsonResponse(data: unknown, status: number, origin: string | null): Response {
+function jsonResponse(
+  data: unknown,
+  status: number,
+  origin: string | null,
+  extraHeaders: Record<string, string> = {}
+): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
       ...corsHeaders(origin),
+      ...extraHeaders,
     },
   });
 }
 
-// Fixed compact portfolio context (~620 tokens) so DeepSeek Context Caching maximizes cache hits
-const SYSTEM_PROMPT = `Eres el asistente IA del portafolio oficial de Mauricio Montoya Abadía (mauriciomontoya.dev).
-Responde SIEMPRE en formato JSON estricto con esta estructura:
+// Compact, fixed portfolio context (~800 tokens, ~45% smaller) for maximum DeepSeek Context Caching
+const SYSTEM_PROMPT = `Eres el asistente IA del portafolio de Mauricio Montoya Abadía (mauriciomontoya.dev).
+Devuelve SOLO JSON estricto:
 {"reply":"...","primaryTopic":"me"|"projects"|"skills"|"contact"|null,"secondaryTopics":[],"highlightAction":null|{"type":"exp"|"project"|"tech"|"contact-intent","value":"..."}}
 
-REGLAS:
-1. Responde directo a lo que preguntó el usuario en 1-3 oraciones claras, naturales y precisas (máx 60 palabras), en el idioma indicado en la petición (es o en).
-2. Usa SOLO los datos reales del contexto. Nunca inventes empresas, salarios, años ni experiencia en producción en AWS (AWS está en formación: SAA-C03 en curso).
-3. Asigna primaryTopic a la sección más relevante del portafolio:
-   - "me": años de experiencia, perfil, trayectoria, empresas, formación o cómo trabaja.
-   - "projects": proyectos reales, Noovatar, Fortis GO, Eurosupermercados, Marca Blanca, Banistmo, Preaprobado, Colraices, Portal Inmobiliario o demos.
-   - "skills": tecnologías, lenguajes, frameworks, stack web/móvil/backend/IA, LangGraph, Flutter, Laravel, Next.js o AWS (en curso).
-   - "contact": disponibilidad, trabajo remoto, correo, LinkedIn, GitHub o cómo contactarlo.
-   - null: saludos simples ("hola", "hi"), agradecimientos o preguntas fuera de tema (redirige amablemente al portafolio).
-4. secondaryTopics: opcional, máx 1-2 temas distintos de primaryTopic.
-5. highlightAction: opcional. Si menciona una tecnología específica del stack usa {"type":"tech","value":"<NombreExacto>"}; si menciona una experiencia específica usa {"type":"exp","value":"0".."5"} (0=OneSigma, 1=Colraices, 2=Santa María, 3=Creatic, 4=Momentum, 5=Recuperando Esperanza). Si no aplica, usa null.
+Reglas:
+- Responde en 1-2 oraciones claras y concretas (máx 50 palabras) en el idioma pedido (es|en).
+- Usa SOLO hechos del contexto. No inventes datos ni experiencia productiva en AWS (AWS SAA-C03 está en curso).
+- primaryTopic: "me" (experiencia, perfil, roles, educación, cómo trabaja) | "projects" (proyectos, Noovatar, Fortis GO, demos) | "skills" (stack, lenguajes, frameworks, IA, AWS en curso) | "contact" (disponibilidad, remoto, correo, redes) | null (fuera de tema: redirige amablemente).
+- highlightAction opcional: {"type":"tech","value":"<Tech>"} o {"type":"exp","value":"0..5"} (0=OneSigma,1=Colraices,2=Santa María,3=Creatic,4=Momentum,5=Recuperando Esperanza).
 
-CONTEXTO DE MAURICIO MONTOYA:
-- Perfil: Ingeniero de Sistemas, Cartago, Colombia. +4 años de experiencia (desde mayo 2021) en desarrollo Full-Stack y Mobile. Disponible para trabajo remoto.
-- Rol actual: Desarrollador Full Stack en OneSigma (Nov 2024 – actual): sistemas internos, backoffices, apps móviles (Flutter), agentes IA (Python, LangGraph, LangChain), Laravel, NestJS, CakePHP, React, Next.js.
-- Trayectoria previa:
-  1) Colraices (Ene 2023 – Nov 2024, Frontend React/Next.js): redujo ciclos operativos comerciales de 4 horas a 5 minutos con herramientas internas y respuesta a leads de 1 semana a 1 día.
-  2) Colegio Técnico Comercial Diocesano Santa María (Feb 2023 – Nov 2024): Docente en Sistemas y Tecnología.
-  3) Creatic (Nov 2022 – Jun 2023): Desarrollador Web (WordPress, Drupal, SEO técnico).
-  4) Agencia Momentum (Jun 2022 – Sep 2022, FullStack): optimizó filtros inmobiliarios reduciendo 30% el tiempo de carga.
-  5) Asociación Recuperando Esperanza (May 2021 – Feb 2023): Web Master.
-- Formación: Ingeniero de Sistemas; AWS Certified Solutions Architect Associate SAA-C03 (en curso); Diplomado Arquitectura de Software; Laravel; ReactJS Avanzado; Next.js Producción.
-- Cómo trabaja: 1) Negocio y arquitectura antes que código; 2) Impacto medible end-to-end; 3) Código limpio y colaboración ágil; 4) Pragmatismo y evolución continua.
-- Proyectos reales (9 casos con demos interactivas):
-  * Noovatar [PROYECTO DESTACADO] (Next.js, TypeScript, Python, FastAPI, LangGraph, LangChain, PostgreSQL, Redis, Docker): asistente IA y gemelo digital multicanal que unifica WhatsApp, Gmail, Outlook y calendarios con agentes especializados, memoria persistente, grafo de relaciones y privacidad por Whitelist.
-  * Fortis GO (Flutter, Dart, TypeScript, Node.js, PostgreSQL, Redis, Docker): app móvil de autogestión de seguros (pólizas, carnet digital, renovaciones, pagos) con capa BFF.
-  * Eurosupermercados Móvil (Laravel, PHP, JS, Docker): app para terminales handheld en tienda y tablero de despacho en vivo para pedidos Express.
-  * Eurosupermercados ERP (CakePHP, Python, PHP, SQL, Docker): sincronización automatizada de catálogos, precios e inventarios entre ERP, sucursales y tienda digital.
-  * Marca Blanca (React, Next.js, TypeScript, Node.js, Express, PostgreSQL): plataforma FinTech multi-marca generalizada desde la arquitectura de Transágil.
-  * Banistmo (React, TypeScript, NestJS, PostgreSQL): vinculación bancaria digital paso a paso con generación automática de expedientes PDF.
-  * Preaprobado (React, Node.js, Express, MySQL): simulador hipotecario en tiempo real que bajó respuesta comercial de 1 semana a 1 día.
-  * Colraices (Next.js, React, Sass): rediseño corporativo y autogestión financiera (ciclos de 4h a 5min).
-  * Portal Inmobiliario (Next.js, React): migración de React SPA a Next.js y -30% en carga de filtros.
-- Stack: Frontend/Mobile (Flutter, Dart, Next.js, React.js, TypeScript, JavaScript, Astro, Tailwind CSS) | Backend/Datos/IA (Laravel, PHP, CakePHP, Node.js, NestJS, Express, Python, LangGraph, LangChain, PostgreSQL, Redis, MySQL) | DevOps/QA/Cloud (Docker, Git, Jest, Playwright, Flutter Tests, Sentry, Firebase FCM, AWS en curso).
-- Contacto: mmontoyaabadia@gmail.com | LinkedIn: linkedin.com/in/mauricio-montoya-abadia | GitHub: github.com/hvmble | Remoto desde Cartago, Colombia.`;
+Datos:
+- Mauricio Montoya: Ing. Sistemas, Cartago, Colombia. +4 años exp (desde may 2021) Full-Stack y Mobile. Disponible remoto.
+- Roles: 0) OneSigma (nov 2024-actual, Full Stack: sistemas internos, apps Flutter, agentes IA Python/LangGraph/LangChain, Laravel, NestJS, CakePHP, React, Next.js); 1) Colraices (ene 2023-nov 2024, Frontend React/Next.js: ciclos comerciales 4h->5min, respuesta leads 1sem->1día); 2) Col. Santa María (feb 2023-nov 2024, Docente Sistemas); 3) Creatic (nov 2022-jun 2023, Web WordPress/Drupal/SEO); 4) Agencia Momentum (jun-sep 2022, FullStack: filtros -30% carga); 5) Asoc. Recuperando Esperanza (may 2021-feb 2023, Web Master).
+- Formación: Ing. Sistemas; AWS SAA-C03 (en curso); Diplomado Arq. Software; Laravel; ReactJS Avanzado; Next.js Producción.
+- Cómo trabaja: negocio/arquitectura antes que código, impacto medible end-to-end, código limpio ágil, pragmatismo.
+- Proyectos (9):
+  * Noovatar [DESTACADO] (Next.js, TS, Python, FastAPI, LangGraph, LangChain, PostgreSQL, Redis, Docker): asistente IA/gemelo digital multicanal (WhatsApp, Gmail, Outlook, calendarios) con agentes, memoria, grafo y privacidad Whitelist.
+  * Fortis GO (Flutter, Dart, TS, Node.js, PostgreSQL, Redis, Docker): app móvil seguros (pólizas, carnet, renovaciones, pagos) + BFF.
+  * Eurosupermercados Móvil (Laravel, PHP, JS, Docker): app para handhelds en tienda y despacho Express.
+  * Eurosupermercados ERP (CakePHP, Python, PHP, SQL, Docker): sincronización automática de catálogos, precios e inventario.
+  * Marca Blanca (React, Next.js, TS, Node/Express, PostgreSQL): FinTech multi-marca sobre base de Transágil.
+  * Banistmo (React, TS, NestJS, PostgreSQL): vinculación digital por pasos con PDF automático.
+  * Preaprobado (React, Node/Express, MySQL): simulador hipotecario en tiempo real (1sem->1día).
+  * Colraices (Next.js, React, Sass): rediseño y autogestión financiera (4h->5min).
+  * Portal Inmobiliario (Next.js, React): migración desde React SPA y -30% carga en filtros.
+- Stack: Front/Mobile (Flutter, Dart, Next.js, React.js, TypeScript, JavaScript, Astro, Tailwind CSS); Back/Datos/IA (Laravel, PHP, CakePHP, Node.js, NestJS, Express, Python, LangGraph, LangChain, PostgreSQL, Redis, MySQL); DevOps/QA/Cloud (Docker, Git, Jest, Playwright, Flutter Tests, Sentry, Firebase FCM, AWS en curso).
+- Contacto: mmontoyaabadia@gmail.com | linkedin.com/in/mauricio-montoya-abadia | github.com/hvmble.`;
+
+function getSmallTalkResponse(norm: string, lang: Lang): AiChatResponse | null {
+  if (/^(hola|hey|hi|hello|buenas|buenos dias|buenas tardes|buenas noches|que tal|saludos|good morning|good afternoon|good evening)$/.test(norm)) {
+    return {
+      reply:
+        lang === "en"
+          ? "Hi! I'm Mauricio Montoya's portfolio assistant. Ask me about his 4+ years of experience, Noovatar (featured AI project), Fortis GO, tech stack, or remote availability."
+          : "¡Hola! Soy el asistente del portafolio de Mauricio Montoya. Pregúntame por sus +4 años de experiencia, Noovatar (proyecto destacado), Fortis GO, su stack tecnológico o su disponibilidad remota.",
+      primaryTopic: null,
+      secondaryTopics: [],
+      highlightAction: null,
+    };
+  }
+  if (/^(gracias|muchas gracias|excelente|genial|perfecto|ok|listo|vale|thanks|thank you|awesome|great|cool)$/.test(norm)) {
+    return {
+      reply:
+        lang === "en"
+          ? "Happy to help! Ask anytime if you want to explore a project, inspect a technology, or contact Mauricio."
+          : "¡Con gusto! Pregúntame cuando quieras si deseas revisar un proyecto, una tecnología o contactar a Mauricio.",
+      primaryTopic: null,
+      secondaryTopics: [],
+      highlightAction: null,
+    };
+  }
+  return null;
+}
 
 function sanitizeResponse(raw: unknown): AiChatResponse | null {
   if (!raw || typeof raw !== "object") return null;
@@ -161,7 +194,7 @@ function sanitizeResponse(raw: unknown): AiChatResponse | null {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: { waitUntil(promise: Promise<unknown>): void }): Promise<Response> {
     const origin = request.headers.get("Origin");
 
     if (request.method === "OPTIONS") {
@@ -200,7 +233,12 @@ export default {
       return jsonResponse({ error: "Message must be 1-320 characters" }, 400, origin);
     }
 
-    // Keep at most the last 2 turns (4 messages), truncated tightly to keep token cost minimal
+    const normMsg = normalizeQuery(message);
+    const smallTalk = getSmallTalkResponse(normMsg, lang);
+    if (smallTalk) {
+      return jsonResponse(smallTalk, 200, origin, { "X-Chat-Cache": "SHORTCUT" });
+    }
+
     const safeHistory: HistoryTurn[] = Array.isArray(body.history)
       ? body.history
           .filter(
@@ -217,10 +255,28 @@ export default {
           }))
       : [];
 
+    // Layer 2: Cloudflare Edge Cache (7-day TTL) for standalone normalized queries
+    const canUseEdgeCache = safeHistory.length === 0 && normMsg.length > 0 && normMsg.length <= 140;
+    const edgeCache = (caches as unknown as { default: Cache }).default;
+    const cacheRequest = canUseEdgeCache
+      ? new Request(
+          `https://chat.mauriciomontoya.dev/__cache/${CACHE_VERSION}/${lang}/${encodeURIComponent(normMsg)}`,
+          { method: "GET" }
+        )
+      : null;
+
+    if (cacheRequest) {
+      const cached = await edgeCache.match(cacheRequest);
+      if (cached) {
+        const cachedPayload = await cached.json();
+        return jsonResponse(cachedPayload, 200, origin, { "X-Chat-Cache": "HIT" });
+      }
+    }
+
     const messages = [
       { role: "system", content: SYSTEM_PROMPT },
       ...safeHistory,
-      { role: "user", content: `[Idioma de respuesta: ${lang}]\n${message}` },
+      { role: "user", content: `[lang:${lang}] ${message}` },
     ];
 
     try {
@@ -234,8 +290,8 @@ export default {
           model: "deepseek-chat",
           messages,
           response_format: { type: "json_object" },
-          temperature: 0.3,
-          max_tokens: 180,
+          temperature: 0.25,
+          max_tokens: 150,
         }),
       });
 
@@ -256,7 +312,18 @@ export default {
         return jsonResponse({ error: "Invalid AI payload" }, 502, origin);
       }
 
-      return jsonResponse(parsed, 200, origin);
+      if (cacheRequest) {
+        const toCache = new Response(JSON.stringify(parsed), {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}`,
+          },
+        });
+        ctx.waitUntil(edgeCache.put(cacheRequest, toCache));
+      }
+
+      return jsonResponse(parsed, 200, origin, { "X-Chat-Cache": canUseEdgeCache ? "MISS" : "BYPASS" });
     } catch {
       return jsonResponse({ error: "AI request failed" }, 502, origin);
     }

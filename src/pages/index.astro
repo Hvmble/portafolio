@@ -1557,10 +1557,11 @@ function getDomain(url: string): string {
   import { INTERACTIVO_CONTENT, type Lang, type TopicKey } from "../data/interactivoContent";
   import {
     PortfolioChatEngine,
+    normalizeText,
     type ChatSearchResult,
     type IndexedChunk,
   } from "../scripts/portfolioChatEngine";
-  import { askPortfolioAi, type AiChatHistoryTurn } from "../scripts/aiChatClient";
+  import { askPortfolioAi, type AiChatHistoryTurn, type AiChatResult } from "../scripts/aiChatClient";
   import {
     bindSpotlight,
     bindMagneticTilt,
@@ -2218,7 +2219,44 @@ function getDomain(url: string): string {
   const aiHistory: AiChatHistoryTurn[] = [];
   let isSendingChat = false;
 
-  async function sendChatQuestion(userText: string, showUserBubble = true, forcedTopic?: TopicKey) {
+  function recordHistoryTurn(userText: string, replyText: string) {
+    aiHistory.push({ role: "user", content: userText.slice(0, 200) });
+    aiHistory.push({ role: "assistant", content: replyText.slice(0, 200) });
+    if (aiHistory.length > 4) aiHistory.splice(0, aiHistory.length - 4);
+  }
+
+  // Layer 1: Zero-token local shortcut for simple greetings & thank-yous
+  function getZeroTokenSmallTalk(userText: string): AiChatResult | null {
+    const norm = normalizeText(userText);
+    if (!norm) return null;
+    const isEn = currentLang === "en";
+    if (/^(hola|hey|hi|hello|buenas|buenos dias|buenas tardes|buenas noches|que tal|saludos|good morning|good afternoon|good evening)[!.?\s]*$/.test(norm)) {
+      return {
+        reply: isEn
+          ? "Hi! I'm Mauricio Montoya's portfolio assistant. Ask me about his 4+ years of experience, Noovatar (featured AI project), Fortis GO, his tech stack, or remote availability."
+          : "¡Hola! Soy el asistente del portafolio de Mauricio Montoya. Pregúntame por sus +4 años de experiencia, Noovatar (proyecto destacado), Fortis GO, su stack tecnológico o su disponibilidad remota.",
+        primaryTopic: null,
+        secondaryTopics: [],
+      };
+    }
+    if (/^(gracias|muchas gracias|excelente|genial|perfecto|ok|listo|vale|thanks|thank you|awesome|great|cool)[!.?\s]*$/.test(norm)) {
+      return {
+        reply: isEn
+          ? "Happy to help! If you'd like to explore a project, inspect a technology, or contact Mauricio directly, just ask."
+          : "¡Con gusto! Si quieres explorar un proyecto, revisar una tecnología específica o contactar directo a Mauricio, pregúntame lo que necesites.",
+        primaryTopic: null,
+        secondaryTopics: [],
+      };
+    }
+    return null;
+  }
+
+  async function sendChatQuestion(
+    userText: string,
+    showUserBubble = true,
+    forcedTopic?: TopicKey,
+    presetAnswer?: AiChatResult
+  ) {
     if (!chatMessages || isSendingChat) return;
     isSendingChat = true;
 
@@ -2239,6 +2277,23 @@ function getDomain(url: string): string {
       chatMessages.appendChild(userRow);
     }
 
+    // Layer 0 (Pre-authored suggestion replies) & Layer 1 (Small-talk): 0 tokens, instant
+    const instantAnswer = presetAnswer ?? getZeroTokenSmallTalk(userText);
+    if (instantAnswer) {
+      const resolvedTopic = instantAnswer.primaryTopic ?? forcedTopic ?? null;
+      recordHistoryTurn(userText, instantAnswer.reply);
+      renderBotTurn(
+        instantAnswer.reply,
+        resolvedTopic,
+        instantAnswer.secondaryTopics.filter((topic) => topic !== resolvedTopic),
+        instantAnswer.highlightAction,
+        userRow,
+        false
+      );
+      isSendingChat = false;
+      return;
+    }
+
     const typingRow = document.createElement("div");
     typingRow.className =
       "flex items-center gap-2 px-3 py-2 text-[13px] text-neutral-500 dark:text-zinc-400";
@@ -2257,9 +2312,7 @@ function getDomain(url: string): string {
 
       if (aiRes) {
         const resolvedTopic = aiRes.primaryTopic ?? forcedTopic ?? null;
-        aiHistory.push({ role: "user", content: userText.slice(0, 200) });
-        aiHistory.push({ role: "assistant", content: aiRes.reply.slice(0, 200) });
-        if (aiHistory.length > 4) aiHistory.splice(0, aiHistory.length - 4);
+        recordHistoryTurn(userText, aiRes.reply);
 
         renderBotTurn(
           aiRes.reply,
@@ -2313,7 +2366,16 @@ function getDomain(url: string): string {
       if (heroSuggestionsList && heroSuggestionsList.childElementCount === 0) {
         heroSuggestionsWrap?.classList.add("hidden");
       }
-      sendChatQuestion(question, true, forcedTopic);
+      const suggestion = t().chat.suggestions.find((s) => s.id === id);
+      const presetAnswer: AiChatResult | undefined = suggestion
+        ? {
+            reply: suggestion.reply,
+            primaryTopic: suggestion.topic,
+            secondaryTopics: suggestion.secondaryTopics || [],
+            highlightAction: suggestion.highlightAction,
+          }
+        : undefined;
+      sendChatQuestion(question, true, forcedTopic, presetAnswer);
     });
   });
 

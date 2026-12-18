@@ -71,6 +71,12 @@ export interface ChatSuggestion {
   topic: TopicKey;
   label: string;
   question: string;
+  reply: string;
+  secondaryTopics?: TopicKey[];
+  highlightAction?: {
+    type: "exp" | "project" | "tech" | "contact-intent";
+    value: string;
+  };
 }
 
 export interface LocaleBundle {
@@ -295,30 +301,47 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
           topic: "me",
           label: "Cómo trabajo",
           question: "¿Cuál es tu experiencia actual y cómo trabajas?",
+          reply:
+            "Mauricio tiene +4 años de experiencia Full-Stack y Mobile; hoy es Desarrollador Full Stack en OneSigma. Trabaja priorizando el contexto de negocio y la arquitectura antes que el código, buscando impacto medible de punta a punta.",
+          secondaryTopics: ["projects"],
+          highlightAction: { type: "exp", value: "0" },
         },
         {
           id: "s-proj",
           topic: "projects",
           label: "Proyecto destacado",
           question: "¿Qué problema resolviste en Noovatar y cómo funciona su arquitectura de agentes IA?",
+          reply:
+            "En Noovatar (proyecto destacado) resolvió la dispersión entre WhatsApp, Gmail, Outlook y calendarios mediante un asistente IA multicanal en Next.js, FastAPI, LangGraph/LangChain y Celery/Redis con memoria persistente, grafo de relaciones y privacidad por Whitelist.",
+          secondaryTopics: ["skills"],
         },
         {
           id: "s-web",
           topic: "skills",
           label: "Stack web",
           question: "¿Qué tecnologías usas para desarrollo web?",
+          reply:
+            "Para desarrollo web trabaja con Next.js, React y TypeScript en frontend, junto con Laravel (PHP), Node.js, NestJS, Express, Python (FastAPI) y PostgreSQL/MySQL en backend, además de Docker y Git.",
+          secondaryTopics: ["projects"],
+          highlightAction: { type: "tech", value: "Next.js" },
         },
         {
           id: "s-mobile",
           topic: "skills",
           label: "App móvil",
           question: "¿Qué tecnologías usaste para desarrollo mobile?",
+          reply:
+            "Para desarrollo móvil utiliza Flutter y Dart sobre una sola base de código para iOS y Android (como en la app de seguros Fortis GO), integrando backends BFF en Node.js/TypeScript, Redis, notificaciones FCM y pruebas automatizadas.",
+          secondaryTopics: ["projects"],
+          highlightAction: { type: "tech", value: "Flutter" },
         },
         {
           id: "s-contact",
           topic: "contact",
           label: "Disponibilidad",
           question: "¿Estás disponible para trabajo remoto y cómo te contacto?",
+          reply:
+            "Sí, Mauricio está disponible para roles remotos desde Cartago, Colombia. Puedes escribirle directo a mmontoyaabadia@gmail.com o conectarte por LinkedIn y GitHub aquí abajo.",
         },
       ],
     },
@@ -984,30 +1007,47 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
           topic: "me",
           label: "How I work",
           question: "What is your current experience and how do you work?",
+          reply:
+            "Mauricio has 4+ years of Full-Stack and Mobile experience and currently works as a Full Stack Developer at OneSigma. He prioritizes business context and clean architecture before coding, focusing on measurable end-to-end impact.",
+          secondaryTopics: ["projects"],
+          highlightAction: { type: "exp", value: "0" },
         },
         {
           id: "s-proj",
           topic: "projects",
           label: "Featured project",
           question: "What business problem did you solve in Noovatar and how does its AI agent architecture work?",
+          reply:
+            "In Noovatar (featured project), he solved fragmented context across WhatsApp, Gmail, Outlook, and calendars with a multi-channel AI assistant built in Next.js, FastAPI, LangGraph/LangChain, and Celery/Redis featuring persistent memory, a knowledge graph, and Whitelist privacy.",
+          secondaryTopics: ["skills"],
         },
         {
           id: "s-web",
           topic: "skills",
           label: "Web stack",
           question: "What technologies do you use for web development?",
+          reply:
+            "For web development, Mauricio builds with Next.js, React, and TypeScript on the frontend, paired with Laravel (PHP), Node.js, NestJS, Express, Python (FastAPI), PostgreSQL/MySQL, Docker, and Git on the backend.",
+          secondaryTopics: ["projects"],
+          highlightAction: { type: "tech", value: "Next.js" },
         },
         {
           id: "s-mobile",
           topic: "skills",
           label: "Mobile stack",
           question: "What technologies did you use for mobile development?",
+          reply:
+            "For mobile apps, he uses Flutter and Dart with a single codebase for iOS and Android (as in the Fortis GO insurance app), backed by Node.js/TypeScript BFF services, Redis caching, FCM push notifications, and automated tests.",
+          secondaryTopics: ["projects"],
+          highlightAction: { type: "tech", value: "Flutter" },
         },
         {
           id: "s-contact",
           topic: "contact",
           label: "Availability",
           question: "Are you available for remote roles and how can I contact you?",
+          reply:
+            "Yes, Mauricio is available for remote roles from Cartago, Colombia. You can email him directly at mmontoyaabadia@gmail.com or connect via LinkedIn and GitHub below.",
         },
       ],
     },
