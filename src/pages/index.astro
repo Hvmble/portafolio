@@ -1424,6 +1424,19 @@ function getDomain(url: string): string {
     color: #ffffff;
   }
 
+  /* Guarantee instant active highlight matching html[lang] before/during hydration */
+  :global(html[lang="en"]) .lang-btn[data-lang-btn="es"] {
+    background-color: transparent;
+    color: oklch(0.373 0.034 259.733);
+  }
+  :global(html.dark[lang="en"]) .lang-btn[data-lang-btn="es"] {
+    color: #a1a1aa;
+  }
+  :global(html[lang="en"]) .lang-btn[data-lang-btn="en"] {
+    background-color: rgb(1, 113, 227);
+    color: #ffffff;
+  }
+
   /* Fortis Tabs & iPhone Dynamic Island / Holographic Pass */
   .fortis-tab {
     color: #94a3b8;

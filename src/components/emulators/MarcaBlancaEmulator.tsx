@@ -45,7 +45,7 @@ export default function MarcaBlancaEmulator() {
   if (!signedIn) {
     return (
       <EmulatorLoginGate
-        brandName="Marca Blanca · Crédito Corporativo"
+        brandName={isEn ? "White-Label · Corporate Lending" : "Marca Blanca · Crédito Corporativo"}
         subtitleEs="Accede al portal configurable derivado de la arquitectura base de Transágil para recorrer los 3 roles (Colaborador, RRHH y Backoffice)."
         subtitleEn="Sign in to the configurable white-label portal adapted from Transágil's base architecture to step through all 3 roles (Employee, Company HR, Backoffice)."
         demoUser="laura.demo@entidad.test"

@@ -46,7 +46,7 @@ export default function BanistmoEmulator() {
   if (!signedIn) {
     return (
       <EmulatorLoginGate
-        brandName="Banistmo · Vinculación Digital"
+        brandName={isEn ? "Banistmo · Digital Onboarding" : "Banistmo · Vinculación Digital"}
         logoSrc={withBase("/projects/brands/banistmo-logo-white.svg")}
         logoDarkBg={true}
         subtitleEs="Accede al flujo de vinculación digital PN/PJ para explorar el formulario paso a paso y la generación automática de documentos PDF."

@@ -400,6 +400,17 @@ const { study, prev, next } = Astro.props;
         background-color: rgb(1, 113, 227);
         color: #ffffff;
       }
+      :global(html[lang="en"]) .case-lang-btn[data-case-lang="es"] {
+        background-color: transparent;
+        color: oklch(0.373 0.034 259.733);
+      }
+      :global(html.dark[lang="en"]) .case-lang-btn[data-case-lang="es"] {
+        color: #a1a1aa;
+      }
+      :global(html[lang="en"]) .case-lang-btn[data-case-lang="en"] {
+        background-color: rgb(1, 113, 227);
+        color: #ffffff;
+      }
       .dynamic-island.is-expanded {
         min-width: 150px;
         border-color: rgba(96, 165, 250, 0.45);

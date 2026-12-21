@@ -303,7 +303,7 @@ export default function NoovatarEmulator() {
   if (!signedIn) {
     return (
       <EmulatorLoginGate
-        brandName="Noovatar · Asistente & Gemelo Digital IA"
+        brandName={isEn ? "Noovatar · AI Assistant & Digital Twin" : "Noovatar · Asistente & Gemelo Digital IA"}
         subtitleEs="Accede al panel interactivo para conectar canales (WhatsApp, Gmail, Outlook), gestionar contactos permitidos y explorar el grafo de conocimiento."
         subtitleEn="Sign in to the interactive workspace to connect channels (WhatsApp, Gmail, Outlook), manage whitelisted contacts, and explore the knowledge graph."
         demoUser="mauricio.demo@noovatar.test"

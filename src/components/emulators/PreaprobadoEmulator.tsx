@@ -51,7 +51,7 @@ export default function PreaprobadoEmulator() {
   if (!signedIn) {
     return (
       <EmulatorLoginGate
-        brandName="Preaprobado Hipotecario"
+        brandName={isEn ? "Preaprobado Mortgage Engine" : "Preaprobado Hipotecario"}
         subtitleEs="Accede al simulador en tiempo real que ayudó a reducir el tiempo de respuesta comercial de 1 semana a 1 día."
         subtitleEn="Sign in to the real-time mortgage calculator that helped cut commercial response times from 1 week to 1 day."
         demoUser="solicitante.demo@colraices.test"

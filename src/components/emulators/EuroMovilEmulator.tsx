@@ -214,7 +214,7 @@ export default function EuroMovilEmulator() {
   if (!signedIn) {
     return (
       <EmulatorLoginGate
-        brandName="Eurosupermercados Móvil"
+        brandName={isEn ? "Eurosupermercados Mobile" : "Eurosupermercados Móvil"}
         logoSrc={withBase("/projects/brands/euro-logo.png")}
         subtitleEs="Accede como Shopper en terminal handheld para alistar pedidos del cliente, notas y despacho."
         subtitleEn="Sign in as an in-store handheld Shopper to pick customer orders, notes, and dispatch."
