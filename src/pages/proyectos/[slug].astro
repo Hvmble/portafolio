@@ -41,10 +41,34 @@ const { study, prev, next } = Astro.props;
     <script is:inline>
       (function () {
         try {
-          var theme = localStorage.getItem("portfolio-interactivo-theme");
-          if (theme === "dark") document.documentElement.classList.add("dark");
-          var lang = localStorage.getItem("portfolio-interactivo-lang");
-          if (lang === "en") document.documentElement.lang = "en";
+          var savedTheme = localStorage.getItem("portfolio-interactivo-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (savedTheme === "dark" || (savedTheme !== "light" && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = (params.get("lang") || "").toLowerCase();
+          var savedLang = localStorage.getItem("portfolio-interactivo-lang");
+          var navLang = (
+            (navigator.languages && navigator.languages[0]) ||
+            navigator.language ||
+            ""
+          ).toLowerCase();
+          var resolvedLang =
+            urlLang === "en" || urlLang === "es"
+              ? urlLang
+              : savedLang === "en" || savedLang === "es"
+                ? savedLang
+                : navLang.startsWith("es")
+                  ? "es"
+                  : "en";
+          if (urlLang === "en" || urlLang === "es") {
+            localStorage.setItem("portfolio-interactivo-lang", urlLang);
+          }
+          document.documentElement.lang = resolvedLang;
         } catch (e) {}
       })();
     </script>
@@ -411,11 +435,15 @@ const { study, prev, next } = Astro.props;
       const langBtns = document.querySelectorAll<HTMLButtonElement>("[data-case-lang]");
       const themeBtn = document.getElementById("case-theme-toggle");
 
-      function applyCaseLang(lang: "es" | "en") {
+      const themeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
+
+      function applyCaseLang(lang: "es" | "en", persist = false) {
         document.documentElement.lang = lang;
-        try {
-          localStorage.setItem("portfolio-interactivo-lang", lang);
-        } catch {}
+        if (persist) {
+          try {
+            localStorage.setItem("portfolio-interactivo-lang", lang);
+          } catch {}
+        }
         langBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.caseLang === lang)));
         document.querySelectorAll<HTMLElement>("[data-i18n-es]").forEach((el) => {
           const val = lang === "en" ? el.dataset.i18nEn : el.dataset.i18nEs;
@@ -424,15 +452,22 @@ const { study, prev, next } = Astro.props;
         window.dispatchEvent(new CustomEvent("portfolio:langchange", { detail: lang }));
       }
 
-      let initLang: "es" | "en" = "es";
+      let initLang: "es" | "en" = document.documentElement.lang === "en" ? "en" : "es";
       try {
-        if (localStorage.getItem("portfolio-interactivo-lang") === "en") initLang = "en";
+        const urlLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+        const savedLang = localStorage.getItem("portfolio-interactivo-lang");
+        if (urlLang === "en" || urlLang === "es") initLang = urlLang;
+        else if (savedLang === "en" || savedLang === "es") initLang = savedLang;
+        else {
+          const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+          initLang = navLang.startsWith("es") ? "es" : "en";
+        }
       } catch {}
-      applyCaseLang(initLang);
+      applyCaseLang(initLang, false);
 
       langBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          applyCaseLang(btn.dataset.caseLang === "en" ? "en" : "es");
+          applyCaseLang(btn.dataset.caseLang === "en" ? "en" : "es", true);
         });
       });
 
@@ -442,6 +477,14 @@ const { study, prev, next } = Astro.props;
         try {
           localStorage.setItem("portfolio-interactivo-theme", nextDark ? "dark" : "light");
         } catch {}
+      });
+
+      themeMedia?.addEventListener?.("change", (e) => {
+        try {
+          const savedTheme = localStorage.getItem("portfolio-interactivo-theme");
+          if (savedTheme === "dark" || savedTheme === "light") return;
+        } catch {}
+        document.documentElement.classList.toggle("dark", e.matches);
       });
     </script>
   </body>

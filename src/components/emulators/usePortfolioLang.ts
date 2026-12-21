@@ -8,10 +8,15 @@ export function usePortfolioLang(): Lang {
   useEffect(() => {
     const read = (): Lang => {
       try {
+        const urlLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+        if (urlLang === "en" || urlLang === "es") return urlLang;
         const saved = localStorage.getItem("portfolio-interactivo-lang");
         if (saved === "en" || saved === "es") return saved;
       } catch {}
-      return document.documentElement.lang === "en" ? "en" : "es";
+      if (document.documentElement.lang === "en") return "en";
+      if (document.documentElement.lang === "es") return "es";
+      const navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      return navLang.startsWith("es") ? "es" : "en";
     };
 
     setLang(read());
