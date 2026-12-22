@@ -1,5 +1,7 @@
 import type { Lang, TopicKey, IndexedChunk } from "./portfolioChatEngine";
 
+export type CardTopic = TopicKey | "summary";
+
 export interface AiChatHistoryTurn {
   role: "user" | "assistant";
   content: string;
@@ -7,7 +9,7 @@ export interface AiChatHistoryTurn {
 
 export interface AiChatResult {
   reply: string;
-  primaryTopic: TopicKey | null;
+  primaryTopic: CardTopic | null;
   secondaryTopics: TopicKey[];
   highlightAction?: IndexedChunk["action"];
 }
@@ -15,6 +17,7 @@ export interface AiChatResult {
 const DEFAULT_CHAT_API_URL = "https://chat.mauriciomontoya.dev";
 const CHAT_API_URL = (import.meta.env.PUBLIC_CHAT_API_URL || DEFAULT_CHAT_API_URL).trim();
 
+const VALID_PRIMARY_TOPICS = new Set<CardTopic>(["me", "projects", "skills", "contact", "summary"]);
 const VALID_TOPICS = new Set<TopicKey>(["me", "projects", "skills", "contact"]);
 const VALID_ACTIONS = new Set(["exp", "project", "tech", "contact-intent"]);
 
@@ -46,9 +49,9 @@ export async function askPortfolioAi(
     const reply = typeof data.reply === "string" ? data.reply.trim() : "";
     if (!reply) return null;
 
-    const primaryTopic: TopicKey | null =
-      typeof data.primaryTopic === "string" && VALID_TOPICS.has(data.primaryTopic as TopicKey)
-        ? (data.primaryTopic as TopicKey)
+    const primaryTopic: CardTopic | null =
+      typeof data.primaryTopic === "string" && VALID_PRIMARY_TOPICS.has(data.primaryTopic as CardTopic)
+        ? (data.primaryTopic as CardTopic)
         : null;
 
     const secondaryTopics: TopicKey[] = Array.isArray(data.secondaryTopics)

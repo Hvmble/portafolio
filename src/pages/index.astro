@@ -7,6 +7,21 @@ import { INTERACTIVO_CONTENT, type Lang, type TopicKey } from "../data/interacti
 import { PROJECT_CASE_STUDIES } from "../data/projectCaseStudies";
 import { withBase } from "../utils/paths";
 
+const CV_URLS: Record<Lang, { href: string; file: string; label: string; shortLabel: string }> = {
+  es: {
+    href: withBase("/cv/Mauricio_Montoya_CV_ES.pdf"),
+    file: "Mauricio_Montoya_CV_ES.pdf",
+    label: "Descargar CV",
+    shortLabel: "CV",
+  },
+  en: {
+    href: withBase("/cv/Mauricio_Montoya_Resume_EN.pdf"),
+    file: "Mauricio_Montoya_Resume_EN.pdf",
+    label: "Resume",
+    shortLabel: "CV",
+  },
+};
+
 const LANGS: Lang[] = ["es", "en"];
 const DOCK_TOPICS: TopicKey[] = ["me", "projects", "skills", "contact"];
 const HERO_CARDS: Array<{
@@ -214,15 +229,24 @@ function getDomain(url: string): string {
             </svg>
           </button>
 
-          <button
-            type="button"
-            id="toggle-full-view"
-            aria-pressed="false"
-            class="inline-flex items-center px-2 min-[380px]:px-2.5 sm:px-3 py-1.5 rounded-full bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[11px] min-[380px]:text-[12px] sm:text-[13px] font-medium text-[oklch(0.141_0.005_285.823)] dark:text-zinc-100 hover:border-[rgb(1,113,227)] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap shrink-0"
+          <a
+            id="header-cv-btn"
+            href={CV_URLS.es.href}
+            download={CV_URLS.es.file}
+            data-cv-es-href={CV_URLS.es.href}
+            data-cv-en-href={CV_URLS.en.href}
+            data-cv-es-file={CV_URLS.es.file}
+            data-cv-en-file={CV_URLS.en.file}
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white text-[11px] min-[380px]:text-[12px] sm:text-[13px] font-semibold active:scale-95 transition-[transform,background-color] duration-200 whitespace-nowrap shrink-0"
           >
-            <span id="toggle-full-label" class="hidden min-[380px]:inline">{defaultContent.nav.fullView}</span>
-            <span id="toggle-full-label-short" class="min-[380px]:hidden">Todo</span>
-          </button>
+            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span id="header-cv-label" class="hidden min-[380px]:inline">{CV_URLS.es.label}</span>
+            <span id="header-cv-label-short" class="min-[380px]:hidden">{CV_URLS.es.shortLabel}</span>
+          </a>
         </div>
       </div>
     </header>
@@ -314,7 +338,11 @@ function getDomain(url: string): string {
                   data-chat-suggestion={s.id}
                   data-suggestion-topic={s.topic}
                   data-question={s.question}
-                  class="px-3 py-1 rounded-full bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[12px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 hover:border-[rgb(1,113,227)] dark:hover:border-[#60A5FA] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+                  class={
+                    s.featured
+                      ? "px-3 py-1 rounded-full bg-[rgb(1,113,227)]/10 dark:bg-[#60A5FA]/15 backdrop-blur-md border border-[rgb(1,113,227)]/35 dark:border-[#60A5FA]/40 text-[12px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA] hover:bg-[rgb(1,113,227)] hover:text-white dark:hover:bg-[#60A5FA] dark:hover:text-[#09090B] transition-[background-color,border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+                      : "px-3 py-1 rounded-full bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[12px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 hover:border-[rgb(1,113,227)] dark:hover:border-[#60A5FA] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+                  }
                 >
                   {s.label}
                 </button>
@@ -410,37 +438,14 @@ function getDomain(url: string): string {
     </section>
 
     <!-- ========================================================= -->
-    <!-- STAGE 3: FULL SCANNABLE OVERVIEW                          -->
-    <!-- ========================================================= -->
-    <section
-      id="full-stage"
-      class="hidden relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-52 sm:pb-48 space-y-12"
-    >
-      <div class="flex flex-col sm:flex-row items-center gap-6 pb-8 border-b border-[oklch(0.922_0_0)] dark:border-white/10">
-        <img
-          src={withBase("/mauricio-portrait.jpg")}
-          alt="Mauricio Montoya"
-          class="size-20 rounded-full object-cover object-top border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 shrink-0"
-        />
-        <div class="text-center sm:text-left">
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-black dark:text-white">
-            Mauricio Montoya
-          </h2>
-          <p id="full-bio" class="text-[15px] text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 mt-1.5 max-w-[62ch] text-balance sm:text-wrap">
-            {defaultContent.fullView.bio}
-          </p>
-        </div>
-      </div>
-
-      <div id="full-stage-content" class="space-y-12"></div>
-    </section>
-
-    <!-- ========================================================= -->
     <!-- BILINGUAL INTERACTIVE SECTION TEMPLATES (ES & EN)         -->
     <!-- ========================================================= -->
     {
       LANGS.map((lang) => {
         const c = INTERACTIVO_CONTENT[lang];
+        const cv = CV_URLS[lang];
+        const featuredStudy = PROJECT_CASE_STUDIES.find((p) => p.featured) || PROJECT_CASE_STUDIES[0];
+        const otherStudies = PROJECT_CASE_STUDIES.filter((p) => p.slug !== featuredStudy.slug);
         const firstIntent = c.contactIntents[0];
         const initialMailto = `mailto:mmontoyaabadia@gmail.com?subject=${encodeURIComponent(firstIntent.subject)}&body=${encodeURIComponent(firstIntent.body)}`;
         return (
@@ -1156,7 +1161,233 @@ function getDomain(url: string): string {
                       >
                         <span data-copy-msg-label>{c.contactCard.copyMessage}</span>
                       </button>
+
+                      <a
+                        href={cv.href}
+                        download={cv.file}
+                        class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA] hover:underline"
+                      >
+                        <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" x2="12" y1="15" y2="3" />
+                        </svg>
+                        <span>{lang === "en" ? "Download Resume (PDF)" : "Descargar CV (PDF)"}</span>
+                      </a>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </template>
+
+            <!-- ===================================================== -->
+            <!-- 5. RESUMEN EJECUTIVO (30-SECOND RECRUITER BRIEF)      -->
+            <!-- ===================================================== -->
+            <template id={`tpl-summary-${lang}`}>
+              <div
+                data-card="summary"
+                class="rounded-3xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl border border-[oklch(0.92_0.004_286.32)] dark:border-white/10 p-6 sm:p-8 space-y-6 shadow-[0_14px_40px_rgba(0,0,0,0.04)] dark:shadow-none"
+              >
+                <!-- Header + Download CV -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[oklch(0.922_0_0)] dark:border-white/10">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <img
+                      src={withBase("/mauricio-portrait.jpg")}
+                      alt="Mauricio Montoya"
+                      class="size-14 rounded-2xl object-cover object-top shrink-0 border border-black/10 dark:border-white/15"
+                    />
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-[20px] font-bold tracking-tight text-black dark:text-white">
+                          Mauricio Montoya Abadía
+                        </h3>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                          <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                          {lang === "en" ? "Remote Available" : "Disponible Remoto"}
+                        </span>
+                      </div>
+                      <p class="text-[13px] text-neutral-600 dark:text-zinc-400 mt-0.5">
+                        {lang === "en"
+                          ? "Systems Engineer · 4+ years (Full-Stack & Mobile) · Full Stack at OneSigma · Cartago, Colombia"
+                          : "Ingeniero de Sistemas · +4 años (Full-Stack y Mobile) · Full Stack en OneSigma · Cartago, Colombia"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    href={cv.href}
+                    download={cv.file}
+                    class="inline-flex items-center justify-center gap-1.5 self-start sm:self-center px-4 py-2 rounded-full bg-[rgb(1,113,227)] hover:bg-blue-600 text-white text-[13px] font-semibold transition-colors shrink-0"
+                  >
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" x2="12" y1="15" y2="3" />
+                    </svg>
+                    <span>{lang === "en" ? "Download Resume (PDF)" : "Descargar CV (PDF)"}</span>
+                  </a>
+                </div>
+
+                <!-- Value Proposition + 3 Measurable Metrics -->
+                <div class="space-y-4">
+                  <p class="text-[15px] text-black dark:text-zinc-100 leading-relaxed max-w-[68ch]">
+                    {lang === "en"
+                      ? "I solve complex business bottlenecks through clean software architecture—building web platforms, AI agent workflows, enterprise integrations, and mobile apps that deliver measurable results, while training in AWS (SAA-C03 in progress)."
+                      : "Resuelvo cuellos de botella de negocio con arquitectura limpia: construyo plataformas web, agentes IA, integraciones empresariales y apps móviles que generan impacto medible, mientras me formo en AWS (SAA-C03 en curso)."}
+                  </p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="rounded-2xl bg-black/[0.025] dark:bg-white/[0.04] border border-[oklch(0.922_0_0)] dark:border-white/10 px-4 py-3">
+                      <p class="text-[17px] font-bold text-[rgb(1,113,227)] dark:text-[#60A5FA] tabular-nums">
+                        {lang === "en" ? "4h → 5 min" : "4h → 5 min"}
+                      </p>
+                      <p class="text-[12px] text-neutral-600 dark:text-zinc-400 mt-0.5">
+                        {lang === "en" ? "Cut commercial operational cycles" : "Ciclos operativos comerciales (Colraices)"}
+                      </p>
+                    </div>
+                    <div class="rounded-2xl bg-black/[0.025] dark:bg-white/[0.04] border border-[oklch(0.922_0_0)] dark:border-white/10 px-4 py-3">
+                      <p class="text-[17px] font-bold text-[rgb(1,113,227)] dark:text-[#60A5FA] tabular-nums">
+                        {lang === "en" ? "1 week → 1 day" : "1 sem → 1 día"}
+                      </p>
+                      <p class="text-[12px] text-neutral-600 dark:text-zinc-400 mt-0.5">
+                        {lang === "en" ? "Real-time mortgage lead response" : "Respuesta a leads hipotecarios en vivo"}
+                      </p>
+                    </div>
+                    <div class="rounded-2xl bg-black/[0.025] dark:bg-white/[0.04] border border-[oklch(0.922_0_0)] dark:border-white/10 px-4 py-3">
+                      <p class="text-[17px] font-bold text-[rgb(1,113,227)] dark:text-[#60A5FA] tabular-nums">
+                        -30%
+                      </p>
+                      <p class="text-[12px] text-neutral-600 dark:text-zinc-400 mt-0.5">
+                        {lang === "en" ? "Faster property search filters" : "Menor tiempo de carga en filtros"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Flagship / Most Complex Project (Noovatar) -->
+                <div class="rounded-2xl bg-gradient-to-br from-emerald-500/[0.05] via-white to-[rgb(1,113,227)]/[0.05] dark:from-emerald-500/[0.08] dark:via-zinc-900/90 dark:to-[rgb(1,113,227)]/[0.08] border border-emerald-500/25 p-5 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                        {lang === "en" ? "Flagship & Most Complex Project" : "Proyecto estrella · Reto más complejo"}
+                      </span>
+                      <h4 class="text-[16px] font-bold text-black dark:text-white">
+                        {featuredStudy[lang].title}
+                      </h4>
+                    </div>
+                    <a
+                      href={withBase(`/proyectos/${featuredStudy.slug}`)}
+                      class="inline-flex items-center gap-1 text-[13px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA] hover:underline"
+                    >
+                      <span>{lang === "en" ? "Open live demo" : "Abrir demo interactiva"}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px] leading-relaxed">
+                    <p class="text-neutral-700 dark:text-zinc-300">
+                      <strong class="text-black dark:text-white">{lang === "en" ? "Problem: " : "Problema: "}</strong>
+                      {featuredStudy[lang].summaryProblem}
+                    </p>
+                    <p class="text-neutral-700 dark:text-zinc-300">
+                      <strong class="text-amber-700 dark:text-amber-400">{lang === "en" ? "Architecture: " : "Arquitectura: "}</strong>
+                      {featuredStudy[lang].summaryDecision}
+                    </p>
+                    <p class="text-neutral-700 dark:text-zinc-300">
+                      <strong class="text-[rgb(1,113,227)] dark:text-[#60A5FA]">{lang === "en" ? "Solution: " : "Solución: "}</strong>
+                      {featuredStudy[lang].summarySolution}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- How I Work + Other Projects + Core Stack -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
+                  <!-- How I work -->
+                  <div class="space-y-2.5">
+                    <h4 class="text-[13px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-400">
+                      {lang === "en" ? "How I work" : "Cómo trabajo"}
+                    </h4>
+                    <ul class="space-y-2 text-[13px] text-neutral-700 dark:text-zinc-300 leading-snug">
+                      {c.meCard.howIWorkItems.map((item) => (
+                        <li class="flex items-start gap-2">
+                          <span class="text-[rgb(1,113,227)] dark:text-[#60A5FA] font-bold mt-0.5">✓</span>
+                          <span>
+                            <strong class="text-black dark:text-white">{item.title.replace(/^\d+\.\s*/, "")}:</strong>{" "}
+                            {item.detail}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <!-- Stack + Other Projects -->
+                  <div class="space-y-4">
+                    <div class="space-y-2">
+                      <h4 class="text-[13px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-400">
+                        {lang === "en" ? "Core tech stack" : "Stack tecnológico clave"}
+                      </h4>
+                      <div class="space-y-1.5 text-[13px] text-neutral-700 dark:text-zinc-300">
+                        <p>
+                          <strong class="text-black dark:text-white">{lang === "en" ? "Web & Mobile: " : "Web y Mobile: "}</strong>
+                          Next.js · React · TypeScript · Flutter · Dart · Tailwind
+                        </p>
+                        <p>
+                          <strong class="text-black dark:text-white">{lang === "en" ? "Backend, Data & AI: " : "Backend, Datos e IA: "}</strong>
+                          Laravel · PHP · Node.js · NestJS · Python · FastAPI · LangGraph · LangChain · PostgreSQL · Redis
+                        </p>
+                        <p>
+                          <strong class="text-black dark:text-white">{lang === "en" ? "DevOps & Cloud: " : "DevOps y Cloud: "}</strong>
+                          Docker · Git · Jest · Playwright · AWS (SAA-C03 {lang === "en" ? "in progress" : "en curso"})
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="space-y-2">
+                      <h4 class="text-[13px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-400">
+                        {lang === "en" ? "Other production projects (click to inspect)" : "Otros proyectos reales (clic para ver caso)"}
+                      </h4>
+                      <div class="flex flex-wrap gap-1.5">
+                        {otherStudies.map((p) => (
+                          <a
+                            href={withBase(`/proyectos/${p.slug}`)}
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.07] hover:bg-[rgb(1,113,227)]/10 dark:hover:bg-[#60A5FA]/15 border border-[oklch(0.922_0_0)] dark:border-white/10 text-[12px] font-medium text-black dark:text-zinc-200 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors"
+                          >
+                            <span class="size-1.5 rounded-full shrink-0" style={`background-color: ${p.accentHex};`}></span>
+                            <span>{p[lang].title.split(" · ")[0]}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Direct Contact Strip -->
+                <div class="pt-4 border-t border-[oklch(0.922_0_0)] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <a
+                      href={initialMailto}
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black dark:bg-white text-white dark:text-black text-[13px] font-semibold hover:opacity-90 transition-opacity"
+                    >
+                      <MailIcon class="size-3.5" />
+                      <span>{lang === "en" ? "Email Mauricio" : "Escribir correo"}</span>
+                    </a>
+                    <button
+                      type="button"
+                      data-copy-email="mmontoyaabadia@gmail.com"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[13px] font-medium text-black dark:text-zinc-200 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors cursor-pointer"
+                    >
+                      <span>mmontoyaabadia@gmail.com</span>
+                      <span data-copy-badge class="font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA]">· {c.contactCard.copy}</span>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-4 text-[13px] font-medium text-neutral-600 dark:text-zinc-300">
+                    <a href="https://www.linkedin.com/in/mauricio-montoya-abadia/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors">
+                      <LinkedInIcon class="size-4" /> LinkedIn
+                    </a>
+                    <a href="https://github.com/hvmble" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors">
+                      <GitHubIcon class="size-4" /> GitHub
+                    </a>
                   </div>
                 </div>
               </div>
@@ -1205,7 +1436,11 @@ function getDomain(url: string): string {
                   data-chat-suggestion={s.id}
                   data-suggestion-topic={s.topic}
                   data-question={s.question}
-                  class="shrink-0 px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[12px] sm:text-[13px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 hover:border-[rgb(1,113,227)] dark:hover:border-[#60A5FA] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+                  class={
+                    s.featured
+                      ? "shrink-0 px-3 py-1 rounded-full bg-[rgb(1,113,227)]/10 dark:bg-[#60A5FA]/15 border border-[rgb(1,113,227)]/35 dark:border-[#60A5FA]/40 text-[12px] sm:text-[13px] font-semibold text-[rgb(1,113,227)] dark:text-[#60A5FA] hover:bg-[rgb(1,113,227)] hover:text-white dark:hover:bg-[#60A5FA] dark:hover:text-[#09090B] transition-[background-color,border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+                      : "shrink-0 px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-[oklch(0.92_0.004_286.32)] dark:border-white/15 text-[12px] sm:text-[13px] font-medium text-[oklch(0.21_0.006_285.885)] dark:text-zinc-200 hover:border-[rgb(1,113,227)] dark:hover:border-[#60A5FA] hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-[border-color,color] duration-200 cursor-pointer whitespace-nowrap"
+                  }
                 >
                   {s.label}
                 </button>
@@ -1587,7 +1822,7 @@ function getDomain(url: string): string {
 
 <script>
   import { initFluidCursor } from "../scripts/fluidCursor";
-  import { INTERACTIVO_CONTENT, type Lang, type TopicKey } from "../data/interactivoContent";
+  import { INTERACTIVO_CONTENT, type Lang, type TopicKey, type CardTopic } from "../data/interactivoContent";
   import {
     PortfolioChatEngine,
     normalizeText,
@@ -1654,7 +1889,7 @@ function getDomain(url: string): string {
     return INTERACTIVO_CONTENT[currentLang];
   }
 
-  function getTemplate(topic: TopicKey): HTMLTemplateElement | null {
+  function getTemplate(topic: CardTopic): HTMLTemplateElement | null {
     return document.getElementById(`tpl-${topic}-${currentLang}`) as HTMLTemplateElement | null;
   }
 
@@ -1662,16 +1897,13 @@ function getDomain(url: string): string {
   const heroStage = document.getElementById("hero-stage");
   const chatStage = document.getElementById("chat-stage");
   const chatComposerDock = document.getElementById("chat-composer-dock");
-  const fullStage = document.getElementById("full-stage");
-  const fullStageContent = document.getElementById("full-stage-content");
   const heroWatermark = document.getElementById("hero-watermark");
   const sectionView = document.getElementById("section-view");
   const chatMessages = document.getElementById("chat-messages");
   const navAvailBtn = document.getElementById("nav-avail-btn");
   const backHomeBtn = document.getElementById("back-home-btn");
-  const toggleFullBtn = document.getElementById("toggle-full-view");
-  const toggleFullLabel = document.getElementById("toggle-full-label");
-  const toggleFullLabelShort = document.getElementById("toggle-full-label-short");
+  const headerCvBtn = document.getElementById("header-cv-btn") as HTMLAnchorElement | null;
+  const headerCvLabel = document.getElementById("header-cv-label");
 
   const themeToggleBtn = document.getElementById("theme-toggle");
   const langButtons = document.querySelectorAll<HTMLButtonElement>("[data-lang-btn]");
@@ -1692,7 +1924,7 @@ function getDomain(url: string): string {
   const chatDockIndicator = document.getElementById("chat-dock-indicator");
   const dockButtons = document.querySelectorAll<HTMLButtonElement>("[data-dock-topic]");
   let activeDockTopic: TopicKey | null = null;
-  let currentMode: "hero" | "chat" | "full" = "hero";
+  let currentMode: "hero" | "chat" = "hero";
 
   function setActiveDockTopic(topic: TopicKey | null) {
     activeDockTopic = topic;
@@ -1775,12 +2007,14 @@ function getDomain(url: string): string {
     const navHomeLabel = document.getElementById("nav-home-label");
     if (navAvailFull) navAvailFull.textContent = bundle.nav.availableFull;
     if (navHomeLabel) navHomeLabel.textContent = bundle.nav.home;
-    if (toggleFullLabel) {
-      toggleFullLabel.textContent = currentMode === "full" ? bundle.nav.interactiveMode : bundle.nav.fullView;
+    if (headerCvBtn) {
+      const nextHref = lang === "en" ? headerCvBtn.dataset.cvEnHref : headerCvBtn.dataset.cvEsHref;
+      const nextFile = lang === "en" ? headerCvBtn.dataset.cvEnFile : headerCvBtn.dataset.cvEsFile;
+      if (nextHref) headerCvBtn.href = nextHref;
+      if (nextFile) headerCvBtn.download = nextFile;
     }
-    if (toggleFullLabelShort) {
-      toggleFullLabelShort.textContent =
-        currentMode === "full" ? "Chat" : currentLang === "en" ? "All" : "Todo";
+    if (headerCvLabel) {
+      headerCvLabel.textContent = lang === "en" ? "Resume" : "Descargar CV";
     }
 
     const heroGreeting = document.getElementById("hero-greeting");
@@ -1823,21 +2057,13 @@ function getDomain(url: string): string {
       }
     });
 
-    const fullBio = document.getElementById("full-bio");
-    if (fullBio) fullBio.textContent = bundle.fullView.bio;
-
     if (!rerenderContent) {
       refreshLiveClocks(document);
       return;
     }
 
-    if (fullStageContent && fullStageContent.childElementCount > 0) {
-      fullStageContent.innerHTML = "";
-      ensureFullStageRendered();
-    }
-
     chatStage?.querySelectorAll<HTMLElement>("[data-bot-turn]").forEach((turn) => {
-      const topic = turn.dataset.botTopic as TopicKey | undefined;
+      const topic = turn.dataset.botTopic as CardTopic | undefined;
       const directTopic = turn.dataset.directSection as TopicKey | undefined;
       if (directTopic) {
         const introEl = turn.querySelector<HTMLElement>("[data-turn-intro]");
@@ -1856,10 +2082,6 @@ function getDomain(url: string): string {
             applyCorrelationHighlight(cardSlot, { type: hType, value: hValue });
           }
         }
-      }
-      const jumpBtn = turn.querySelector<HTMLButtonElement>("[data-jump-full]");
-      if (jumpBtn && topic) {
-        jumpBtn.textContent = `${bundle.chat.jumpFullPrefix}${bundle.topics[topic].label}${bundle.chat.jumpFullSuffix}`;
       }
       turn.querySelectorAll<HTMLButtonElement>("[data-secondary-topic]").forEach((secBtn) => {
         const secTopic = secBtn.dataset.secondaryTopic as TopicKey | undefined;
@@ -1996,11 +2218,7 @@ function getDomain(url: string): string {
 
       proofJump?.addEventListener("click", () => {
         const targetTopic = (proofJump.dataset.proofJump || "projects") as TopicKey;
-        if (currentMode === "full") {
-          jumpToFullSection(targetTopic);
-        } else {
-          openDirectSection(targetTopic);
-        }
+        openDirectSection(targetTopic);
       });
 
       const tfBtns = card.querySelectorAll<HTMLButtonElement>("[data-tf-btn]");
@@ -2079,22 +2297,7 @@ function getDomain(url: string): string {
     });
   }
 
-  function ensureFullStageRendered() {
-    if (!fullStageContent || fullStageContent.childElementCount > 0) return;
-    (["me", "projects", "skills", "contact"] as TopicKey[]).forEach((key) => {
-      const tpl = getTemplate(key);
-      if (tpl) {
-        const wrapper = document.createElement("div");
-        wrapper.dataset.fullSection = key;
-        wrapper.className = "scroll-mt-24 rounded-3xl transition-shadow duration-300";
-        wrapper.appendChild(tpl.content.cloneNode(true));
-        fullStageContent.appendChild(wrapper);
-      }
-    });
-    bindCardInteractions(fullStageContent);
-  }
-
-  function setMode(mode: "hero" | "chat" | "full", skipScroll = false) {
+  function setMode(mode: "hero" | "chat", skipScroll = false) {
     currentMode = mode;
     heroStage?.classList.toggle("hidden", mode !== "hero");
     heroStage?.classList.toggle("flex", mode === "hero");
@@ -2110,14 +2313,6 @@ function getDomain(url: string): string {
       chatStage?.classList.add("stage-reveal");
     }
 
-    fullStage?.classList.toggle("hidden", mode !== "full");
-    if (mode === "full") {
-      fullStage?.classList.remove("stage-reveal");
-      void fullStage?.offsetWidth;
-      fullStage?.classList.add("stage-reveal");
-      ensureFullStageRendered();
-    }
-
     if (backHomeBtn) {
       backHomeBtn.classList.toggle("hidden", mode === "hero");
       backHomeBtn.classList.toggle("inline-flex", mode !== "hero");
@@ -2127,36 +2322,14 @@ function getDomain(url: string): string {
       navAvailBtn.classList.toggle("sm:inline-flex", mode === "hero");
     }
 
-    if (toggleFullBtn && toggleFullLabel) {
-      const isFull = mode === "full";
-      toggleFullBtn.setAttribute("aria-pressed", String(isFull));
-      toggleFullLabel.textContent = isFull ? t().nav.interactiveMode : t().nav.fullView;
-      if (toggleFullLabelShort) {
-        toggleFullLabelShort.textContent = isFull ? "Chat" : currentLang === "en" ? "All" : "Todo";
-      }
-    }
-
     if (!skipScroll) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
-  function jumpToFullSection(topic: TopicKey, action?: IndexedChunk["action"]) {
-    setMode("full", true);
-    const target = fullStageContent?.querySelector<HTMLElement>(`[data-full-section="${topic}"]`);
-    if (target) {
-      if (action) applyCorrelationHighlight(target, action);
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      target.classList.add("ring-2", "ring-[rgb(1,113,227)]/60");
-      window.setTimeout(() => {
-        target.classList.remove("ring-2", "ring-[rgb(1,113,227)]/60");
-      }, 2200);
-    }
-  }
-
   function renderBotTurn(
     replyText: string,
-    primaryTopic: TopicKey | null,
+    primaryTopic: CardTopic | null,
     secondaryTopics: TopicKey[],
     highlightAction?: IndexedChunk["action"],
     anchorEl?: HTMLElement,
@@ -2168,7 +2341,7 @@ function getDomain(url: string): string {
       const bundle = t();
       const botWrapper = document.createElement("div");
       botWrapper.dataset.botTurn = "true";
-      if (isDirectSection && primaryTopic) {
+      if (isDirectSection && primaryTopic && primaryTopic !== "summary") {
         botWrapper.dataset.directSection = primaryTopic;
       }
       if (primaryTopic) botWrapper.dataset.botTopic = primaryTopic;
@@ -2196,17 +2369,6 @@ function getDomain(url: string): string {
 
       const actionsRow = document.createElement("div");
       actionsRow.className = "flex flex-wrap items-center gap-4 pt-1 px-1";
-
-      if (primaryTopic) {
-        const jumpBtn = document.createElement("button");
-        jumpBtn.type = "button";
-        jumpBtn.dataset.jumpFull = primaryTopic;
-        jumpBtn.className =
-          "text-[13px] font-medium text-[oklch(0.373_0.034_259.733)] dark:text-zinc-400 hover:text-[rgb(1,113,227)] dark:hover:text-[#60A5FA] transition-colors duration-200 cursor-pointer";
-        jumpBtn.textContent = `${bundle.chat.jumpFullPrefix}${bundle.topics[primaryTopic].label}${bundle.chat.jumpFullSuffix}`;
-        jumpBtn.addEventListener("click", () => jumpToFullSection(primaryTopic, highlightAction));
-        actionsRow.appendChild(jumpBtn);
-      }
 
       secondaryTopics.forEach((secTopic) => {
         const secBtn = document.createElement("button");
@@ -2238,7 +2400,7 @@ function getDomain(url: string): string {
       }
 
       bindCardInteractions(botWrapper);
-      if (isDirectSection && primaryTopic) {
+      if (isDirectSection && primaryTopic && primaryTopic !== "summary") {
         setActiveDockTopic(primaryTopic);
       } else if (!isDirectSection) {
         setActiveDockTopic(null);
@@ -2299,13 +2461,25 @@ function getDomain(url: string): string {
         secondaryTopics: [],
       };
     }
+    if (/^(resumen|resumen ejecutivo|dame un resumen|resumeme|resumen rapido|en resumen|summary|executive summary|quick summary|tldr|tl dr|overview|pitch|give me a summary)[!.?\s]*$/.test(norm)) {
+      const summaryPreset = t().chat.suggestions.find((s) => s.id === "s-summary");
+      return {
+        reply:
+          summaryPreset?.reply ||
+          (isEn
+            ? "Here is Mauricio Montoya's executive summary in one view."
+            : "Aquí tienes el resumen ejecutivo de Mauricio Montoya en una sola vista."),
+        primaryTopic: "summary",
+        secondaryTopics: ["projects", "skills"],
+      };
+    }
     return null;
   }
 
   async function sendChatQuestion(
     userText: string,
     showUserBubble = true,
-    forcedTopic?: TopicKey,
+    forcedTopic?: CardTopic,
     presetAnswer?: AiChatResult
   ) {
     if (!chatMessages || isSendingChat) return;
@@ -2375,7 +2549,8 @@ function getDomain(url: string): string {
         );
       } else {
         // Automatic resilient fallback to local DOM search engine
-        const fallback: ChatSearchResult = chatEngine.query(userText, forcedTopic);
+        const fallbackForced = forcedTopic && forcedTopic !== "summary" ? forcedTopic : undefined;
+        const fallback: ChatSearchResult = chatEngine.query(userText, fallbackForced);
         renderBotTurn(
           fallback.reply,
           fallback.primaryTopic,
@@ -2407,7 +2582,7 @@ function getDomain(url: string): string {
     btn.addEventListener("click", () => {
       const id = btn.dataset.chatSuggestion || "";
       const question = btn.dataset.question || btn.textContent?.trim() || "";
-      const forcedTopic = (btn.dataset.suggestionTopic || undefined) as TopicKey | undefined;
+      const forcedTopic = (btn.dataset.suggestionTopic || undefined) as CardTopic | undefined;
       if (!question || usedSuggestions.has(id)) return;
       usedSuggestions.add(id);
       document.querySelectorAll<HTMLButtonElement>(`[data-chat-suggestion="${id}"]`).forEach((b) => b.remove());
@@ -2543,9 +2718,6 @@ function getDomain(url: string): string {
   });
 
   backHomeBtn?.addEventListener("click", () => setMode("hero"));
-  toggleFullBtn?.addEventListener("click", () => {
-    setMode(currentMode === "full" ? "hero" : "full");
-  });
 
   // Clicking "Mauricio." returns cleanly to Home / Hero
   const openManifesto = document.getElementById("open-manifesto");
@@ -2557,7 +2729,6 @@ function getDomain(url: string): string {
       if (currentMode === "chat") {
         chatInput?.focus();
       } else {
-        if (currentMode === "full") setMode("hero");
         heroInput?.focus();
       }
     }

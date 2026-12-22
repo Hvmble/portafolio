@@ -1,5 +1,6 @@
 export type Lang = "es" | "en";
 export type TopicKey = "me" | "projects" | "skills" | "contact";
+export type CardTopic = TopicKey | "summary";
 
 export interface FortisLayer {
   id: string;
@@ -68,7 +69,8 @@ export interface ContactIntent {
 
 export interface ChatSuggestion {
   id: string;
-  topic: TopicKey;
+  topic: CardTopic;
+  featured?: boolean;
   label: string;
   question: string;
   reply: string;
@@ -296,6 +298,16 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
       openSection: "Abrir ",
       matchBadge: "Coincidencia",
       suggestions: [
+        {
+          id: "s-summary",
+          topic: "summary",
+          featured: true,
+          label: "Resumen en 30 seg",
+          question: "Dame un resumen ejecutivo de tu perfil, proyecto más complejo, stack y contacto.",
+          reply:
+            "Aquí tienes el resumen ejecutivo de Mauricio Montoya en una sola vista: experiencia, cómo resuelve problemas, su proyecto más complejo (Noovatar), stack clave y contacto directo.",
+          secondaryTopics: ["projects", "skills"],
+        },
         {
           id: "s-me",
           topic: "me",
@@ -1002,6 +1014,16 @@ export const INTERACTIVO_CONTENT: Record<Lang, LocaleBundle> = {
       openSection: "Open ",
       matchBadge: "Match",
       suggestions: [
+        {
+          id: "s-summary",
+          topic: "summary",
+          featured: true,
+          label: "30-sec summary",
+          question: "Give me an executive summary of your profile, most complex project, tech stack, and contact.",
+          reply:
+            "Here is Mauricio Montoya's executive summary in one view: 4+ years of impact, how he solves engineering problems, his flagship project (Noovatar), core stack, and direct contact.",
+          secondaryTopics: ["projects", "skills"],
+        },
         {
           id: "s-me",
           topic: "me",

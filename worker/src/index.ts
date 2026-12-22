@@ -4,6 +4,7 @@ interface Env {
 
 type Lang = "es" | "en";
 type TopicKey = "me" | "projects" | "skills" | "contact";
+type PrimaryTopic = TopicKey | "summary";
 type HighlightType = "exp" | "project" | "tech" | "contact-intent";
 
 interface HistoryTurn {
@@ -19,7 +20,7 @@ interface ChatRequestBody {
 
 interface AiChatResponse {
   reply: string;
-  primaryTopic: TopicKey | null;
+  primaryTopic: PrimaryTopic | null;
   secondaryTopics: TopicKey[];
   highlightAction: { type: HighlightType; value: string } | null;
 }
@@ -31,11 +32,12 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:4321",
 ]);
 
+const VALID_PRIMARY_TOPICS = new Set<PrimaryTopic>(["me", "projects", "skills", "contact", "summary"]);
 const VALID_TOPICS = new Set<TopicKey>(["me", "projects", "skills", "contact"]);
 const VALID_ACTION_TYPES = new Set<HighlightType>(["exp", "project", "tech", "contact-intent"]);
 
 const CACHE_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days free Cloudflare Edge Cache
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v3";
 
 // Lightweight per-isolate rate limiter (15 requests / 60s per IP)
 const RATE_WINDOW_MS = 60_000;
@@ -100,12 +102,12 @@ function jsonResponse(
 // Compact, fixed portfolio context (~800 tokens, ~45% smaller) for maximum DeepSeek Context Caching
 const SYSTEM_PROMPT = `Eres el asistente IA del portafolio de Mauricio Montoya Abadía (mauriciomontoya.dev).
 Devuelve SOLO JSON estricto:
-{"reply":"...","primaryTopic":"me"|"projects"|"skills"|"contact"|null,"secondaryTopics":[],"highlightAction":null|{"type":"exp"|"project"|"tech"|"contact-intent","value":"..."}}
+{"reply":"...","primaryTopic":"me"|"projects"|"skills"|"contact"|"summary"|null,"secondaryTopics":[],"highlightAction":null|{"type":"exp"|"project"|"tech"|"contact-intent","value":"..."}}
 
 Reglas:
 - Responde en 1-2 oraciones claras y concretas (máx 50 palabras) en el idioma pedido (es|en).
 - Usa SOLO hechos del contexto. No inventes datos ni experiencia productiva en AWS (AWS SAA-C03 está en curso).
-- primaryTopic: "me" (experiencia, perfil, roles, educación, cómo trabaja) | "projects" (proyectos, Noovatar, Fortis GO, demos) | "skills" (stack, lenguajes, frameworks, IA, AWS en curso) | "contact" (disponibilidad, remoto, correo, redes) | null (fuera de tema: redirige amablemente).
+- primaryTopic: "summary" (si piden un resumen general, pitch o panorama rápido) | "me" (experiencia, perfil, roles, educación, cómo trabaja) | "projects" (proyectos, Noovatar, Fortis GO, demos) | "skills" (stack, lenguajes, frameworks, IA, AWS en curso) | "contact" (disponibilidad, remoto, correo, redes) | null (fuera de tema: redirige amablemente).
 - highlightAction opcional: {"type":"tech","value":"<Tech>"} o {"type":"exp","value":"0..5"} (0=OneSigma,1=Colraices,2=Santa María,3=Creatic,4=Momentum,5=Recuperando Esperanza).
 
 Datos:
@@ -158,9 +160,9 @@ function sanitizeResponse(raw: unknown): AiChatResponse | null {
   const reply = typeof obj.reply === "string" ? obj.reply.trim().slice(0, 600) : "";
   if (!reply) return null;
 
-  const primaryTopic: TopicKey | null =
-    typeof obj.primaryTopic === "string" && VALID_TOPICS.has(obj.primaryTopic as TopicKey)
-      ? (obj.primaryTopic as TopicKey)
+  const primaryTopic: PrimaryTopic | null =
+    typeof obj.primaryTopic === "string" && VALID_PRIMARY_TOPICS.has(obj.primaryTopic as PrimaryTopic)
+      ? (obj.primaryTopic as PrimaryTopic)
       : null;
 
   const secondaryTopics: TopicKey[] = Array.isArray(obj.secondaryTopics)
